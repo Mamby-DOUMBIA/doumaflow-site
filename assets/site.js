@@ -9,49 +9,49 @@ const SITE = {
 /* Messages du formulaire par langue (window.SITE_LANG défini dans chaque page) */
 const M = {
   fr: {
-    waHi: 'Bonjour DoumaFlow, je souhaite une démonstration.',
+    waHi: 'Bonjour DoumaFlow ERP, je souhaite une démonstration.',
     invalid: 'Merci de renseigner votre nom, votre entreprise et un email valide.',
     waSent: 'Votre message est prêt : confirmez l’envoi dans WhatsApp.',
     mailSent: 'Votre messagerie s’ouvre avec la demande pré-remplie.',
     sent: 'Demande envoyée ✓',
-    formTitle: 'Demande de démonstration DoumaFlow',
-    mailSubject: 'Demande de démo DoumaFlow — '
+    formTitle: 'Demande de démonstration DoumaFlow ERP',
+    mailSubject: 'Demande de démo DoumaFlow ERP — '
   },
   en: {
-    waHi: 'Hello DoumaFlow, I would like a demo.',
+    waHi: 'Hello DoumaFlow ERP, I would like a demo.',
     invalid: 'Please fill in your name, company and a valid email.',
     waSent: 'Your message is ready: confirm sending in WhatsApp.',
     mailSent: 'Your email app opens with the pre-filled request.',
     sent: 'Request sent ✓',
-    formTitle: 'DoumaFlow demo request',
-    mailSubject: 'DoumaFlow demo request — '
+    formTitle: 'DoumaFlow ERP demo request',
+    mailSubject: 'DoumaFlow ERP demo request — '
   },
   bm: {
-    waHi: 'DoumaFlow sɔgɔma, n b\u0027a f\u00e8 ka demo ye.',
+    waHi: 'DoumaFlow ERP sɔgɔma, n b\u0027a f\u00e8 ka demo ye.',
     invalid: 'I ni c\u0027a jate ye, ka i datug\u00f3 siwariy\u00e0 la email valid ye.',
     waSent: 'I ny\u00f3g\u00f3 maji b\u00e9 \u00e9: WhatsApp kan na confirm k\u00e9.',
     mailSent: 'I email so y\u00f3ra ka i c\u00e0far\u00f3 \u00e9ma min be dyama.',
     sent: 'F\u00e8 min\u00f3 ny\u00f3g\u00f3 \u2713',
-    formTitle: 'DoumaFlow demo f\u00e8',
-    mailSubject: 'DoumaFlow demo f\u00e8 — '
+    formTitle: 'DoumaFlow ERP demo f\u00e8',
+    mailSubject: 'DoumaFlow ERP demo f\u00e8 — '
   },
   zh: {
-    waHi: "您好 DoumaFlow，我想预约产品演示。",
+    waHi: "您好 DoumaFlow ERP，我想预约产品演示。",
     invalid: "请填写您的姓名、公司名称和有效的电子邮箱。",
     waSent: "您的留言已准备好：请在 WhatsApp 中确认发送。",
     mailSent: "您的邮件客户端将打开并预填好请求内容。",
     sent: "请求已发送 ✓",
-    formTitle: "DoumaFlow 产品演示申请",
-    mailSubject: "DoumaFlow 演示申请 — "
+    formTitle: "DoumaFlow ERP 产品演示申请",
+    mailSubject: "DoumaFlow ERP 演示申请 — "
   },
   ar: {
-    waHi: 'مرحباً DoumaFlow، أود طلب عرض توضيحي.',
+    waHi: 'مرحباً DoumaFlow ERP، أود طلب عرض توضيحي.',
     invalid: 'يرجى إدخال الاسم والمؤسسة وبريد إلكتروني صالح.',
     waSent: 'رسالتكم جاهزة: أكّدوا الإرسال في WhatsApp.',
     mailSent: 'يفتح تطبيق البريد مع الطلب معبأً مسبقاً.',
     sent: 'تم إرسال الطلب ✓',
-    formTitle: 'طلب عرض توضيحي DoumaFlow',
-    mailSubject: 'طلب عرض توضيحي DoumaFlow — '
+    formTitle: 'طلب عرض توضيحي DoumaFlow ERP',
+    mailSubject: 'طلب عرض توضيحي DoumaFlow ERP — '
   }
 };
 const T = M[window.SITE_LANG] || M.fr;
