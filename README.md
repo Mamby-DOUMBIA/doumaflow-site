@@ -21,8 +21,8 @@ Tout se passe dans le bloc `const SITE = {...}` en bas de `index.html` :
 
 ```js
 const SITE = {
-  appUrl: 'https://pme-financial-mgr.vercel.app',
-  signupUrl: 'https://pme-financial-mgr.vercel.app/?mode=signup',
+  appUrl: 'https://doumaflow-app.vercel.app',
+  signupUrl: 'https://doumaflow-app.vercel.app/?mode=signup',
   waNumber: '',                    // '22370000000' → active WhatsApp + bouton flottant
   email: 'contact@doumaflow.com'
 };

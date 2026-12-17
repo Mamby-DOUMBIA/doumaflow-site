@@ -1,7 +1,7 @@
 /* ===== Configuration du site ===== */
 const SITE = {
-  appUrl: 'https://pme-financial-mgr.vercel.app',
-  signupUrl: 'https://pme-financial-mgr.vercel.app/?mode=signup',
+  appUrl: 'https://doumaflow-app.vercel.app',
+  signupUrl: 'https://doumaflow-app.vercel.app/?mode=signup',
   waNumber: '22383424547',   // +223 83 42 45 47 — active WhatsApp et l'envoi du formulaire
   email: 'globaldouma@gmail.com'
 };
