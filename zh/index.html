@@ -60,7 +60,6 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#features">跳转到内容</a>
@@ -69,12 +68,8 @@
   <div class="w">
     <a class="logo" href="#top" aria-label="DoumaFlow ERP — 首页">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      <span class="logo-name">DoumaFlow ERP<small>您的整个企业，一个平台。</small></span>
+      DoumaFlow ERP
     </a>
-    <button id="theme" class="theme-btn" type="button" aria-label="切换到深色模式" title="切换到深色模式">
-      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
     <div class="lang" role="navigation" aria-label="语言">
       <a href="../" hreflang="fr">FR</a>
       <a href="../en/" hreflang="en">EN</a>
@@ -94,7 +89,6 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">登录</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">免费开始</a>
-      <button class="b sm" id="cta-signup" type="button" data-ev="signup">创建我的企业</button>
     </nav>
   </div>
 </header>
@@ -378,7 +372,7 @@
     <span class="eyebrow">信任</span>
     <h2>您的数据，安全无忧</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">云基础设施<small>传输与静态加密</small></div>
+      <div class="t">云基础设施<small>Supabase，传输与静态加密</small></div>
       <div class="t">按组织隔离<small>每家公司的数据相互隔离</small></div>
       <div class="t">审计历史<small>每项操作的认证可追溯记录</small></div>
       <div class="t">角色与权限<small>按模块与角色控制访问</small></div>
@@ -411,7 +405,7 @@
       <details><summary>付款如何进行？</summary><p>付费套餐可通过 Wave、Orange Money、Moov Money、银行卡（Stripe）或银行转账支付，取决于已启用的选项。套餐在付款确认后启用。</p></details>
       <details><summary>订阅如何续费？</summary><p>月度订阅通过付款续费；到期前您会收到提醒。订阅管理（续费、套餐变更、历史）在工作区内完成。</p></details>
       <details><summary>可以更换套餐吗？</summary><p>可以，您可以在订阅空间中升级或降级套餐，权限和配额将相应调整。</p></details>
-      <details><summary>我的数据是否安全保存？</summary><p>您的数据托管于安全的云基础设施，传输与静态加密，按组织隔离。认证审计历史记录每项操作。</p></details>
+      <details><summary>我的数据是否安全保存？</summary><p>您的数据托管于安全的云基础设施（Supabase），传输与静态加密，按组织隔离。认证审计历史记录每项操作。</p></details>
       <details><summary>可以在手机上使用吗？</summary><p>可以：DoumaFlow ERP 是响应式 Web 应用，自 Solo 套餐起包含离线模式（PWA）。</p></details>
       <details><summary>如何联系支持？</summary><p>通过邮件、<a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> 和本站联系表单，以及应用内帮助。Pro 及以上套餐提供专属支持。</p></details>
       <details><summary>可以导出我的数据吗？</summary><p>可以：您的所有数据可随时导出为 CSV、Excel 和 PDF（发票、账簿、报表、日记账
@@ -498,19 +492,19 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="legal-notice" class="legal" hidden>
+<section id="legal-notice" class="legal">
   <div class="w">
     <h2>法律声明</h2>
-    <p>发布者：DoumaFlow ERP，由 DOUMA GLOBAL 运营，马里巴马科。出版负责人：DOUMA GLOBAL。联系方式：globaldouma@gmail.com · +223 83 42 45 47。</p>
+    <p>发布者：DoumaFlow ERP，由 DOUMA GLOBAL 运营，马里巴马科。出版负责人：DOUMA GLOBAL。网站托管方：Vercel Inc.，440 N Barranca Ave #4133, Covina, CA 91723, USA。联系方式：globaldouma@gmail.com · +223 83 42 45 47。商业登记（RCCM）与税号（NIF）：注册进行中。</p>
   </div>
 </section>
-<section id="privacy" class="legal alt" hidden>
+<section id="privacy" class="legal alt">
   <div class="w">
     <h2>隐私政策</h2>
-    <p>数据控制者：DOUMA GLOBAL（DoumaFlow ERP），马里巴马科。联系表单信息仅用于回复您的请求；通过邮件或 WhatsApp 发送给销售团队。您有权访问、更正、反对处理及删除您的数据。联系方式：globaldouma@gmail.com。</p>
+    <p>数据控制者：DOUMA GLOBAL（DoumaFlow ERP），马里巴马科。联系表单信息仅用于回复您的请求；通过邮件或 WhatsApp 发送给销售团队。您有权访问、更正、反对处理及删除您的数据（马里第 2013-015 号法律，以及适用时的 GDPR）。联系方式：globaldouma@gmail.com。保存期限：最长 24 个月。本文本仅供参考，将由律师审核确认。</p>
   </div>
 </section>
-<section id="terms" class="legal" hidden>
+<section id="terms" class="legal">
   <div class="w">
     <h2>使用条款</h2>
     <p>文件由律师最终确定中：目的、用户账户、订阅与定价、支付方式（Wave、Orange Money、Moov Money、Stripe、银行转账）、终止、责任、数据保护及适用法律。在此之前，服务的使用受订阅时显示的条件约束。</p>

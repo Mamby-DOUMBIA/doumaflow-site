@@ -39,17 +39,6 @@ header .w{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:
 header a{text-decoration:none}
 .logo{display:flex;align-items:center;gap:10px;font:800 1.28rem 'Bricolage Grotesque';margin-inline-end:auto;color:#fff}
 .logo svg{display:block}
-.logo-name{display:flex;flex-direction:column;line-height:1.2}
-.logo-name small{font:500 .68rem/1.35 Inter,system-ui,sans-serif;color:#9fb8b2;letter-spacing:.01em;white-space:nowrap}
-@media(max-width:560px){.logo-name small{display:none}}
-
-/* Bouton bascule clair/sombre (header toujours sombre) */
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e6f0ed;cursor:pointer;transition:background .15s}
-.theme-btn:hover{background:rgba(255,255,255,.16);color:#fff}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.theme-btn .ic-moon{display:none}
-html[data-theme="dark"] .theme-btn .ic-sun{display:none}
-html[data-theme="dark"] .theme-btn .ic-moon{display:block}
 nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 nav a.nl{padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500;color:#dbe7e4;min-height:44px;display:inline-flex;align-items:center}
 nav a.nl:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -57,7 +46,6 @@ nav a.nl:hover{background:rgba(255,255,255,.1);color:#fff}
 
 /* Buttons */
 .b{display:inline-block;background:var(--am);color:var(--am-ink);border:2px solid var(--am);border-radius:10px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
-button.b{font-family:inherit}
 .b:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(242,177,52,.3)}
 .b.o{background:none;color:inherit;border-color:currentColor}
 .b.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(4px)}
@@ -122,7 +110,7 @@ button.b{font-family:inherit}
 [dir="rtl"] .plan .popbadge{transform:translateX(50%)}
 .plan h3{font-size:1.3rem;margin-bottom:2px}
 .plan .for{font-size:.82rem;color:var(--mut);min-height:2.6em}
-.price{font:800 1.9rem 'Bricolage Grotesque';margin:6px 0 2px;color:var(--tx)}
+.price{font:800 1.9rem 'Bricolage Grotesque';margin:6px 0 2px;color:var(--ink)}
 .price small{font:500 .8rem Inter;color:var(--mut)}
 .plan ul{list-style:none;padding:0;margin:12px 0 14px;font-size:.87rem;color:var(--tx);flex:1}
 .plan ul li{padding:5px 0 5px 24px;position:relative;border-bottom:1px dashed var(--line)}
@@ -144,10 +132,9 @@ button.b{font-family:inherit}
 table{border-collapse:collapse;width:100%;min-width:680px;font-size:.88rem}
 th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line)}
 thead th{background:var(--ink);color:#fff;font:600 .8rem Inter;letter-spacing:.04em;text-transform:uppercase}
-tbody th{font-weight:600;color:var(--tx)}
+tbody th{font-weight:600;color:var(--ink)}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 tbody tr:hover{background:#f2f7f5}
-html[data-theme="dark"] tbody tr:hover{background:rgba(255,255,255,.045)}
 .yes{color:var(--ok);font-weight:700}.no{color:#b0563f;font-weight:600}
 
 /* FAQ */
@@ -174,7 +161,7 @@ textarea{resize:vertical;min-height:96px}
 
 /* Trust */
 .trust{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.trust .t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-size:.88rem;font-weight:600;color:var(--tx)}
+.trust .t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-size:.88rem;font-weight:600;color:var(--ink)}
 .trust .t small{display:block;font-weight:400;color:var(--mut);font-size:.78rem;margin-top:3px}
 
 /* CTA band */
@@ -185,21 +172,6 @@ textarea{resize:vertical;min-height:96px}
 /* Legal */
 .legal h2{font-size:1.35rem}
 .legal p{font-size:.9rem;color:var(--mut)}
-.legal .w{position:relative}
-.legal-x{position:absolute;top:4px;inset-inline-end:0;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:1.15rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.legal-x:hover{color:var(--tx);border-color:var(--mut)}
-
-/* Modale « créer mon entreprise » */
-.modal{position:fixed;inset:0;background:rgba(11,36,31,.55);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;backdrop-filter:blur(3px)}
-.modal[hidden]{display:none}
-.modal-card{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;max-width:430px;width:100%;box-shadow:var(--sh-3);text-align:center}
-.modal-card h3{font-size:1.35rem}
-.modal-card>p{color:var(--mut);font-size:.92rem}
-.modal-card>.b{display:block;margin:20px 0 14px;text-align:center}
-.modal-x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:var(--mut);font-size:1.5rem;line-height:1;cursor:pointer;padding:6px 10px;border-radius:8px}
-.modal-x:hover{color:var(--tx);background:rgba(127,127,127,.12)}
-.sm-login{font-size:.85rem;color:var(--mut);margin:0}
-.sm-login a{color:var(--ok);font-weight:600}
 
 footer{background:var(--ink2);color:#c3d4cf;padding:48px 0 32px;font-size:.88rem}
 footer .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:28px}
@@ -245,7 +217,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
 .wa-x{background:none;border:0;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;padding:4px 8px;border-radius:6px}
 .wa-x:hover{background:rgba(255,255,255,.14)}
 .wa-panel-body{padding:14px 14px 4px}
-.wa-hi{font:700 1.02rem 'Bricolage Grotesque',sans-serif;margin:0 0 4px;color:var(--tx)}
+.wa-hi{font:700 1.02rem 'Bricolage Grotesque',sans-serif;margin:0 0 4px;color:var(--ink)}
 .wa-sub{margin:0 0 12px;font-size:.85rem;color:var(--mut)}
 .wa-motifs{display:flex;flex-direction:column;gap:8px}
 .wa-motif{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx);font-size:.88rem;font-weight:500;transition:border-color .12s,background .12s}
@@ -306,16 +278,17 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
   .hero .btnrow{flex-direction:column;align-items:stretch}
   .hero .btnrow .b{text-align:center}
 }
-/* ===== Thème sombre : data-theme posé par theme-init.js avant le premier rendu ===== */
-html[data-theme="dark"]{color-scheme:dark;--bg:#0c1715;--card:#13241f;--tx:#e8f0ee;--mut:#a9bdb7;--line:#2b423b;--ok:#4cc38a}
-html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#0f1d19}
-html[data-theme="dark"] .product-shot figcaption{background:var(--card);color:var(--tx)}
-html[data-theme="dark"] details{background:var(--card)}
-html[data-theme="dark"] .step,html[data-theme="dark"] .card,html[data-theme="dark"] .g3>div,html[data-theme="dark"] .plan,html[data-theme="dark"] .cinfo .row,html[data-theme="dark"] form{background:var(--card);border-color:var(--line)}
-html[data-theme="dark"] .scroll{background:var(--card)}
-html[data-theme="dark"] footer{background:#081310}
-html[data-theme="dark"] .wa-motif:hover{background:rgba(37,211,102,.12)}
-html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[data-tip]:focus-visible::after{background:#e8f0ee;color:#10322b}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#0c1715;--card:#13241f;--tx:#e8f0ee;--mut:#a9bdb7;--line:#2b423b}
+  input,textarea,select{background:#0f1d19}
+  .product-shot figcaption{background:var(--card);color:var(--tx)}
+  details{background:var(--card)}
+  .step,.card,.g3>div,.plan,.cinfo .row,form{background:var(--card);border-color:var(--line)}
+  .scroll{background:var(--card)}
+  footer{background:#081310}
+  .wa-motif:hover{background:rgba(37,211,102,.12)}
+  .wa[data-tip]:hover::after,.wa[data-tip]:focus-visible::after{background:#e8f0ee;color:#10322b}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,.plan,.g3>div,.card,.wa,.wa-motif,.product-shot img{transition:none}}
 
 /* Language switcher */
