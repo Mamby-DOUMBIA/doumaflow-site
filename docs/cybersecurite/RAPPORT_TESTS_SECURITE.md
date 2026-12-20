@@ -29,9 +29,12 @@ Méthode : revue manuelle du code, tests unitaires ad hoc, requêtes HTTP réell
 | T19 | Erreurs verbeuses | ✅ | `serverError` → « Erreur interne du serveur » générique |
 | T20 | RLS Supabase | ✅ | 3 tables, RLS ON, zéro policy → accès public impossible |
 | T21 | CORS | ✅ | Pas d'`Access-Control-Allow-Credentials` ; `ACAO:*` plateforme sans impact |
-| T22 | CSP déployée | ⏳ | À vérifier post-déploiement (`curl -sI … | grep CSP`) |
+| T22 | CSP déployée | ✅ | `curl -sI` prod → CSP + COOP présents (déploiement `265287c`) |
 | T23 | Turnstile | ⏳ | Non configuré — test après activation |
-| T24 | Scanner (OWASP ZAP) | ⏳ | Recommandé post-déploiement sur preview Vercel |
+| T24 | Scanner (OWASP ZAP) | ⏳ | Recommandé sur preview/prod une fois env configurées |
+| T25 | `/api/leads` prod | ✅ fail-closed | `db_not_configured` tant que les env Vercel ne sont pas renseignées |
+| T26 | `/api/admin/leads` prod | ✅ fail-closed | 401 « ADMIN_TOKEN non configuré » sans jeton |
+| T27 | `/admin` prod | ✅ | 200, page statique noindex, JS externalisé |
 
 ## Non-régression fonctionnelle
 
