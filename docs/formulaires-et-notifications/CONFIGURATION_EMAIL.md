@@ -8,6 +8,19 @@
 
 ## 2. Variables d'environnement Vercel
 
+**Configuration intermédiaire actuelle** (aucun domaine vérifié pour l'instant) :
+
+```
+RESEND_API_KEY=re_xxx
+EMAIL_FROM=DoumaFlow <onboarding@resend.dev>
+EMAIL_TO=foussenytraoreprof@gmail.com   # unique destinataire autorisé par Resend en mode test
+ACK_EMAIL_ENABLED=false                  # les accusés aux visiteurs échoueraient (destinataires arbitraires)
+```
+
+> ⚠️ `onboarding@resend.dev` ne peut écrire QU'à l'adresse du propriétaire du compte Resend. Dès qu'un domaine est vérifié, remettre `EMAIL_FROM=DoumaFlow <contact@doumaflow.com>`, `EMAIL_TO=globaldouma@gmail.com` et `ACK_EMAIL_ENABLED=true`.
+
+Configuration cible :
+
 ```
 RESEND_API_KEY=re_xxx
 EMAIL_FROM=DoumaFlow <contact@doumaflow.com>
