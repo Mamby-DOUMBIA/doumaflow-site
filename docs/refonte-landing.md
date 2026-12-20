@@ -199,4 +199,8 @@ Pour chaque format :
 
 - Pas de captures d'écran réelles par breakpoint : la validation visuelle 320→1920 px et le test réel WhatsApp restent à faire dans le navigateur (preview locale `http://localhost:8901` ou déploiement Vercel).
 - Quelques styles inline de marge/couleur subsistent dans le HTML (cosmétique, sans impact responsive).
-- Le menu mobile ne gère pas `Escape` pour fermer le panneau nav (amélioration possible, non bloquante).
+
+## 7. Correctifs complémentaires (2e passe)
+
+- `assets/site.js` : fermeture du menu mobile avec `Échap` + refocus sur le bouton burger.
+- `assets/site.css` : suppression des anciennes règles RTL `.wa-panel` contradictoires ; passage à gauche du dispositif WhatsApp en `[dir="rtl"]` (FAB, panneau, infobulle) ; centrage `.popbadge` corrigé en RTL ; `.logo` et `.limits dd` passés en propriétés logiques (`margin-inline-end`, `text-align:end`).

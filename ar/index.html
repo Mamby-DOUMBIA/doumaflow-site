@@ -60,6 +60,7 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#features">انتقل إلى المحتوى</a>
@@ -68,8 +69,12 @@
   <div class="w">
     <a class="logo" href="#top" aria-label="DoumaFlow ERP — الرئيسية">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
+      <span class="logo-name">DoumaFlow ERP<small>كل مؤسستك، في منصة واحدة.</small></span>
     </a>
+    <button id="theme" class="theme-btn" type="button" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
     <div class="lang" role="navigation" aria-label="اللغة">
       <a href="../" hreflang="fr">FR</a>
       <a href="../en/" hreflang="en">EN</a>
@@ -89,6 +94,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">تسجيل الدخول</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">ابدأ مجاناً</a>
+      <button class="b sm" id="cta-signup" type="button" data-ev="signup">إنشاء مؤسستي</button>
     </nav>
   </div>
 </header>
@@ -372,7 +378,7 @@
     <span class="eyebrow">الثقة</span>
     <h2>بياناتكم، في أمان</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">بنية سحابية<small>Supabase، تشفير أثناء النقل وفي الراحة</small></div>
+      <div class="t">بنية سحابية<small>تشفير أثناء النقل وفي الراحة</small></div>
       <div class="t">عزل حسب المنظمة<small>بيانات كل شركة معزولة</small></div>
       <div class="t">سجل تدقيق<small>تتبع معتمد لكل إجراء</small></div>
       <div class="t">أدوار وصلاحيات<small>وصول حسب الوحدة والملف</small></div>
@@ -405,7 +411,7 @@
       <details><summary>كيف يتم الدفع؟</summary><p>للخطط المدفوعة، يتم الدفع عبر Wave أو Orange Money أو Moov Money أو بطاقة بنكية (Stripe) أو تحويل يدوي حسب الخيارات المفعلة. تُفعّل الخطة بعد تأكيد الدفع.</p></details>
       <details><summary>كيف يتم تجديد الاشتراك؟</summary><p>تتجدد الاشتراكات الشهرية بالدفع؛ تصلكم تذكيرات قبل الانتهاء. إدارة الاشتراك (التجديد، تغيير الخطة، السجل) متاحة في مساحة عملكم.</p></details>
       <details><summary>هل يمكن تغيير الخطة؟</summary><p>نعم، يمكنكم الانتقال إلى خطة أعلى أو أدنى من مساحة الاشتراك؛ تُعدّل الصلاحيات والحصص وفقاً لذلك.</p></details>
-      <details><summary>هل بياناتي محفوظة وآمنة؟</summary><p>بياناتكم مستضافة على بنية سحابية آمنة (Supabase)، مشفرة أثناء النقل وفي الراحة، ومعزولة لكل منظمة. يسجل سجل التدقيق المعتمد كل إجراء.</p></details>
+      <details><summary>هل بياناتي محفوظة وآمنة؟</summary><p>بياناتكم مستضافة على بنية سحابية آمنة، مشفرة أثناء النقل وفي الراحة، ومعزولة لكل منظمة. يسجل سجل التدقيق المعتمد كل إجراء.</p></details>
       <details><summary>هل يمكن الوصول إلى التطبيق من الهاتف؟</summary><p>نعم: DoumaFlow ERP تطبيق ويب متجاوب مع وضع عدم الاتصال (PWA) مشمول من خطة Solo.</p></details>
       <details><summary>كيف أتواصل مع الدعم؟</summary><p>عبر البريد الإلكتروني و<a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> ونموذج الاتصال في الموقع، وكذلك من المساعدة المدمجة في التطبيق. خطط Pro وما فوقها تشمل دعماً مخصصاً.</p></details>
       <details><summary>هل يمكن تصدير بياناتي؟</summary><p>نعم: يمكن تصدير جميع بياناتكم في أي وقت إلى CSV وExcel وPDF (الفواتير، الدفاتر، الكشوف، اليوميات).</p></details>
@@ -491,19 +497,19 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="legal-notice" class="legal">
+<section id="legal-notice" class="legal" hidden>
   <div class="w">
     <h2>الإشعار القانوني</h2>
-    <p>الناشر: DoumaFlow ERP، تديره DOUMA GLOBAL، مالي. مدير النشر: DOUMA GLOBAL. مستضيف الموقع: Vercel Inc.، 440 N Barranca Ave #4133, Covina, CA 91723, USA. الاتصال: globaldouma@gmail.com · +223 83 42 45 47. السجل التجاري (RCCM) والرقم الضريبي (NIF): التسجيل جارٍ.</p>
+    <p>الناشر: DoumaFlow ERP، تديره DOUMA GLOBAL، مالي. مدير النشر: DOUMA GLOBAL. الاتصال: globaldouma@gmail.com · +223 83 42 45 47.</p>
   </div>
 </section>
-<section id="privacy" class="legal alt">
+<section id="privacy" class="legal alt" hidden>
   <div class="w">
     <h2>الخصوصية</h2>
-    <p>مسؤول المعالجة: DOUMA GLOBAL (DoumaFlow ERP)، مالي. تُستخدم معلومات نموذج الاتصال فقط للرد على طلبكم؛ تُرسل عبر البريد الإلكتروني أو WhatsApp إلى فريق المبيعات. لكم حق الوصول والتصحيح والاعتراض والحذف (القانون المالي رقم 2013-015 وحيثما ينطبق GDPR). الاتصال: globaldouma@gmail.com. مدة الاحتفاظ: 24 شهراً كحد أقصى. هذا النص مقدم للمعلومات وسيتم اعتماده من قبل محامٍ.</p>
+    <p>مسؤول المعالجة: DOUMA GLOBAL (DoumaFlow ERP)، مالي. تُستخدم معلومات نموذج الاتصال فقط للرد على طلبكم؛ تُرسل عبر البريد الإلكتروني أو WhatsApp إلى فريق المبيعات. لكم حق الوصول والتصحيح والاعتراض والحذف. الاتصال: globaldouma@gmail.com.</p>
   </div>
 </section>
-<section id="terms" class="legal">
+<section id="terms" class="legal" hidden>
   <div class="w">
     <h2>شروط الاستخدام</h2>
     <p>وثيقة قيد الإعداد من قبل محامٍ: الغرض، حساب المستخدم، الاشتراكات والأسعار، وسائل الدفع (Wave، Orange Money، Moov Money، Stripe، تحويل بنكي)، الإنهاء، المسؤولية، حماية البيانات والقانون المعمول به. حتى ذلك الحين، يخضع استخدام الخدمة للشروط المعروضة عند الاشتراك.</p>

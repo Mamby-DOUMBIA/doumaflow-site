@@ -391,6 +391,13 @@ if (mbtn && nav) {
     mbtn.setAttribute('aria-expanded', open);
   });
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('on'); mbtn.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('on')) {
+      nav.classList.remove('on');
+      mbtn.setAttribute('aria-expanded', 'false');
+      mbtn.focus();
+    }
+  });
 }
 
 /* Anti-spam optionnel : Cloudflare Turnstile (injecté uniquement si configuré) */
@@ -466,6 +473,136 @@ if (SITE.turnstileSiteKey && fbtn) {
 /* Événements analytics (Plausible, si présent) */
 document.querySelectorAll('[data-ev]').forEach(a =>
   a.addEventListener('click', () => window.plausible && plausible(a.dataset.ev)));
+
+/* ===== UI : thème, modale « créer mon entreprise », pages légales ===== */
+const UI_I18N = {
+  fr: {
+    toDark: 'Passer en mode sombre', toLight: 'Passer en mode clair',
+    smTitle: 'Créez votre espace DoumaFlow ERP',
+    smText: 'Gratuit pour démarrer, sans carte bancaire. Configurez votre entreprise et commencez à gérer en quelques minutes.',
+    smCta: 'Commencer gratuitement', smLogin: 'Vous avez déjà un compte ?', login: 'Se connecter', close: 'Fermer'
+  },
+  en: {
+    toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
+    smTitle: 'Create your DoumaFlow ERP workspace',
+    smText: 'Free to start, no credit card required. Set up your business and start managing in minutes.',
+    smCta: 'Start for free', smLogin: 'Already have an account?', login: 'Sign in', close: 'Close'
+  },
+  bm: {
+    toDark: 'Mode sombre la', toLight: 'Mode clair la',
+    smTitle: 'DoumaFlow ERP espace-w da',
+    smText: 'Baara kelen na baara kelen, carte bancaire té. Kènè-w da ani bàara ka dón ka dòn.',
+    smCta: 'Ka bàara fó baara kelen na', smLogin: 'Konti béɛ bɛ?', login: 'Ka mar', close: 'Kàn'
+  },
+  zh: {
+    toDark: '切换到深色模式', toLight: '切换到浅色模式',
+    smTitle: '创建您的 DoumaFlow ERP 工作区',
+    smText: '免费开始，无需信用卡。配置您的企业，几分钟内即可开始管理。',
+    smCta: '免费开始', smLogin: '已有账户？', login: '登录', close: '关闭'
+  },
+  ar: {
+    toDark: 'التبديل إلى الوضع الداكن', toLight: 'التبديل إلى الوضع الفاتح',
+    smTitle: 'أنشئ مساحة DoumaFlow ERP الخاصة بك',
+    smText: 'ابدأ مجاناً دون بطاقة بنكية. هيئ مؤسستك وابدأ الإدارة في دقائق.',
+    smCta: 'ابدأ مجاناً', smLogin: 'لديك حساب بالفعل؟', login: 'تسجيل الدخول', close: 'إغلاق'
+  }
+};
+const U = UI_I18N[SITE_LANG] || UI_I18N.fr;
+
+/* Bascule clair/sombre : data-theme (posé par theme-init.js) + persistance. */
+const themeBtn = document.getElementById('theme');
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('df-theme', t); } catch (e) {}
+  if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? U.toLight : U.toDark);
+  const mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.setAttribute('content', t === 'dark' ? '#0c1715' : '#10322b');
+}
+if (themeBtn) {
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+  themeBtn.addEventListener('click', () =>
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+}
+
+/* Modale « Créer mon entreprise » (CTA header → espace de travail). */
+const ctaSignup = document.getElementById('cta-signup');
+if (ctaSignup) {
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.id = 'signupModal';
+  modal.hidden = true;
+  modal.innerHTML =
+    '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sm-title">' +
+    '<button type="button" class="modal-x" aria-label="' + U.close + '">×</button>' +
+    '<h3 id="sm-title"></h3><p></p>' +
+    '<a class="b" href="' + SITE.signupUrl + '"></a>' +
+    '<p class="sm-login"></p></div>';
+  modal.querySelector('#sm-title').textContent = U.smTitle;
+  modal.querySelector('.modal-card > p').textContent = U.smText;
+  const ctaA = modal.querySelector('.modal-card > .b');
+  ctaA.textContent = U.smCta;
+  const lp = modal.querySelector('.sm-login');
+  lp.appendChild(document.createTextNode(U.smLogin + ' '));
+  const la = document.createElement('a');
+  la.href = SITE.appUrl;
+  la.textContent = U.login;
+  lp.appendChild(la);
+  document.body.appendChild(modal);
+
+  const openModal = () => {
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-x').focus();
+  };
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    ctaSignup.focus();
+  };
+  ctaSignup.addEventListener('click', openModal);
+  modal.querySelector('.modal-x').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  ctaA.addEventListener('click', () => window.plausible && plausible('signup_modal'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+}
+
+/* Pages légales : contenu masqué par défaut, affiché au clic sur les liens
+   du pied de page (Mentions légales / Confidentialité / CGU). */
+const legalSecs = [...document.querySelectorAll('section.legal')];
+if (legalSecs.length) {
+  legalSecs.forEach(sec => {
+    sec.hidden = true;
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'legal-x';
+    x.setAttribute('aria-label', U.close);
+    x.textContent = '×';
+    x.addEventListener('click', () => {
+      legalSecs.forEach(s => { s.hidden = true; });
+      const cols = document.querySelector('footer .cols');
+      if (cols) cols.scrollIntoView();
+    });
+    const w = sec.querySelector('.w');
+    if (w) w.appendChild(x);
+  });
+  const showLegal = id => {
+    const sec = legalSecs.find(s => s.id === id);
+    if (!sec) return;
+    legalSecs.forEach(s => { s.hidden = (s !== sec); });
+    sec.scrollIntoView();
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = (a.getAttribute('href') || '').slice(1);
+    if (legalSecs.some(s => s.id === id)) {
+      a.addEventListener('click', e => { e.preventDefault(); showLegal(id); });
+    }
+  });
+  const h = location.hash.slice(1);
+  if (legalSecs.some(s => s.id === h)) showLegal(h);
+}
 
 /* Année dynamique */
 const y = document.getElementById('y');

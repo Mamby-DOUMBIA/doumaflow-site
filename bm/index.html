@@ -57,6 +57,7 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#functions">N'a fɛn min b'a gèlé</a>
@@ -65,8 +66,12 @@
   <div class="w">
     <a class="logo" href="#top" aria-label="DoumaFlow ERP — na">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
+      <span class="logo-name">DoumaFlow ERP<small>Kènè bɛɛ kelen fa, platform kelen na.</small></span>
     </a>
+    <button id="theme" class="theme-btn" type="button" aria-label="Mode sombre la" title="Mode sombre la">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
     <div class="lang" role="navigation" aria-label="Language">
       <a href="../" hreflang="fr">FR</a>
       <a href="../en/" hreflang="en">EN</a>
@@ -86,6 +91,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">Ka mar</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Ka bàara fó baara kelen na</a>
+      <button class="b sm" id="cta-signup" type="button" data-ev="signup">Kènè kelen da</button>
     </nav>
   </div>
 </header>
@@ -369,7 +375,7 @@
     <span class="eyebrow">Jamanatigiya</span>
     <h2>I don, ka jamana na</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">Infrastructure cloud<small>Supabase, chiffrement transit ani repos la</small></div>
+      <div class="t">Infrastructure cloud<small>Chiffrement transit ani repos la</small></div>
       <div class="t">Isolation par organisation<small>Kɛnè sébɛnfili béɛ don béɛ gèlékelen na</small></div>
       <div class="t">Historique d'audit<small>Traçabilité certifiée action kelen kelen na</small></div>
       <div class="t">Rôles &amp; permissions<small>Accès par module ani profil</small></div>
@@ -402,7 +408,7 @@
       <details><summary>Paiement béɛ minà bàara ?</summary><p>Plans payants ye, paiement bàara Wave, Orange Money, Moov Money, carte bancaire (Stripe) hale virement manuel options activées fè. Plan bé ka na fógó kó paiement confirmation.</p></details>
       <details><summary>Abonnement béɛ minà faara ?</summary><p>Abonnements mensuels bàara paiement fè; relances béɛ kó échéance don. Abonnement gestion (renouvellement, plan changement, historique) espace la.</p></details>
       <details><summary>Plan ye hak·iladóyé ?</summary><p>Iye, plan supérieur hale inférieur fè kó abonnement espace, droits ani quotas ajustés.</p></details>
-      <details><summary>Don béɛ jamana na ani jamanatigiya ye ?</summary><p>Don béɛé kána kan infrastructure cloud sécurisée (Supabase), chiffrés transit ani repos, isolés par organisation. Historique d'audit certifié action kelen kelen na.</p></details>
+      <details><summary>Don béɛ jamana na ani jamanatigiya ye ?</summary><p>Don béɛé kána kan infrastructure cloud sécurisée, chiffrés transit ani repos, isolés par organisation. Historique d'audit certifié action kelen kelen na.</p></details>
       <details><summary>Application béɛ telephone fè àara ?</summary><p>Iye: DoumaFlow ERP application web responsive ani mode hors connexion (PWA) don kó plan Solo fè.</p></details>
       <details><summary>Assistance béɛ n à n àara ?</summary><p>Email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> ani formulaire de contact site la, aide intégrée application fè. Plans Pro hale kó accompagnement dédié.</p></details>
       <details><summary>Don béɛ export béɛ ?</summary><p>Iye: don béɛé· export hak·iladóyé CSV, Excel ani PDF fè (factures, balances, états, journaux).</p></details>
@@ -488,19 +494,19 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="mentions-legales" class="legal">
+<section id="mentions-legales" class="legal" hidden>
   <div class="w">
     <h2>Mentions légales</h2>
-    <p>Éditeur: DoumaFlow ERP, DOUMA GLOBAL dònso, Bamako, Mali. Directeur de publication: DOUMA GLOBAL. Site hébergeur: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Contact: globaldouma@gmail.com · +223 83 42 45 47. RCCM ani NIF: immatriculation kan na.</p>
+    <p>Éditeur: DoumaFlow ERP, DOUMA GLOBAL dònso, Bamako, Mali. Directeur de publication: DOUMA GLOBAL. Contact: globaldouma@gmail.com · +223 83 42 45 47.</p>
   </div>
 </section>
-<section id="confidentialite" class="legal alt">
+<section id="confidentialite" class="legal alt" hidden>
   <div class="w">
     <h2>Confidentialité</h2>
-    <p>Responsable du traitement: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Formulaire de contact don béɛé na fè i fè la dòn sógómà; email hale WhatsApp kó équipe commerciale báara. Don béɛ accès, rectification, opposition ani suppression hakari bèɛ (loi malienne n° 2013-015 ani, hale, RGPD). Contact: globaldouma@gmail.com. Durée de conservation: 24 mois maximum. Texte béɛ indicatif fè, juriste bàara ka validate.</p>
+    <p>Responsable du traitement: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Formulaire de contact don béɛé na fè i fè la dòn sógómà; email hale WhatsApp kó équipe commerciale báara. Don béɛ accès, rectification, opposition ani suppression hakari bèɛ. Contact: globaldouma@gmail.com.</p>
   </div>
 </section>
-<section id="cgu" class="legal">
+<section id="cgu" class="legal" hidden>
   <div class="w">
     <h2>Conditions générales d'utilisation</h2>
     <p>Document juriste bàara kan na: objet, compte utilisateur, abonnements ani tarifs, paiement modalités (Wave, Orange Money, Moov Money, Stripe, virement), résiliation, responsabilité, données protection ani droit applicable. Hak·iladóyé, service utilisation bàara conditions souscription la.</p>
