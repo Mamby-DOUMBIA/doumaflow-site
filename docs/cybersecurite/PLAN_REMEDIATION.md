@@ -12,7 +12,7 @@ Exécuté le 2026-12-20. Statuts : ✅ corrigé dans le code · ⏳ action manue
 | V6 | Injection CSV | Élevée | Préfixe `'` sur cellules `= + - @ TAB CR` | ✅ | Export avec nom `=cmd` → `'=cmd` |
 | V7 | Comparaison jeton | Élevée | `tokenEqual()` via `crypto.timingSafeEqual` | ✅ | `node --check` + revue |
 | V8 | `IP_SALT` vide | Élevée | Repli : sel dérivé de `SUPABASE_SERVICE_ROLE_KEY` | ✅ | Hash non trivial vérifié |
-| V9 | Backend non déployé | Élevée | Commit + push → déploiement Vercel | ⏳ | **Autorisation requise** + variables env |
+| V9 | Backend non déployé | Élevée | Commit `265287c` + env Vercel + redéploiement `dpl_3YJuCrXq` — **en production, testé E2E** | ✅ | Lead test réel + email `sent` + admin 401/200 |
 | V10 | `ACAO: *` | Moyenne | Plateforme Vercel — sans impact (pas de credentials, API sans cookies) ; documenté | ✅ documenté | — |
 | V11 | Rate limit mémoire | Moyenne | Documenté ; Turnstile à activer compense | ✅ documenté | — |
 | V12 | `innerHTML` admin | Faible | Analyse : `esc()` partout + UUID ; script externalisé (CSP) | ✅ | Revue manuelle |

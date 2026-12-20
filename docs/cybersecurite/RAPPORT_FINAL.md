@@ -31,15 +31,28 @@ rate limiter par instance (contournable à grande échelle → Turnstile),
 mono-jeton admin sans MFA (acceptable mono-opérateur), domaine non branché,
 sauvegardes à automatiser.
 
-## Configurations externes restantes (obligatoires)
+## Configurations externes restantes
+
+**Configuré le 2026-12-20** (variables Vercel production + Supabase projet
+`vlirednvxgbwnktuekcg` — tables `leads`/`notification_attempts`/`comments`
+créées, RLS total) :
+
+| Action | État |
+|---|---|
+| Variables env Vercel (10 vars) | ✅ faites via `vercel env add` + redéploiement |
+| `ADMIN_TOKEN` / `CRON_SECRET` / `IP_SALT` | ✅ générés (32 octets base64url) — **à conserver hors dépôt** |
+| `RESEND_API_KEY` | ✅ existante — **domaine non vérifié** : expéditeur `onboarding@resend.dev`, notifications admin → `mdoumbiapromail@gmail.com` (seule adresse autorisée par Resend sans domaine vérifié) |
+| `ACK_EMAIL_ENABLED` | ✅ `false` — les accusés visiteurs échoueraient tant qu'aucun domaine expéditeur n'est vérifié |
+| `WHATSAPP_ENABLED` | ✅ `false` — token Meta non fourni |
+| Test E2E | ✅ lead réel créé + e-mail admin `sent` + PATCH/comment/CSV/stats admin OK + 401 sans jeton |
+
+**Reste à faire** :
 
 | Action | Où | Bloquant ? |
 |---|---|---|
-| Variables env Vercel (11 vars) | Vercel → Settings → Env | **Oui** — sans elles `/api/leads` répond `db_not_configured` |
-| `ADMIN_TOKEN` ≥ 32 car. aléatoires | génération + env | Oui pour `/admin` |
-| `CRON_SECRET` | env Vercel | Pour le cron retry |
-| Cloudflare Turnstile (gratuit) | dashboard CF + `site.js` + env | Non (recommandé) |
-| DNS `doumaflow.com` + SPF/DKIM/DMARC | registrar + Resend | Non (requis pour le domaine custom) |
+| Domaine expéditeur Resend vérifié (`doumaflow.com` ou autre domaine contrôlé) → alors `EMAIL_FROM`/@domaine + `EMAIL_TO` métier + `ACK_EMAIL_ENABLED=true` | Resend → Domains + DNS | Pour les accusés visiteurs et une adresse pro |
+| Cloudflare Turnstile (gratuit) | dashboard CF + `site.js` + `TURNSTILE_SECRET` | Non (recommandé) |
+| DNS `doumaflow.com` + SPF/DKIM/DMARC | registrar | Pour le domaine custom |
 | 2FA comptes Vercel/Supabase/Resend/Meta | dashboards | **Fortement recommandé** |
 | Alertes Vercel + monitoring externe | dashboards | Recommandé |
 | Export SQL mensuel testé | procédure `SAUVEGARDES_*` | Recommandé |

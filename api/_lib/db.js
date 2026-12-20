@@ -90,34 +90,43 @@ export async function listComments(leadId) {
 
 export async function statsLeads() {
   // Comptages par statut via les en-têtes Content-Range (HEAD + count=exact)
-  const out = {};
-  for (const s of ['new', 'unread', 'in_progress', 'waiting', 'done', 'converted', 'rejected', 'archived']) {
+  // — les 8 requêtes partent en parallèle (avant : séquentiel, ~8 allers-retours).
+  const STATUSES = ['new', 'unread', 'in_progress', 'waiting', 'done', 'converted', 'rejected', 'archived'];
+  const counts = await Promise.all(STATUSES.map(async s => {
     const r = await fetch(`${cfg.supabaseUrl}/rest/v1/leads?select=id&status=eq.${s}`, {
       method: 'HEAD', headers: { ...H(), Prefer: 'count=exact' },
     });
     const range = r.headers.get('content-range') || '';
-    out[s] = parseInt(range.split('/')[1] || '0', 10) || 0;
-  }
+    return [s, parseInt(range.split('/')[1] || '0', 10) || 0];
+  }));
+  const out = Object.fromEntries(counts);
   const total = Object.values(out).reduce((a, b) => a + b, 0);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const week = new Date(Date.now() - 7 * 864e5);
-  const p = new URLSearchParams({ select: 'id', created_at: `gte.${today.toISOString()}` });
-  const rd = await req('GET', `leads?${p}`);
-  const pw = new URLSearchParams({ select: 'id', created_at: `gte.${week.toISOString()}` });
-  const rw = await req('GET', `leads?${pw}`);
+  const [rd, rw] = await Promise.all([
+    req('GET', `leads?${new URLSearchParams({ select: 'id', created_at: `gte.${today.toISOString()}` })}`),
+    req('GET', `leads?${new URLSearchParams({ select: 'id', created_at: `gte.${week.toISOString()}` })}`),
+  ]);
   return { byStatus: out, total, today: rd?.length || 0, week: rw?.length || 0 };
 }
 
 // Demandes dont une notification a échoué et mérite une nouvelle tentative.
 export async function retryCandidates(maxAttempts = 5, olderThanMin = 5) {
+  // Une seule requête : tous les échecs assez anciens, comptés en mémoire
+  // (avant : 1 requête + 1 comptage par candidat — N+1 jusqu'à 51 requêtes).
   const since = new Date(Date.now() - olderThanMin * 60000).toISOString();
-  const p = new URLSearchParams({ select: 'lead_id,channel', created_at: `lt.${since}`, status: 'eq.failed' });
+  const p = new URLSearchParams({
+    select: 'lead_id,channel', status: 'eq.failed',
+    created_at: `lt.${since}`, order: 'created_at.asc', limit: '5000',
+  });
   const failed = await req('GET', `notification_attempts?${p}`) || [];
-  // On retente uniquement si le nombre d'échecs est < maxAttempts
+  const counts = new Map();
   const out = [];
   for (const row of failed) {
-    const cnt = await req('GET', `notification_attempts?select=id&lead_id=eq.${row.lead_id}&channel=eq.${row.channel}&status=eq.failed`);
-    if ((cnt?.length || 0) < maxAttempts && !out.some(x => x.lead_id === row.lead_id && x.channel === row.channel)) {
+    const key = `${row.lead_id}|${row.channel}`;
+    const n = (counts.get(key) || 0) + 1;
+    counts.set(key, n);
+    if (n <= maxAttempts && !out.some(x => x.lead_id === row.lead_id && x.channel === row.channel)) {
       out.push({ lead_id: row.lead_id, channel: row.channel });
     }
   }
