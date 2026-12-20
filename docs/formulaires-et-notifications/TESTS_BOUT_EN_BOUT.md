@@ -38,6 +38,25 @@ Pour chaque formulaire (aujourd'hui : démo sur les 5 langues) :
 | Coupure réseau pendant l'envoi | Message d'erreur frontend, données conservées, réessai possible |
 | Page mobile (375 px) | Formulaire et messages OK (CSS existant responsive) |
 
+## Tests E2E exécutés (vercel dev + Supabase simulé + vrais appels Resend)
+
+Environnement : `vercel dev` avec `SUPABASE_URL` pointant vers un mock PostgREST local, `ADMIN_TOKEN`/`CRON_SECRET` de test, `RESEND_API_KEY` réelle du poste.
+
+| Scénario | Résultat |
+|---|---|
+| `POST /api/leads` payload valide | ✅ 200 `{ok:true, reference:"DF-…"}` |
+| Persistance | ✅ ligne `leads` créée (UUID, statuts patchés après dispatch) |
+| Journalisation | ✅ 3 lignes `notification_attempts` (email_admin, email_ack, whatsapp_admin) |
+| E-mail admin | ⚠️ Resend a répondu **422/403 réels** (adresses de test non autorisées avec `onboarding@resend.dev`) → correctement journalisé `failed`, jamais de faux succès |
+| WhatsApp désactivé | ✅ `skipped`, statut `whatsapp_status=skipped` |
+| `GET /api/admin/leads` (Bearer) | ✅ liste + statuts FR |
+| `GET /api/admin/leads?id=` | ✅ détail + tentatives + commentaires |
+| `PATCH` statut + assignation | ✅ persisté |
+| `POST action=comment` | ✅ commentaire inséré |
+| `GET ?stats=1` | ✅ (les compteurs par statut dépendent du filtrage PostgREST réel — le mock ne filtrait pas les HEAD) |
+| `/api/cron/retry` mauvais secret | ✅ 401 |
+| `/api/cron/retry` bon secret | ✅ a retenté une tentative `failed` ancienne (`retried:1`) |
+
 ## Non vérifiable sans comptes externes
 
 La réception réelle des e-mails/WhatsApp ne peut être confirmée qu'après configuration des comptes cibles — le code journalise le statut HTTP du fournisseur (`notification_attempts.http_status`, `detail`) et le bouton **Tester les connexions** vérifie la chaîne complète.
