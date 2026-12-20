@@ -72,6 +72,20 @@ Soumission réelle `POST https://doumaflow.vercel.app/api/leads` → référence
 
 Reste à confirmer : réception effective dans la boîte `foussenytraoreprof@gmail.com` et affichage dans `/admin`.
 
+## Test auth back-office en PRODUCTION (2026-12-20)
+
+| Étape | Résultat |
+|---|---|
+| `login` email+mdp (bootstrap 1er compte) | ✅ 200, token session + user |
+| `me` / `stats` avec session | ✅ 200 |
+| Login mot de passe erroné | ✅ 401 « Email ou mot de passe incorrect » |
+| `change_password` actuel erroné | ✅ 401 |
+| `change_password` correct | ✅ 200, révoque les autres sessions |
+| Re-login nouveau mot de passe | ✅ 200 |
+| `delete` mode `anonymize` | ✅ 200 (PII effacées, ligne conservée) |
+| `delete` mode `purge` | ✅ 200 (cascade demandes+t entatives+commentaires) |
+| `logout` puis appel API | ✅ session révoquée → 401 |
+
 ## Non vérifiable sans comptes externes
 
 La réception réelle des e-mails/WhatsApp ne peut être confirmée qu'après configuration des comptes cibles — le code journalise le statut HTTP du fournisseur (`notification_attempts.http_status`, `detail`) et le bouton **Tester les connexions** vérifie la chaîne complète.
