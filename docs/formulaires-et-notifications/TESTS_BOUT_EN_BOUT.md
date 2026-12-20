@@ -57,6 +57,21 @@ Environnement : `vercel dev` avec `SUPABASE_URL` pointant vers un mock PostgREST
 | `/api/cron/retry` mauvais secret | ✅ 401 |
 | `/api/cron/retry` bon secret | ✅ a retenté une tentative `failed` ancienne (`retried:1`) |
 
+## Test E2E en PRODUCTION (2026-12-20)
+
+Soumission réelle `POST https://doumaflow.vercel.app/api/leads` → référence `DF-MXVQPUO7-CC0G0` :
+
+| Étape | Résultat |
+|---|---|
+| Réponse API | ✅ `{ok:true, reference, email_status:"sent"}` |
+| Persistance Supabase | ✅ ligne `leads` (status `new`, UUID) |
+| E-mail admin Resend | ✅ `sent`, HTTP 200, ID `01a29321-…` → foussenytraoreprof@gmail.com |
+| Accusé visiteur | `skipped` (ACK_EMAIL_ENABLED=false — volontaire, mode test Resend) |
+| WhatsApp | `skipped` (non configuré — pas encore de numéro) |
+| Journal `notification_attempts` | ✅ 3 lignes avec statuts et détails |
+
+Reste à confirmer : réception effective dans la boîte `foussenytraoreprof@gmail.com` et affichage dans `/admin`.
+
 ## Non vérifiable sans comptes externes
 
 La réception réelle des e-mails/WhatsApp ne peut être confirmée qu'après configuration des comptes cibles — le code journalise le statut HTTP du fournisseur (`notification_attempts.http_status`, `detail`) et le bouton **Tester les connexions** vérifie la chaîne complète.
