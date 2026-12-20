@@ -1,0 +1,125 @@
+// Accès à Supabase via l'API REST (PostgREST) — aucune dépendance npm.
+import { cfg, dbConfigured } from './config.js';
+
+const H = () => ({
+  apikey: cfg.supabaseKey,
+  Authorization: `Bearer ${cfg.supabaseKey}`,
+  'Content-Type': 'application/json',
+  Prefer: 'return=representation',
+});
+
+async function req(method, path, body) {
+  if (!dbConfigured()) throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY non configurés');
+  const r = await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, {
+    method,
+    headers: H(),
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`Supabase ${method} ${path} → ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const text = await r.text();
+  return text ? JSON.parse(text) : null;
+}
+
+export function newReference() {
+  const t = Date.now().toString(36).toUpperCase();
+  const r = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return `DF-${t}-${r}`;
+}
+
+export async function insertLead(lead) {
+  const rows = await req('POST', 'leads', lead);
+  return rows?.[0] || null;
+}
+
+export async function insertAttempt(a) {
+  await req('POST', 'notification_attempts', a);
+}
+
+export async function insertComment(leadId, author, body) {
+  await req('POST', 'comments', { lead_id: leadId, author, body });
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const idOk = id => typeof id === 'string' && UUID_RE.test(id);
+const int = (v, dflt, min, max) => {
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
+};
+
+export async function listLeads({ status, formType, q, from, to, limit = 100, offset = 0 } = {}) {
+  const p = new URLSearchParams();
+  p.set('select', '*');
+  p.set('order', 'created_at.desc');
+  p.set('limit', String(int(limit, 100, 1, 500)));
+  p.set('offset', String(int(offset, 0, 0, 100000)));
+  if (status) p.append('status', `eq.${String(status).replace(/[^a-z_]/g, '')}`);
+  if (formType) p.append('form_type', `eq.${String(formType).replace(/[^a-z_]/g, '')}`);
+  if (from) p.append('created_at', `gte.${String(from).slice(0, 40)}`);
+  if (to) p.append('created_at', `lte.${String(to).slice(0, 40)}`);
+  if (q) {
+    // Recherche sur plusieurs colonnes textuelles (PostgREST or=)
+    const like = `*${q.replace(/[(),.*]/g, '')}*`;
+    p.append('or', `(name.ilike.${like},company.ilike.${like},email.ilike.${like},phone.ilike.${like},reference.ilike.${like})`);
+  }
+  return req('GET', `leads?${p}`) || [];
+}
+
+export async function getLead(id) {
+  if (!idOk(id)) return null;
+  const rows = await req('GET', `leads?id=eq.${id}&select=*`);
+  return rows?.[0] || null;
+}
+
+export async function patchLead(id, patch) {
+  if (!idOk(id)) return null;
+  const rows = await req('PATCH', `leads?id=eq.${id}`, { ...patch, updated_at: new Date().toISOString() });
+  return rows?.[0] || null;
+}
+
+export async function listAttempts(leadId) {
+  if (!idOk(leadId)) return [];
+  const p = new URLSearchParams({ select: '*', order: 'created_at.desc', lead_id: `eq.${leadId}` });
+  return req('GET', `notification_attempts?${p}`) || [];
+}
+
+export async function listComments(leadId) {
+  if (!idOk(leadId)) return [];
+  const p = new URLSearchParams({ select: '*', order: 'created_at.asc', lead_id: `eq.${leadId}` });
+  return req('GET', `comments?${p}`) || [];
+}
+
+export async function statsLeads() {
+  // Comptages par statut via les en-têtes Content-Range (HEAD + count=exact)
+  const out = {};
+  for (const s of ['new', 'unread', 'in_progress', 'waiting', 'done', 'converted', 'rejected', 'archived']) {
+    const r = await fetch(`${cfg.supabaseUrl}/rest/v1/leads?select=id&status=eq.${s}`, {
+      method: 'HEAD', headers: { ...H(), Prefer: 'count=exact' },
+    });
+    const range = r.headers.get('content-range') || '';
+    out[s] = parseInt(range.split('/')[1] || '0', 10) || 0;
+  }
+  const total = Object.values(out).reduce((a, b) => a + b, 0);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const week = new Date(Date.now() - 7 * 864e5);
+  const p = new URLSearchParams({ select: 'id', created_at: `gte.${today.toISOString()}` });
+  const rd = await req('GET', `leads?${p}`);
+  const pw = new URLSearchParams({ select: 'id', created_at: `gte.${week.toISOString()}` });
+  const rw = await req('GET', `leads?${pw}`);
+  return { byStatus: out, total, today: rd?.length || 0, week: rw?.length || 0 };
+}
+
+// Demandes dont une notification a échoué et mérite une nouvelle tentative.
+export async function retryCandidates(maxAttempts = 5, olderThanMin = 5) {
+  const since = new Date(Date.now() - olderThanMin * 60000).toISOString();
+  const p = new URLSearchParams({ select: 'lead_id,channel', created_at: `lt.${since}`, status: 'eq.failed' });
+  const failed = await req('GET', `notification_attempts?${p}`) || [];
+  // On retente uniquement si le nombre d'échecs est < maxAttempts
+  const out = [];
+  for (const row of failed) {
+    const cnt = await req('GET', `notification_attempts?select=id&lead_id=eq.${row.lead_id}&channel=eq.${row.channel}&status=eq.failed`);
+    if ((cnt?.length || 0) < maxAttempts && !out.some(x => x.lead_id === row.lead_id && x.channel === row.channel)) {
+      out.push({ lead_id: row.lead_id, channel: row.channel });
+    }
+  }
+  return out.slice(0, 50);
+}

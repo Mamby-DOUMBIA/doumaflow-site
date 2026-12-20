@@ -1,0 +1,195 @@
+// Envoi des notifications : e-mail (Resend) et WhatsApp (Meta Cloud API).
+// Chaque tentative est journalisée dans notification_attempts.
+import { cfg, emailConfigured, whatsappConfigured } from './config.js';
+import { insertAttempt } from './db.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const FORM_LABELS = {
+  demo_request: 'Demande de démonstration',
+  contact: 'Demande de contact',
+  quote: 'Demande de devis',
+  newsletter: 'Inscription newsletter',
+  support: 'Demande d\u2019assistance',
+  partnership: 'Demande de partenariat',
+  callback: 'Demande de rappel',
+  application: 'Candidature',
+};
+
+function leadRows(lead) {
+  const f = lead.fields || {};
+  const rows = [
+    ['Référence', lead.reference],
+    ['Type de demande', FORM_LABELS[lead.form_type] || lead.form_type],
+    ['Nom', lead.name],
+    ['Entreprise', lead.company],
+    ['Email', lead.email],
+    ['Téléphone', lead.phone || '—'],
+    ['Taille', f.size || '—'],
+    ['Objet', f.subject || '—'],
+    ['Page d\u2019origine', lead.page_url || '—'],
+    ['Langue', lead.locale || '—'],
+    ['Date de réception', new Date(lead.created_at || Date.now()).toLocaleString('fr-FR', { timeZone: 'Africa/Bamako' })],
+  ];
+  if (lead.need) rows.push(['Message', lead.need]);
+  const extras = f.extra || {};
+  for (const [k, v] of Object.entries(extras)) rows.push([k, v]);
+  return rows;
+}
+
+function emailHtml(lead, title) {
+  const rows = leadRows(lead).map(([k, v]) =>
+    `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#333;white-space:nowrap">${esc(k)}</td>` +
+    `<td style="padding:8px 12px;border-bottom:1px solid #eee;color:#222">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
+  return `<!doctype html><html><body style="margin:0;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif">
+  <div style="max-width:640px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8e4">
+    <div style="background:#10322b;color:#fff;padding:20px 28px"><h1 style="margin:0;font-size:18px">${esc(title)}</h1></div>
+    <div style="padding:8px 28px 20px"><table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table></div>
+    <div style="padding:0 28px 24px;color:#888;font-size:12px">DoumaFlow ERP — notification automatique. Référence ${esc(lead.reference)}.</div>
+  </div></body></html>`;
+}
+
+async function sendResend({ to, subject, html, replyTo }) {
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cfg.resendKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: cfg.emailFrom, to, subject, html,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, detail: j.id || j.message || JSON.stringify(j).slice(0, 200) };
+}
+
+async function sendWhatsApp(text, lead) {
+  const to = cfg.whatsappTo.replace(/\D/g, '');
+  // Si un modèle approuvé est configuré, on l'utilise (requis hors fenêtre 24 h).
+  // Convention : le template doit avoir 7 variables de corps {{1}}…{{7}} :
+  // référence, nom, entreprise, email, téléphone, résumé message, page.
+  const payload = cfg.whatsappTemplate
+    ? {
+        messaging_product: 'whatsapp', to, type: 'template',
+        template: {
+          name: cfg.whatsappTemplate,
+          language: { code: cfg.whatsappTemplateLang },
+          components: [{
+            type: 'body',
+            parameters: [
+              lead.reference, lead.name, lead.company || '-', lead.email,
+              lead.phone || '-', String(lead.need || '-').slice(0, 300),
+              lead.page_url || '-',
+            ].map(t => ({ type: 'text', text: String(t).slice(0, 1024) })),
+          }],
+        },
+      }
+    : {
+        messaging_product: 'whatsapp', to, type: 'text',
+        text: { body: text, preview_url: false },
+      };
+  const r = await fetch(`https://graph.facebook.com/v21.0/${cfg.whatsappPhoneId}/messages`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cfg.whatsappToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, detail: j.messages?.[0]?.id || j.error?.message || JSON.stringify(j).slice(0, 200) };
+}
+
+function whatsappText(lead) {
+  const f = lead.fields || {};
+  const label = FORM_LABELS[lead.form_type] || lead.form_type;
+  const lines = [
+    `🔔 ${label} — ${lead.reference}`,
+    `Nom : ${lead.name}`,
+    lead.company ? `Entreprise : ${lead.company}` : null,
+    `Email : ${lead.email}`,
+    lead.phone ? `Tél/WhatsApp : ${lead.phone}` : null,
+    f.size ? `Taille : ${f.size}` : null,
+    lead.need ? `Message : ${String(lead.need).slice(0, 400)}` : null,
+    `Page : ${lead.page_url || '—'}`,
+    `Date : ${new Date(lead.created_at || Date.now()).toISOString()}`,
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+async function record(leadId, channel, result) {
+  try {
+    await insertAttempt({
+      lead_id: leadId, channel, provider: channel.startsWith('email') ? 'resend' : 'meta_whatsapp',
+      status: result.ok ? 'sent' : result.skipped ? 'skipped' : 'failed',
+      detail: String(result.detail || '').slice(0, 500), http_status: result.status || null,
+    });
+  } catch (e) { console.error('[notify] journalisation tentative échouée', e); }
+  return result;
+}
+
+// Résultat global : { email_admin, email_ack, whatsapp_admin } ∈ sent|failed|skipped
+export async function dispatchNotifications(lead) {
+  const out = {};
+  const label = FORM_LABELS[lead.form_type] || 'Nouvelle demande';
+  const recipients = cfg.emailToByForm[lead.form_type] || cfg.emailTo;
+
+  // 1. E-mail admin
+  if (!emailConfigured()) {
+    out.email_admin = await record(lead.id, 'email_admin', { ok: false, skipped: true, detail: 'RESEND_API_KEY non configurée' });
+  } else {
+    const subject = `[${label}] ${lead.name} — ${lead.company} (${lead.reference})`;
+    const res = await sendResend({ to: recipients, subject, html: emailHtml(lead, `${label} — ${lead.reference}`) })
+      .catch(e => ({ ok: false, status: 0, detail: String(e.message || e) }));
+    out.email_admin = await record(lead.id, 'email_admin', res);
+  }
+
+  // 2. Accusé de réception au visiteur
+  if (!cfg.ackEnabled || !emailConfigured() || !lead.email) {
+    out.email_ack = await record(lead.id, 'email_ack', { ok: false, skipped: true, detail: 'accusé désactivé ou email visiteur absent' });
+  } else {
+    const res = await sendResend({
+      to: [lead.email],
+      subject: `Nous avons bien reçu votre demande — ${lead.reference}`,
+      html: emailHtml(lead, 'Votre demande a bien été reçue'),
+      replyTo: cfg.emailFrom.replace(/^.*<|>.*$/g, '') || undefined,
+    }).catch(e => ({ ok: false, status: 0, detail: String(e.message || e) }));
+    out.email_ack = await record(lead.id, 'email_ack', res);
+  }
+
+  // 3. WhatsApp admin (API officielle — nécessite configuration Meta)
+  if (!whatsappConfigured()) {
+    out.whatsapp_admin = await record(lead.id, 'whatsapp_admin', { ok: false, skipped: true, detail: 'WhatsApp non configuré' });
+  } else {
+    const res = await sendWhatsApp(whatsappText(lead), lead)
+      .catch(e => ({ ok: false, status: 0, detail: String(e.message || e) }));
+    out.whatsapp_admin = await record(lead.id, 'whatsapp_admin', res);
+  }
+
+  // Statuts agrégés sur la demande
+  const st = r => (r.ok ? 'sent' : r.skipped ? 'skipped' : 'failed');
+  const emailParts = [st(out.email_admin), st(out.email_ack)];
+  const emailAgg = emailParts.includes('failed') ? 'failed' : emailParts.includes('sent') ? 'sent' : 'skipped';
+  return { results: out, statuses: {
+    email_status: emailAgg,
+    whatsapp_status: st(out.whatsapp_admin),
+    ack_status: st(out.email_ack),
+  } };
+}
+
+// Renvoi manuel / cron d'une notification précise.
+export async function resendChannel(lead, channel) {
+  const label = FORM_LABELS[lead.form_type] || 'Demande';
+  const recipients = cfg.emailToByForm[lead.form_type] || cfg.emailTo;
+  let res;
+  try {
+    if (channel === 'email_admin' && emailConfigured()) {
+      res = await sendResend({ to: recipients, subject: `[Relance] [${label}] ${lead.name} — ${lead.company} (${lead.reference})`, html: emailHtml(lead, `${label} — ${lead.reference}`) });
+    } else if (channel === 'email_ack' && cfg.ackEnabled && emailConfigured() && lead.email) {
+      res = await sendResend({ to: [lead.email], subject: `Nous avons bien reçu votre demande — ${lead.reference}`, html: emailHtml(lead, 'Votre demande a bien été reçue') });
+    } else if (channel === 'whatsapp_admin' && whatsappConfigured()) {
+      res = await sendWhatsApp(whatsappText(lead), lead);
+    } else {
+      res = { ok: false, skipped: true, detail: 'Canal non configuré' };
+    }
+  } catch (e) {
+    res = { ok: false, status: 0, detail: String(e?.message || e) };
+  }
+  return record(lead.id, channel, res);
+}
