@@ -40,6 +40,7 @@ export async function insertComment(leadId, author, body) {
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const FORM_TYPES = ['demo_request', 'contact', 'quote', 'newsletter', 'support', 'partnership', 'callback', 'application'];
 const idOk = id => typeof id === 'string' && UUID_RE.test(id);
 const int = (v, dflt, min, max) => {
   const n = parseInt(v, 10);
@@ -103,11 +104,18 @@ export async function statsLeads() {
   const total = Object.values(out).reduce((a, b) => a + b, 0);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const week = new Date(Date.now() - 7 * 864e5);
-  const [rd, rw] = await Promise.all([
+  const [rd, rw, byFormCounts] = await Promise.all([
     req('GET', `leads?${new URLSearchParams({ select: 'id', created_at: `gte.${today.toISOString()}` })}`),
     req('GET', `leads?${new URLSearchParams({ select: 'id', created_at: `gte.${week.toISOString()}` })}`),
+    Promise.all(FORM_TYPES.map(async t => {
+      const r = await fetch(`${cfg.supabaseUrl}/rest/v1/leads?select=id&form_type=eq.${t}`, {
+        method: 'HEAD', headers: { ...H(), Prefer: 'count=exact' },
+      });
+      const range = r.headers.get('content-range') || '';
+      return [t, parseInt(range.split('/')[1] || '0', 10) || 0];
+    })),
   ]);
-  return { byStatus: out, total, today: rd?.length || 0, week: rw?.length || 0 };
+  return { byStatus: out, byForm: Object.fromEntries(byFormCounts), total, today: rd?.length || 0, week: rw?.length || 0 };
 }
 
 // Demandes dont une notification a échoué et mérite une nouvelle tentative.

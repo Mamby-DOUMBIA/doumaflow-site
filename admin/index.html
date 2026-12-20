@@ -6,77 +6,211 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Centre de contacts — DoumaFlow ERP</title>
 <style>
-  :root{--bg:#f4f6f5;--card:#fff;--ink:#12231e;--mut:#5b6b66;--line:#e2e8e4;--brand:#10322b;--ok:#1d7a4f;--warn:#b0563f;--acc:#0e6e8c}
+  :root{
+    --bg:#f1f5f4;--panel:#fff;--ink:#0f1f1a;--mut:#5d6f69;--line:#e3eae7;
+    --brand:#0d2b23;--brand2:#14503f;--acc:#0e7490;--ok:#15803d;--warn:#b45309;--err:#b91c1c;
+    --radius:14px;--shadow:0 1px 2px rgba(15,31,26,.06),0 8px 24px rgba(15,31,26,.06);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:var(--brand);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  header h1{font-size:17px;margin:0}
-  header .sp{flex:1}
-  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px}
-  button:hover{border-color:var(--acc)}
+  html,body{height:100%}
+  body{margin:0;font:14px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;transition:.15s}
+  button:hover{border-color:var(--acc);color:var(--acc)}
   button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
-  button.danger{color:var(--warn)}
-  input,select,textarea{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-  .wrap{max-width:1200px;margin:0 auto;padding:20px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .card b{display:block;font-size:24px}
-  .card span{color:var(--mut);font-size:12px}
-  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;text-transform:uppercase;color:var(--mut);background:#fafbfa}
-  tr:hover td{background:#f8fbfa;cursor:pointer}
-  .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:#eef2f0;color:#33413c}
-  .st-new{background:#e3f0ff;color:#14548c}.st-in_progress{background:#fef3c7;color:#92400e}.st-done,.st-converted{background:#dcfce7;color:#166534}.st-rejected,.st-archived{background:#f1f1f1;color:#666}
-  .st-failed{background:#fee2e2;color:#991b1b}.st-sent{background:#dcfce7;color:#166534}.st-skipped{background:#f1f1f1;color:#666}
-  .mut{color:var(--mut)} .small{font-size:12px}
-  #login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-  #detail{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-start;justify-content:flex-end;z-index:10}
-  #detail .panel{background:#fff;width:min(560px,100%);height:100%;overflow:auto;padding:24px;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
-  .kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:14px;margin:12px 0}
+  button.primary:hover{background:#0b5f78;color:#fff}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.55;cursor:default}
+  button.sm{padding:4px 10px;font-size:12px;border-radius:7px}
+  input,select,textarea{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid #bae6fd;border-color:var(--acc)}
+  a{color:var(--acc)}
+
+  /* ---------- Login ---------- */
+  #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d2b23,#14503f);z-index:50}
+  #login .box{background:#fff;border-radius:18px;padding:36px;width:min(400px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  #login h1{font-size:20px;margin:0 0 4px}
+  #login .sub{color:var(--mut);font-size:13px;margin-bottom:22px}
+  #login input{width:100%;margin-bottom:12px}
+  #login button{width:100%;padding:11px}
+  #login-err{color:var(--err);font-size:13px;min-height:18px;margin:8px 0 0}
+  .logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand2),var(--acc));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:14px}
+
+  /* ---------- Layout ---------- */
+  #app{display:none;min-height:100vh}
+  .shell{display:flex;min-height:100vh}
+  aside{width:232px;background:var(--brand);color:#dbe7e2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+  aside .brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:12px;align-items:center}
+  aside .brand b{color:#fff;font-size:15px;display:block;line-height:1.2}
+  aside .brand span{font-size:11px;color:#8fb3a7;letter-spacing:.04em;text-transform:uppercase}
+  aside nav{padding:12px 10px;flex:1}
+  aside nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:none;color:#b9cdc4;padding:10px 12px;border-radius:10px;font-weight:600}
+  aside nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+  aside nav button.on{background:rgba(255,255,255,.12);color:#fff}
+  aside nav .ico{width:18px;text-align:center}
+  aside .foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#8fb3a7}
+  aside .foot button{width:100%;margin-top:8px;color:#e8b4b4;border-color:rgba(255,255,255,.15)}
+  main{flex:1;padding:26px 30px;max-width:1240px;width:100%}
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .topbar h2{font-size:21px;margin:0;font-weight:700}
+  .topbar .sp{flex:1}
+
+  /* ---------- Cartes & stats ---------- */
+  .grid{display:grid;gap:14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .card .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .card .v{font-size:26px;font-weight:800;margin-top:4px}
+  .card .v small{font-size:13px;font-weight:600;color:var(--mut)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px}
+  .panel h3{margin:0;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px;display:flex;align-items:center;gap:8px}
+  .panel .body{padding:18px 20px}
+  .bars{display:flex;flex-direction:column;gap:10px}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:12px;font-size:13px}
+  .bar-row .track{height:8px;background:#eef3f1;border-radius:99px;overflow:hidden}
+  .bar-row .fill{height:100%;background:linear-gradient(90deg,var(--brand2),var(--acc));border-radius:99px}
+  .bar-row .n{text-align:right;font-weight:700;color:var(--mut)}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:900px){.cols2{grid-template-columns:1fr}aside{width:64px}aside .brand span,aside nav button span.txt,aside .foot{display:none}aside nav button{justify-content:center;padding:12px}main{padding:16px}}
+
+  /* ---------- Filtres & tableau ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .filters input[type=search]{min-width:230px;flex:1}
+  .table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:860px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:#f8faf9;position:sticky;top:0}
+  tbody tr{cursor:pointer;transition:background .12s}
+  tbody tr:hover{background:#f6faf8}
+  tbody tr:last-child td{border-bottom:none}
+  .lead-name{font-weight:700}
+  .lead-sub{color:var(--mut);font-size:12px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st-new{background:#e0f2fe;color:#075985}.st-unread{background:#ede9fe;color:#5b21b6}
+  .st-in_progress{background:#fef3c7;color:#92400e}.st-waiting{background:#ffedd5;color:#9a3412}
+  .st-done{background:#dcfce7;color:#166534}.st-converted{background:#d1fae5;color:#065f46}
+  .st-rejected{background:#fee2e2;color:#991b1b}.st-archived{background:#f1f5f4;color:#64748b}
+  .ch-sent{background:#dcfce7;color:#166534}.ch-failed{background:#fee2e2;color:#991b1b}.ch-skipped,.ch-pending{background:#f1f5f4;color:#64748b}
+  .dot-fail{color:var(--err)}
+  .loadmore{display:flex;justify-content:center;padding:14px}
+  .empty{padding:50px;text-align:center;color:var(--mut)}
+  .empty .big{font-size:34px;margin-bottom:8px}
+
+  /* ---------- Drawer détail ---------- */
+  #drawer{position:fixed;inset:0;background:rgba(13,43,35,.4);display:none;z-index:30;backdrop-filter:blur(2px)}
+  #drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);background:#fff;box-shadow:-12px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+  #drawer .phead{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:14px}
+  #drawer .phead h2{margin:0;font-size:18px}
+  #drawer .phead .ref{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut)}
+  #drawer .pbody{flex:1;overflow:auto;padding:22px 24px}
+  #drawer .pfoot{padding:14px 24px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+  .sec{margin-bottom:22px}
+  .sec h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:14px}
   .kv b{color:var(--mut);font-weight:600}
-  .att{border-left:3px solid var(--line);padding:4px 10px;margin:6px 0;font-size:12px;color:var(--mut)}
-  .att.sent{border-color:var(--ok)}.att.failed{border-color:var(--warn)}
-  .cmt{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 20px;border-radius:10px;display:none;z-index:20}
-  @media(max-width:640px){.kv{grid-template-columns:1fr}.wrap{padding:12px}}
+  .msgbox{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:14px}
+  .att{display:flex;gap:10px;align-items:baseline;border-left:3px solid var(--line);padding:5px 12px;margin:6px 0;font-size:12.5px;color:var(--mut);background:#fafcfb;border-radius:0 8px 8px 0}
+  .att.sent{border-color:var(--ok)}.att.failed{border-color:var(--err)}.att.skipped{border-color:#cbd5e1}
+  .cmt{border-bottom:1px solid var(--line);padding:10px 0}
+  .cmt b{font-size:13px}.cmt .t{color:var(--mut);font-size:11.5px;margin-left:8px}
+  .cmt p{margin:4px 0 0;font-size:13.5px;white-space:pre-wrap}
+  .chan-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;align-items:center}
+  .chan-row .lbl{color:var(--mut)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- Toast ---------- */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;display:none;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  #toast.err{background:var(--err)}
+
+  @media print{
+    aside,.topbar .sp button,#drawer .pfoot,.no-print{display:none!important}
+    #drawer{position:static;background:none;backdrop-filter:none}
+    #drawer .panel{position:static;width:100%;box-shadow:none}
+    body{background:#fff}
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Centre de contacts &amp; demandes</h1>
-  <span class="sp"></span>
-  <button id="btn-test">Tester les connexions</button>
-  <button id="btn-csv">Exporter CSV</button>
-  <button id="btn-logout" class="danger">Déconnexion</button>
-</header>
-<div class="wrap">
-  <div class="cards" id="cards"></div>
-  <div class="bar">
-    <input id="q" placeholder="Rechercher (nom, email, entreprise, réf.)" size="30">
-    <select id="f-status"><option value="">Tous statuts</option></select>
-    <select id="f-type"><option value="">Tous formulaires</option><option value="demo_request">Démo</option><option value="contact">Contact</option><option value="quote">Devis</option><option value="newsletter">Newsletter</option><option value="support">Assistance</option></select>
-    <input id="f-from" type="date"> <input id="f-to" type="date">
-    <button id="btn-search" class="primary">Filtrer</button>
-  </div>
-  <table>
-    <thead><tr><th>Référence</th><th>Date</th><th>Nom / Entreprise</th><th>Contact</th><th>Type</th><th>Statut</th><th>E-mail</th><th>WhatsApp</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-</div>
 
+<!-- ============ LOGIN ============ -->
 <div id="login">
-  <h2 style="margin-top:0">Accès administrateur</h2>
-  <p class="mut">Entrez le jeton administrateur (ADMIN_TOKEN).</p>
-  <input id="token" type="password" placeholder="Jeton" style="width:100%;margin-bottom:10px">
-  <button id="btn-login" class="primary" style="width:100%">Se connecter</button>
-  <p id="login-err" class="mut" style="color:var(--warn)"></p>
+  <div class="box">
+    <div class="logo-mark">DF</div>
+    <h1>Centre de contacts</h1>
+    <p class="sub">DoumaFlow ERP — administration des demandes</p>
+    <input id="token" type="password" placeholder="Jeton administrateur" autocomplete="off">
+    <button id="btn-login" class="primary">Se connecter</button>
+    <p id="login-err"></p>
+  </div>
 </div>
 
-<div id="detail"><div class="panel" id="panel"></div></div>
-<div class="toast" id="toast"></div>
+<!-- ============ APP ============ -->
+<div id="app">
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="logo-mark" style="margin:0;width:38px;height:38px;font-size:15px">DF</div><div><b>DoumaFlow</b><span>Admin</span></div></div>
+    <nav>
+      <button data-view="dashboard" class="on"><span class="ico">▦</span><span class="txt">Tableau de bord</span></button>
+      <button data-view="leads"><span class="ico">✉</span><span class="txt">Demandes</span></button>
+    </nav>
+    <div class="foot">
+      <div id="who"></div>
+      <button id="btn-test" class="ghost sm">Tester les connexions</button>
+      <button id="btn-logout" class="ghost sm">Déconnexion</button>
+    </div>
+  </aside>
+  <main>
+    <!-- ======== VUE : DASHBOARD ======== -->
+    <section id="view-dashboard">
+      <div class="topbar"><h2>Tableau de bord</h2><span class="sp"></span><button id="btn-refresh" class="ghost sm">Actualiser</button></div>
+      <div class="cards" id="cards"></div>
+      <div class="cols2">
+        <div class="panel"><h3>Demandes par statut</h3><div class="body"><div class="bars" id="status-bars"></div></div></div>
+        <div class="panel"><h3>Demandes par formulaire</h3><div class="body"><div class="bars" id="form-bars"></div></div></div>
+      </div>
+      <div class="panel"><h3>Demandes récentes</h3><div class="body" id="recent" style="padding:0"></div></div>
+    </section>
 
+    <!-- ======== VUE : DEMANDES ======== -->
+    <section id="view-leads" style="display:none">
+      <div class="topbar"><h2>Demandes</h2><span class="sp"></span>
+        <button id="btn-csv" class="primary sm">Exporter CSV</button>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Rechercher : nom, entreprise, email, téléphone, référence…">
+        <select id="f-status"><option value="">Tous les statuts</option></select>
+        <select id="f-type"><option value="">Tous les formulaires</option></select>
+        <input id="f-from" type="date" title="Du">
+        <input id="f-to" type="date" title="Au">
+        <button id="btn-search" class="primary sm">Filtrer</button>
+        <button id="btn-reset" class="ghost sm">Réinitialiser</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Référence</th><th>Reçue le</th><th>Visiteur</th><th>Contact</th><th>Type</th><th>Statut</th><th>Notifications</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="loadmore" id="more-wrap" style="display:none"><button id="btn-more">Charger plus</button></div>
+      <div class="empty" id="empty" style="display:none"><div class="big">📭</div>Aucune demande ne correspond aux filtres.</div>
+    </section>
+  </main>
+</div>
+</div>
+
+<!-- ============ DRAWER DÉTAIL ============ -->
+<div id="drawer"><div class="panel">
+  <div class="phead">
+    <div style="flex:1;min-width:0">
+      <h2 id="d-name">—</h2>
+      <div class="ref" id="d-ref">—</div>
+    </div>
+    <button id="d-print" class="ghost sm no-print" title="Imprimer">🖨</button>
+    <button id="d-close" class="ghost sm no-print">✕</button>
+  </div>
+  <div class="pbody" id="d-body"></div>
+  <div class="pfoot no-print" id="d-actions"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
 <script src="admin.js" defer></script>
 </body>
 </html>
