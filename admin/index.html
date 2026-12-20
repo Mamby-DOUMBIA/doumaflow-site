@@ -34,6 +34,7 @@
   #login button{width:100%;padding:11px}
   #login-err{color:var(--err);font-size:13px;min-height:18px;margin:8px 0 0}
   .logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand2),var(--acc));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:14px}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.5}
 
   /* ---------- Layout ---------- */
   #app{display:none;min-height:100vh}
@@ -118,6 +119,21 @@
   .chan-row .lbl{color:var(--mut)}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap}
 
+  /* ---------- Modale ---------- */
+  .modal{position:fixed;inset:0;background:rgba(13,43,35,.45);display:none;align-items:center;justify-content:center;z-index:40;backdrop-filter:blur(2px)}
+  .modal .box{background:#fff;border-radius:16px;padding:26px;width:min(460px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 6px;font-size:16px}
+  .modal p{color:var(--mut);font-size:13.5px;margin:0 0 16px;line-height:1.55}
+  .modal .choices{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .modal .choice{border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.15s;text-align:left;background:#fff}
+  .modal .choice:hover{border-color:var(--acc);background:#f6faf8}
+  .modal .choice b{display:block;font-size:14px}
+  .modal .choice span{font-size:12.5px;color:var(--mut)}
+  .modal .choice.danger:hover{border-color:var(--err);background:#fef2f2}
+  .modal .actions{display:flex;gap:10px;justify-content:flex-end}
+  button.danger{background:var(--err);border-color:var(--err);color:#fff}
+  button.danger:hover{background:#991b1b;color:#fff}
+
   /* ---------- Toast ---------- */
   #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;display:none;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   #toast.err{background:var(--err)}
@@ -138,9 +154,11 @@
     <div class="logo-mark">DF</div>
     <h1>Centre de contacts</h1>
     <p class="sub">DoumaFlow ERP — administration des demandes</p>
-    <input id="token" type="password" placeholder="Jeton administrateur" autocomplete="off">
+    <input id="login-email" type="email" placeholder="Adresse e-mail" autocomplete="username">
+    <input id="login-pass" type="password" placeholder="Mot de passe" autocomplete="current-password">
     <button id="btn-login" class="primary">Se connecter</button>
     <p id="login-err"></p>
+    <p class="hint">Mot de passe oublié ? Contactez l'administrateur système — il peut réinitialiser le compte.</p>
   </div>
 </div>
 
@@ -152,6 +170,7 @@
     <nav>
       <button data-view="dashboard" class="on"><span class="ico">▦</span><span class="txt">Tableau de bord</span></button>
       <button data-view="leads"><span class="ico">✉</span><span class="txt">Demandes</span></button>
+      <button data-view="compte"><span class="ico">⚙</span><span class="txt">Mon compte</span></button>
     </nav>
     <div class="foot">
       <div id="who"></div>
@@ -192,6 +211,26 @@
       <div class="loadmore" id="more-wrap" style="display:none"><button id="btn-more">Charger plus</button></div>
       <div class="empty" id="empty" style="display:none"><div class="big">📭</div>Aucune demande ne correspond aux filtres.</div>
     </section>
+
+    <!-- ======== VUE : COMPTE ======== -->
+    <section id="view-compte" style="display:none">
+      <div class="topbar"><h2>Mon compte</h2><span class="sp"></span></div>
+      <div class="cols2">
+        <div class="panel"><h3>Identité</h3><div class="body">
+          <div class="kv"><b>Email</b><span id="c-email">—</span></div>
+          <div class="kv" style="margin-top:8px"><b>Session</b><span id="c-via">—</span></div>
+        </div></div>
+        <div class="panel"><h3>Sécurité — changer le mot de passe</h3><div class="body">
+          <div style="display:flex;flex-direction:column;gap:10px;max-width:380px">
+            <input id="c-cur" type="password" placeholder="Mot de passe actuel" autocomplete="current-password">
+            <input id="c-new" type="password" placeholder="Nouveau mot de passe (10 caractères min.)" autocomplete="new-password">
+            <input id="c-new2" type="password" placeholder="Confirmer le nouveau mot de passe" autocomplete="new-password">
+            <div><button id="c-save" class="primary sm">Changer le mot de passe</button></div>
+            <p class="hint" style="margin:0">Les autres sessions actives seront fermées. Votre session actuelle reste ouverte.</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
   </main>
 </div>
 </div>
@@ -211,6 +250,26 @@
 </div></div>
 
 <div class="toast" id="toast"></div>
+
+<!-- ============ MODALE SUPPRESSION ============ -->
+<div class="modal" id="modal-delete"><div class="box">
+  <h3>Supprimer la demande <span id="md-ref" style="font-family:ui-monospace,monospace"></span> ?</h3>
+  <p>Choisissez ce qui advient des données personnelles du visiteur.</p>
+  <div class="choices">
+    <button class="choice" id="md-anon">
+      <b>Anonymiser — conserver les statistiques</b>
+      <span>Nom, email, téléphone et message sont effacés. La demande reste comptabilisée dans les tableaux de bord (RGPD-friendly).</span>
+    </button>
+    <button class="choice danger" id="md-purge">
+      <b>Supprimer définitivement</b>
+      <span>Efface tout : la demande, son historique de notifications et ses commentaires. Action irréversible.</span>
+    </button>
+  </div>
+  <div class="actions">
+    <button class="ghost" id="md-cancel">Annuler</button>
+  </div>
+</div></div>
+
 <script src="admin.js" defer></script>
 </body>
 </html>

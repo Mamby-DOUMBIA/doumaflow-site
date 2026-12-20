@@ -1,8 +1,8 @@
-// API back-office : GET liste/détail/CSV, PATCH statut/champs, POST commentaire.
-// Auth : Authorization: Bearer $ADMIN_TOKEN — jamais exposé côté client.
-import { ok, bad, unauthorized, serverError, readBody, bearerToken, tokenEqual, clientIp, rateLimit } from '../_lib/http.js';
-import { cfg } from '../_lib/config.js';
-import { listLeads, getLead, patchLead, listAttempts, listComments, insertComment, statsLeads } from '../_lib/db.js';
+// API back-office : GET liste/détail/CSV, PATCH statut/champs, POST commentaire,
+// suppression/anonymisation. Auth : session email+mdp ou Bearer ADMIN_TOKEN.
+import { ok, bad, unauthorized, serverError, readBody, clientIp, rateLimit } from '../_lib/http.js';
+import { requireAdmin } from '../_lib/adminAuth.js';
+import { listLeads, getLead, patchLead, listAttempts, listComments, insertComment, statsLeads, deleteLead, anonymizeLead } from '../_lib/db.js';
 import { resendChannel } from '../_lib/notify.js';
 
 const VALID_STATUS = new Set(['new', 'unread', 'in_progress', 'waiting', 'done', 'converted', 'rejected', 'archived']);
@@ -11,21 +11,13 @@ const STATUSES_FR = { new: 'Nouvelle', unread: 'Non lue', in_progress: 'En cours
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const idSafe = id => typeof id === 'string' && UUID_RE.test(id);
 
-function auth(req, res) {
-  if (!cfg.adminToken) { unauthorized(res, 'ADMIN_TOKEN non configuré côté serveur'); return false; }
+async function auth(req, res) {
   const ip = clientIp(req);
-  // Anti force-brute : 10 échecs / 10 min par IP + plafond global de requêtes
-  // (limiteur par instance serverless — voir http.js).
+  // Anti force-brute : plafond de requêtes (limiteur par instance serverless).
   if (!rateLimit(`adminreq:${ip}`, 120, 10 * 60 * 1000)) {
-    unauthorized(res, 'Trop de requêtes, réessayez plus tard'); return false;
+    unauthorized(res, 'Trop de requêtes, réessayez plus tard'); return null;
   }
-  if (!tokenEqual(bearerToken(req) || '', cfg.adminToken)) {
-    if (!rateLimit(`adminauth:${ip}`, 10, 10 * 60 * 1000)) {
-      unauthorized(res, 'Trop de tentatives, réessayez plus tard'); return false;
-    }
-    unauthorized(res); return false;
-  }
-  return true;
+  return requireAdmin(req, res);
 }
 
 // Échappe les guillemets ET neutralise l'injection de formules tableur
@@ -37,7 +29,7 @@ const csv = v => {
 };
 
 export default async function handler(req, res) {
-  if (!auth(req, res)) return;
+  if (!(await auth(req, res))) return;
   try {
     const u = new URL(req.url, 'http://x');
 
@@ -113,6 +105,21 @@ export default async function handler(req, res) {
         : { whatsapp_status: result.ok ? 'sent' : result.skipped ? 'skipped' : 'failed' };
       await patchLead(lead.id, patch).catch(() => {});
       return ok(res, { ok: true, result });
+    }
+
+    // POST /api/admin/leads {action:'delete', id, mode:'anonymize'|'purge'}
+    // anonymize : efface les données personnelles, conserve la ligne (stats).
+    // purge     : suppression définitive (cascade sur tentatives + commentaires).
+    if (req.method === 'POST' && body.action === 'delete') {
+      if (!idSafe(body.id)) return bad(res, 'id requis');
+      const mode = body.mode === 'purge' ? 'purge' : 'anonymize';
+      if (mode === 'purge') {
+        await deleteLead(body.id);
+        return ok(res, { ok: true, mode, detail: 'Demande supprimée définitivement' });
+      }
+      const lead = await anonymizeLead(body.id);
+      if (!lead) return bad(res, 'Demande introuvable');
+      return ok(res, { ok: true, mode, lead, detail: 'Données personnelles anonymisées' });
     }
 
     // PATCH /api/admin/leads?id= → {status?, assignee?, internal_notes?}

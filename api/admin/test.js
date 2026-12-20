@@ -1,16 +1,14 @@
 // POST /api/admin/test {channel:'email'|'whatsapp'|'all'} — vérifie les connexions
 // sans créer de fausse demande commerciale. Auth Bearer ADMIN_TOKEN.
-import { ok, bad, unauthorized, serverError, readBody, bearerToken, tokenEqual, clientIp, rateLimit } from '../_lib/http.js';
-import { cfg, emailConfigured, whatsappConfigured } from '../_lib/config.js';
+import { ok, bad, unauthorized, serverError, readBody, clientIp, rateLimit } from '../_lib/http.js';
+import { requireAdmin } from '../_lib/adminAuth.js';
+import { emailConfigured, whatsappConfigured } from '../_lib/config.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return bad(res, 'Méthode non autorisée');
   const ip = clientIp(req);
   if (!rateLimit(`admintest:${ip}`, 30, 10 * 60 * 1000)) return unauthorized(res, 'Trop de requêtes');
-  if (!cfg.adminToken || !tokenEqual(bearerToken(req) || '', cfg.adminToken)) {
-    if (!rateLimit(`admintestfail:${ip}`, 10, 10 * 60 * 1000)) return unauthorized(res, 'Trop de tentatives');
-    return unauthorized(res);
-  }
+  if (!(await requireAdmin(req, res))) return;
 
   try {
     const body = await readBody(req);

@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 let TOKEN = sessionStorage.getItem('df_admin_token') || '';
+let USER = JSON.parse(sessionStorage.getItem('df_admin_user') || 'null');
 let STATUS_FR = {};
 let FORM_FR = {};
 let OFFSET = 0;
@@ -24,14 +25,27 @@ async function api(path, opts={}){
   if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.error || ('HTTP '+r.status)); }
   return r.json();
 }
-function logout(){ sessionStorage.removeItem('df_admin_token'); TOKEN=''; location.reload(); }
+async function apiAuth(body){
+  const r = await fetch('/api/admin/auth',{method:'POST',headers:{'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error || ('HTTP '+r.status));
+  return j;
+}
+function logout(){
+  if(TOKEN) apiAuth({action:'logout'}).catch(()=>{});
+  sessionStorage.removeItem('df_admin_token'); sessionStorage.removeItem('df_admin_user');
+  TOKEN=''; USER=null; location.reload();
+}
 
 /* ---------- navigation ---------- */
 function showView(name){
   $$('#app aside nav button').forEach(b=>b.classList.toggle('on', b.dataset.view===name));
   $('#view-dashboard').style.display = name==='dashboard' ? '' : 'none';
   $('#view-leads').style.display = name==='leads' ? '' : 'none';
-  if(name==='dashboard') loadDashboard(); else loadList(true);
+  $('#view-compte').style.display = name==='compte' ? '' : 'none';
+  if(name==='dashboard') loadDashboard();
+  else if(name==='leads') loadList(true);
+  else if(name==='compte') loadCompte();
 }
 
 /* ---------- dashboard ---------- */
@@ -143,7 +157,8 @@ window.openDetail = async function(id){
     <button id="d-mail" class="ghost sm">✉ Répondre par e-mail</button>
     <button id="d-wa" class="ghost sm">WhatsApp</button>
     <span style="flex:1"></span>
-    <button id="d-print2" class="ghost sm">🖨 Imprimer</button>`;
+    <button id="d-print2" class="ghost sm">🖨 Imprimer</button>
+    <button id="d-delete" class="danger sm">Supprimer</button>`;
   $('#drawer').style.display='block';
   document.body.style.overflow='hidden';
   $('#d-close').onclick=closeDrawer;
@@ -153,7 +168,26 @@ window.openDetail = async function(id){
   $('#d-addcmt').onclick=addComment;
   $('#d-mail').onclick=()=>{ if(lead.email) location.href='mailto:'+lead.email+'?subject='+encodeURIComponent('Re: '+lead.reference+' — '+lead.company); };
   $('#d-wa').onclick=()=>{ if(lead.phone){const d=lead.phone.replace(/\D/g,'');if(d)window.open('https://wa.me/'+d,'_blank')} };
+  $('#d-delete').onclick=openDeleteModal;
   $$('#d-body [data-chan]').forEach(b=>b.onclick=()=>resend(b.dataset.chan,b));
+}
+
+/* ---------- suppression / anonymisation ---------- */
+function openDeleteModal(){
+  if(!CURRENT)return;
+  $('#md-ref').textContent=CURRENT.reference;
+  $('#modal-delete').style.display='flex';
+}
+function closeDeleteModal(){ $('#modal-delete').style.display='none'; }
+async function deleteLead(mode){
+  if(!CURRENT)return;
+  const id=CURRENT.id;
+  closeDeleteModal();
+  try{
+    await api('',{method:'POST',body:JSON.stringify({action:'delete',id,mode})});
+    toast(mode==='purge'?'Demande supprimée définitivement':'Données personnelles anonymisées');
+    closeDrawer(); loadList(true); loadDashboard();
+  }catch(e){ toast(e.message,true); }
 }
 function closeDrawer(){ $('#drawer').style.display='none'; document.body.style.overflow=''; CURRENT=null; }
 async function saveDetail(){
@@ -173,10 +207,32 @@ async function resend(channel,btn){
   btn.disabled=false;
 }
 
+/* ---------- compte ---------- */
+async function loadCompte(){
+  try{
+    const j = await apiAuth({action:'me'});
+    USER = { ...(j.user || USER || {}), via: j.via };
+    sessionStorage.setItem('df_admin_user', JSON.stringify(USER||{}));
+  }catch(e){ /* session peut-être expirée — api() gèrera le 401 */ }
+  $('#c-email').textContent = USER?.email || '—';
+  $('#c-via').textContent = USER?.via==='token' ? 'Jeton maître (API)' : 'Session utilisateur';
+  $('#c-cur').value=''; $('#c-new').value=''; $('#c-new2').value='';
+}
+async function changePassword(){
+  const cur=$('#c-cur').value, n1=$('#c-new').value, n2=$('#c-new2').value;
+  if(n1.length<10) return toast('10 caractères minimum',true);
+  if(n1!==n2) return toast('Les deux mots de passe ne correspondent pas',true);
+  try{
+    await apiAuth({action:'change_password',current_password:cur,new_password:n1});
+    $('#c-cur').value=''; $('#c-new').value=''; $('#c-new2').value='';
+    toast('Mot de passe modifié — autres sessions fermées');
+  }catch(e){ toast(e.message,true); }
+}
+
 /* ---------- init ---------- */
 async function boot(){
   $('#login').style.display='none'; $('#app').style.display='block';
-  $('#who').textContent='Connecté';
+  $('#who').textContent = USER?.email || 'Connecté';
   initHandlers();
   showView('dashboard');
 }
@@ -190,6 +246,11 @@ function initHandlers(){
   $('#btn-csv').onclick=exportCsv;
   $('#btn-test').onclick=testConnections;
   $('#btn-logout').onclick=logout;
+  $('#c-save').onclick=changePassword;
+  $('#md-anon').onclick=()=>deleteLead('anonymize');
+  $('#md-purge').onclick=()=>deleteLead('purge');
+  $('#md-cancel').onclick=closeDeleteModal;
+  $('#modal-delete').addEventListener('click',e=>{if(e.target.id==='modal-delete')closeDeleteModal()});
   $('#d-close').onclick=closeDrawer;
   $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
@@ -217,11 +278,22 @@ async function testConnections(){
 }
 
 /* ---------- boot ---------- */
-$('#btn-login').onclick=async()=>{
-  TOKEN=$('#token').value.trim(); if(!TOKEN)return;
-  try{ await api('?stats=1'); sessionStorage.setItem('df_admin_token',TOKEN); boot(); }
-  catch(e){ $('#login-err').textContent='Jeton invalide ou service indisponible.'; }
-};
-$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')$('#btn-login').click()});
+async function doLogin(){
+  const email=$('#login-email').value.trim(), password=$('#login-pass').value;
+  if(!email||!password){ $('#login-err').textContent='Renseignez email et mot de passe.'; return; }
+  $('#btn-login').disabled=true;
+  try{
+    const j = await apiAuth({action:'login',email,password});
+    TOKEN=j.token; USER={...j.user, via:'session'};
+    sessionStorage.setItem('df_admin_token',TOKEN);
+    sessionStorage.setItem('df_admin_user',JSON.stringify(USER));
+    boot();
+  }catch(e){
+    $('#login-err').textContent = e.message==='Email ou mot de passe incorrect' ? 'Email ou mot de passe incorrect.' : ('Connexion impossible : '+e.message);
+  }
+  $('#btn-login').disabled=false;
+}
+$('#btn-login').onclick=doLogin;
+$('#login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 if(TOKEN){ boot().catch(e=>{ $('#login').style.display='flex'; $('#login-err').textContent=e.message; }) }
 else { $('#login').style.display='flex'; }

@@ -57,11 +57,35 @@ create table if not exists comments (
 
 create index if not exists comments_lead_idx on comments (lead_id);
 
+-- Comptes administrateurs du back-office (auth email + mot de passe).
+create table if not exists admin_users (
+  id            uuid primary key default gen_random_uuid(),
+  email         text not null unique,
+  name          text,
+  password_hash text not null,          -- format scrypt$sel$hash
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  last_login_at timestamptz
+);
+
+create table if not exists admin_sessions (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references admin_users(id) on delete cascade,
+  token_hash text not null unique,      -- SHA-256 du jeton (jamais le jeton brut)
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists sessions_user_idx on admin_sessions (user_id);
+create index if not exists sessions_expiry_idx on admin_sessions (expires_at);
+
 -- RLS : les fonctions Vercel utilisent la service_role key (bypass RLS).
 -- Aucune politique publique : les données ne sont JAMAIS exposées sans le back-office.
 alter table leads enable row level security;
 alter table notification_attempts enable row level security;
 alter table comments enable row level security;
+alter table admin_users enable row level security;
+alter table admin_sessions enable row level security;
 
 -- Mise à jour automatique de updated_at
 create or replace function touch_updated_at() returns trigger language plpgsql as $$
@@ -69,6 +93,10 @@ begin new.updated_at = now(); return new; end $$;
 
 drop trigger if exists leads_touch on leads;
 create trigger leads_touch before update on leads
+  for each row execute function touch_updated_at();
+
+drop trigger if exists admin_users_touch on admin_users;
+create trigger admin_users_touch before update on admin_users
   for each row execute function touch_updated_at();
 
 -- Privilèges pour la clé secrète (service_role / sb_secret_) utilisée par l'API Vercel.

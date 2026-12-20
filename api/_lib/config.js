@@ -17,6 +17,10 @@ export const cfg = {
   whatsappTemplate: process.env.WHATSAPP_TEMPLATE || '',
   whatsappTemplateLang: process.env.WHATSAPP_TEMPLATE_LANG || 'fr',
   adminToken: process.env.ADMIN_TOKEN || '',
+  // Comptes back-office (email + mot de passe). Utilisés uniquement pour
+  // créer le PREMIER administrateur si la table admin_users est vide.
+  adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
+  adminPassword: process.env.ADMIN_PASSWORD || '',
   cronSecret: process.env.CRON_SECRET || '',
   turnstileSecret: process.env.TURNSTILE_SECRET || '',
 };

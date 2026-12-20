@@ -118,6 +118,92 @@ export async function statsLeads() {
   return { byStatus: out, byForm: Object.fromEntries(byFormCounts), total, today: rd?.length || 0, week: rw?.length || 0 };
 }
 
+/* ---------- Comptes administrateurs & sessions ---------- */
+
+export async function countAdmins() {
+  const r = await fetch(`${cfg.supabaseUrl}/rest/v1/admin_users?select=id`, {
+    method: 'HEAD', headers: { ...H(), Prefer: 'count=exact' },
+  });
+  const range = r.headers.get('content-range') || '';
+  return parseInt(range.split('/')[1] || '0', 10) || 0;
+}
+
+export async function findAdminByEmail(email) {
+  const p = new URLSearchParams({ select: '*', email: `eq.${String(email).toLowerCase()}`, limit: '1' });
+  const rows = await req('GET', `admin_users?${p}`);
+  return rows?.[0] || null;
+}
+
+export async function insertAdmin({ email, name, password_hash }) {
+  const rows = await req('POST', 'admin_users', { email: String(email).toLowerCase(), name, password_hash });
+  return rows?.[0] || null;
+}
+
+export async function updateAdminPassword(id, password_hash) {
+  const rows = await req('PATCH', `admin_users?id=eq.${id}`, { password_hash, updated_at: new Date().toISOString() });
+  return rows?.[0] || null;
+}
+
+export async function touchAdminLogin(id) {
+  await req('PATCH', `admin_users?id=eq.${id}`, { last_login_at: new Date().toISOString() }).catch(() => {});
+}
+
+// Session : le jeton brut n'est JAMAIS stocké — seul son SHA-256.
+export async function insertSession({ user_id, token_hash, expires_at }) {
+  await req('POST', 'admin_sessions', { user_id, token_hash, expires_at });
+}
+
+export async function findSession(tokenHash) {
+  const p = new URLSearchParams({
+    select: '*,admin_users(email,name)',
+    token_hash: `eq.${tokenHash}`,
+    expires_at: `gt.${new Date().toISOString()}`,
+    limit: '1',
+  });
+  const rows = await req('GET', `admin_sessions?${p}`);
+  return rows?.[0] || null;
+}
+
+export async function deleteSession(tokenHash) {
+  await req('DELETE', `admin_sessions?token_hash=eq.${tokenHash}`);
+}
+
+// Révoque toutes les sessions d'un utilisateur sauf celle fournie.
+export async function revokeOtherSessions(userId, keepTokenHash) {
+  await req('DELETE', `admin_sessions?user_id=eq.${userId}&token_hash=neq.${keepTokenHash}`);
+}
+
+/* ---------- Suppression / anonymisation des demandes ---------- */
+
+// Purge définitive : CASCADE supprime aussi notification_attempts et comments.
+export async function deleteLead(id) {
+  if (!idOk(id)) return false;
+  await req('DELETE', `leads?id=eq.${id}`);
+  return true;
+}
+
+// Anonymisation : conserve la ligne (statistiques) mais efface toute donnée
+// personnelle identifiable. email NOT NULL → placeholder local invalide.
+export async function anonymizeLead(id) {
+  if (!idOk(id)) return null;
+  const rows = await req('PATCH', `leads?id=eq.${id}`, {
+    name: '[anonymisé]',
+    company: null,
+    email: `supprime-${id}@anonymized.invalid`,
+    phone: null,
+    need: null,
+    fields: {},
+    page_url: null,
+    referrer: null,
+    user_agent: null,
+    ip_hash: null,
+    internal_notes: null,
+    assignee: null,
+    updated_at: new Date().toISOString(),
+  });
+  return rows?.[0] || null;
+}
+
 // Demandes dont une notification a échoué et mérite une nouvelle tentative.
 export async function retryCandidates(maxAttempts = 5, olderThanMin = 5) {
   // Une seule requête : tous les échecs assez anciens, comptés en mémoire
