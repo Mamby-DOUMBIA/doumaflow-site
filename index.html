@@ -60,25 +60,37 @@
 ]
 </script>
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#fonctionnalites">Aller au contenu</a>
 
 <header>
   <div class="w">
-    <a class="logo" href="#top" aria-label="DoumaFlow ERP — accueil">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
-    </a>
-    <div class="lang" role="navigation" aria-label="Langue">
-      <a href="./" hreflang="fr" class="on" aria-current="true">FR</a>
-      <a href="en/" hreflang="en">EN</a>
-      <a href="bm/" hreflang="bm">BM</a>
-      <a href="zh/" hreflang="zh">中文</a>
-      <a href="ar/" hreflang="ar">عربي</a>
+    <div class="header-top">
+      <div class="brand">
+        <a class="logo" href="#top" aria-label="DoumaFlow ERP — accueil">
+          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
+          DoumaFlow ERP
+        </a>
+        <span class="brand-tagline">Toute votre entreprise, une seule plateforme.</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode sombre">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+        <div class="lang" role="navigation" aria-label="Langue">
+          <a href="./" hreflang="fr" class="on" aria-current="true">FR</a>
+          <a href="en/" hreflang="en">EN</a>
+          <a href="bm/" hreflang="bm">BM</a>
+          <a href="zh/" hreflang="zh">中文</a>
+          <a href="ar/" hreflang="ar">عربي</a>
+        </div>
+        <button id="m" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
-    <button id="m" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav">
+    <nav id="nav" class="primary-nav">
       <a class="nl" href="#fonctionnalites">Fonctionnalités</a>
       <a class="nl" href="#solutions">Solutions</a>
       <a class="nl" href="#secteurs">Secteurs</a>
@@ -89,6 +101,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">Se connecter</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Commencer gratuitement</a>
+      <button class="b sm create-business" type="button" aria-haspopup="dialog" aria-controls="signup-dialog" data-ev="signup">Créer mon Entreprise</button>
     </nav>
   </div>
 </header>
@@ -372,7 +385,7 @@
     <span class="eyebrow">Confiance</span>
     <h2>Vos données, en sécurité</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">Infrastructure cloud<small>Supabase, chiffrement en transit et au repos</small></div>
+      <div class="t">Infrastructure cloud<small>Chiffrement en transit et au repos</small></div>
       <div class="t">Isolation par organisation<small>Les données de chaque entreprise sont cloisonnées</small></div>
       <div class="t">Historique d'audit<small>Traçabilité certifiée de chaque action</small></div>
       <div class="t">Rôles &amp; permissions<small>Accès par module et par profil</small></div>
@@ -405,7 +418,7 @@
       <details><summary>Comment fonctionne le paiement ?</summary><p>Pour les forfaits payants, le paiement s'effectue via Wave, Orange Money, Moov Money, carte bancaire (Stripe) ou virement manuel selon les options activées. Le forfait est activé après confirmation du paiement.</p></details>
       <details><summary>Comment renouveler un abonnement ?</summary><p>Les abonnements mensuels se renouvellent par paiement ; vous recevez des relances avant échéance. La gestion de votre abonnement (renouvellement, changement de formule, historique) est accessible depuis votre espace.</p></details>
       <details><summary>Peut-on changer de formule ?</summary><p>Oui, vous pouvez passer à un forfait supérieur ou inférieur depuis votre espace d'abonnement ; les droits et quotas sont ajustés en conséquence.</p></details>
-      <details><summary>Les données sont-elles conservées et sécurisées ?</summary><p>Vos données sont hébergées sur une infrastructure cloud sécurisée (Supabase), chiffrées en transit et au repos, isolées par organisation. Un historique d'audit certifié trace chaque action.</p></details>
+      <details><summary>Les données sont-elles conservées et sécurisées ?</summary><p>Vos données sont hébergées sur une infrastructure cloud sécurisée, chiffrées en transit et au repos, isolées par organisation. Un historique d'audit certifié trace chaque action.</p></details>
       <details><summary>Puis-je accéder à l'application depuis un téléphone ?</summary><p>Oui : DoumaFlow ERP est une application web responsive et dispose d'un mode hors connexion (PWA) inclus dès le forfait Solo.</p></details>
       <details><summary>Comment contacter l'assistance ?</summary><p>Par email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> et via le formulaire de contact du site, ainsi que depuis l'aide intégrée à l'application. Les forfaits Pro et supérieurs bénéficient d'un accompagnement dédié.</p></details>
       <details><summary>Puis-je exporter mes données ?</summary><p>Oui : toutes vos données sont exportables à tout moment en CSV, Excel et PDF (factures, balances, états, journaux).</p></details>
@@ -491,25 +504,35 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="mentions-legales" class="legal">
+<section id="mentions-legales" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Mentions légales</h2>
-    <p>Éditeur : DoumaFlow ERP, exploitée par DOUMA GLOBAL, Bamako, Mali. Directeur de publication : DOUMA GLOBAL. Hébergeur du site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Contact : globaldouma@gmail.com · +223 83 42 45 47. RCCM et NIF : en cours d'immatriculation.</p>
+    <p>Éditeur : DoumaFlow ERP, exploitée par DOUMA GLOBAL, Bamako, Mali. Directeur de publication : DOUMA GLOBAL. Contact : globaldouma@gmail.com · +223 83 42 45 47.</p>
   </div>
 </section>
-<section id="confidentialite" class="legal alt">
+<section id="confidentialite" class="legal alt" data-legal-content hidden>
   <div class="w">
     <h2>Confidentialité</h2>
-    <p>Responsable du traitement : DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Les informations du formulaire de contact servent uniquement à répondre à votre demande ; elles sont transmises par email ou WhatsApp à l'équipe commerciale. Vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données (loi malienne n° 2013-015 et, le cas échéant, RGPD). Contact : globaldouma@gmail.com. Durée de conservation : 24 mois maximum. Ce texte est fourni à titre indicatif et sera validé par un juriste.</p>
+    <p>Responsable du traitement : DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Les informations du formulaire de contact servent uniquement à répondre à votre demande ; elles sont transmises par email ou WhatsApp à l'équipe commerciale. Vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données. Contact : globaldouma@gmail.com.</p>
   </div>
 </section>
-<section id="cgu" class="legal">
+<section id="cgu" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Conditions générales d'utilisation</h2>
     <p>Document en cours de finalisation par un juriste : objet, compte utilisateur, abonnements et tarifs, modalités de paiement (Wave, Orange Money, Moov Money, Stripe, virement), résiliation, responsabilité, protection des données et droit applicable. En attendant, l'utilisation du service est soumise aux conditions affichées lors de la souscription.</p>
   </div>
 </section>
 </main>
+
+<dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+  <div class="signup-dialog-content">
+    <button class="signup-dialog-close" type="button" aria-label="Fermer">×</button>
+    <span class="eyebrow">DoumaFlow ERP</span>
+    <h2 id="signup-dialog-title">Créez votre espace DoumaFlow ERP</h2>
+    <p>Créez votre compte et configurez l’espace de votre entreprise en quelques minutes.</p>
+    <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Continuer vers la création de mon compte</a>
+  </div>
+</dialog>
 
 <footer>
   <div class="w">
@@ -534,9 +557,9 @@
       </div>
       <div>
         <h4>Légal</h4>
-        <a href="#mentions-legales">Mentions légales</a>
-        <a href="#confidentialite">Confidentialité</a>
-        <a href="#cgu">CGU</a>
+        <a href="#mentions-legales" data-legal-link aria-controls="mentions-legales" aria-expanded="false">Mentions légales</a>
+        <a href="#confidentialite" data-legal-link aria-controls="confidentialite" aria-expanded="false">Confidentialité</a>
+        <a href="#cgu" data-legal-link aria-controls="cgu" aria-expanded="false">CGU</a>
       </div>
     </div>
     <div class="bottom">

@@ -60,25 +60,37 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#features">跳转到内容</a>
 
 <header>
   <div class="w">
-    <a class="logo" href="#top" aria-label="DoumaFlow ERP — 首页">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
-    </a>
-    <div class="lang" role="navigation" aria-label="语言">
-      <a href="../" hreflang="fr">FR</a>
-      <a href="../en/" hreflang="en">EN</a>
-      <a href="../bm/" hreflang="bm">BM</a>
-      <a href="./" hreflang="zh" class="on" aria-current="true">中文</a>
-      <a href="../ar/" hreflang="ar">عربي</a>
+    <div class="header-top">
+      <div class="brand">
+        <a class="logo" href="#top" aria-label="DoumaFlow ERP — 首页">
+          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
+          DoumaFlow ERP
+        </a>
+        <span class="brand-tagline">您的整个企业，一个平台。</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+        <div class="lang" role="navigation" aria-label="语言">
+          <a href="../" hreflang="fr">FR</a>
+          <a href="../en/" hreflang="en">EN</a>
+          <a href="../bm/" hreflang="bm">BM</a>
+          <a href="./" hreflang="zh" class="on" aria-current="true">中文</a>
+          <a href="../ar/" hreflang="ar">عربي</a>
+        </div>
+        <button id="m" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">菜单</button>
+      </div>
     </div>
-    <button id="m" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">菜单</button>
-    <nav id="nav">
+    <nav id="nav" class="primary-nav">
       <a class="nl" href="#features">功能</a>
       <a class="nl" href="#solutions">解决方案</a>
       <a class="nl" href="#sectors">行业</a>
@@ -89,6 +101,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">登录</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">免费开始</a>
+      <button class="b sm create-business" type="button" aria-haspopup="dialog" aria-controls="signup-dialog" data-ev="signup">创建我的企业</button>
     </nav>
   </div>
 </header>
@@ -372,7 +385,7 @@
     <span class="eyebrow">信任</span>
     <h2>您的数据，安全无忧</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">云基础设施<small>Supabase，传输与静态加密</small></div>
+      <div class="t">云基础设施<small>传输与静态加密</small></div>
       <div class="t">按组织隔离<small>每家公司的数据相互隔离</small></div>
       <div class="t">审计历史<small>每项操作的认证可追溯记录</small></div>
       <div class="t">角色与权限<small>按模块与角色控制访问</small></div>
@@ -405,7 +418,7 @@
       <details><summary>付款如何进行？</summary><p>付费套餐可通过 Wave、Orange Money、Moov Money、银行卡（Stripe）或银行转账支付，取决于已启用的选项。套餐在付款确认后启用。</p></details>
       <details><summary>订阅如何续费？</summary><p>月度订阅通过付款续费；到期前您会收到提醒。订阅管理（续费、套餐变更、历史）在工作区内完成。</p></details>
       <details><summary>可以更换套餐吗？</summary><p>可以，您可以在订阅空间中升级或降级套餐，权限和配额将相应调整。</p></details>
-      <details><summary>我的数据是否安全保存？</summary><p>您的数据托管于安全的云基础设施（Supabase），传输与静态加密，按组织隔离。认证审计历史记录每项操作。</p></details>
+      <details><summary>我的数据是否安全保存？</summary><p>您的数据托管于安全的云基础设施，传输与静态加密，按组织隔离。认证审计历史记录每项操作。</p></details>
       <details><summary>可以在手机上使用吗？</summary><p>可以：DoumaFlow ERP 是响应式 Web 应用，自 Solo 套餐起包含离线模式（PWA）。</p></details>
       <details><summary>如何联系支持？</summary><p>通过邮件、<a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> 和本站联系表单，以及应用内帮助。Pro 及以上套餐提供专属支持。</p></details>
       <details><summary>可以导出我的数据吗？</summary><p>可以：您的所有数据可随时导出为 CSV、Excel 和 PDF（发票、账簿、报表、日记账
@@ -492,25 +505,35 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="legal-notice" class="legal">
+<section id="legal-notice" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>法律声明</h2>
-    <p>发布者：DoumaFlow ERP，由 DOUMA GLOBAL 运营，马里巴马科。出版负责人：DOUMA GLOBAL。网站托管方：Vercel Inc.，440 N Barranca Ave #4133, Covina, CA 91723, USA。联系方式：globaldouma@gmail.com · +223 83 42 45 47。商业登记（RCCM）与税号（NIF）：注册进行中。</p>
+    <p>发布者：DoumaFlow ERP，由 DOUMA GLOBAL 运营，马里巴马科。出版负责人：DOUMA GLOBAL。联系方式：globaldouma@gmail.com · +223 83 42 45 47。</p>
   </div>
 </section>
-<section id="privacy" class="legal alt">
+<section id="privacy" class="legal alt" data-legal-content hidden>
   <div class="w">
     <h2>隐私政策</h2>
-    <p>数据控制者：DOUMA GLOBAL（DoumaFlow ERP），马里巴马科。联系表单信息仅用于回复您的请求；通过邮件或 WhatsApp 发送给销售团队。您有权访问、更正、反对处理及删除您的数据（马里第 2013-015 号法律，以及适用时的 GDPR）。联系方式：globaldouma@gmail.com。保存期限：最长 24 个月。本文本仅供参考，将由律师审核确认。</p>
+    <p>数据控制者：DOUMA GLOBAL（DoumaFlow ERP），马里巴马科。联系表单信息仅用于回复您的请求；通过邮件或 WhatsApp 发送给销售团队。您有权访问、更正、反对处理及删除您的数据。联系方式：globaldouma@gmail.com。</p>
   </div>
 </section>
-<section id="terms" class="legal">
+<section id="terms" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>使用条款</h2>
     <p>文件由律师最终确定中：目的、用户账户、订阅与定价、支付方式（Wave、Orange Money、Moov Money、Stripe、银行转账）、终止、责任、数据保护及适用法律。在此之前，服务的使用受订阅时显示的条件约束。</p>
   </div>
 </section>
 </main>
+
+<dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+  <div class="signup-dialog-content">
+    <button class="signup-dialog-close" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">DoumaFlow ERP</span>
+    <h2 id="signup-dialog-title">创建您的 DoumaFlow ERP 工作区</h2>
+    <p>创建您的账户，几分钟内即可配置企业工作区。</p>
+    <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">继续创建我的账户</a>
+  </div>
+</dialog>
 
 <footer>
   <div class="w">
@@ -535,9 +558,9 @@
       </div>
       <div>
         <h4>法律</h4>
-        <a href="#legal-notice">法律声明</a>
-        <a href="#privacy">隐私政策</a>
-        <a href="#terms">使用条款</a>
+        <a href="#legal-notice" data-legal-link aria-controls="legal-notice" aria-expanded="false">法律声明</a>
+        <a href="#privacy" data-legal-link aria-controls="privacy" aria-expanded="false">隐私政策</a>
+        <a href="#terms" data-legal-link aria-controls="terms" aria-expanded="false">使用条款</a>
       </div>
     </div>
     <div class="bottom">

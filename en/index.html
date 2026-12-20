@@ -60,25 +60,37 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#features">Skip to content</a>
 
 <header>
   <div class="w">
-    <a class="logo" href="#top" aria-label="DoumaFlow ERP — home">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
-    </a>
-    <div class="lang" role="navigation" aria-label="Language">
-      <a href="../" hreflang="fr">FR</a>
-      <a href="./" hreflang="en" class="on" aria-current="true">EN</a>
-      <a href="../bm/" hreflang="bm">BM</a>
-      <a href="../zh/" hreflang="zh">中文</a>
-      <a href="../ar/" hreflang="ar">عربي</a>
+    <div class="header-top">
+      <div class="brand">
+        <a class="logo" href="#top" aria-label="DoumaFlow ERP — home">
+          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
+          DoumaFlow ERP
+        </a>
+        <span class="brand-tagline">Your whole business, one platform.</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+        <div class="lang" role="navigation" aria-label="Language">
+          <a href="../" hreflang="fr">FR</a>
+          <a href="./" hreflang="en" class="on" aria-current="true">EN</a>
+          <a href="../bm/" hreflang="bm">BM</a>
+          <a href="../zh/" hreflang="zh">中文</a>
+          <a href="../ar/" hreflang="ar">عربي</a>
+        </div>
+        <button id="m" aria-label="Open menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
-    <button id="m" aria-label="Open menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav">
+    <nav id="nav" class="primary-nav">
       <a class="nl" href="#features">Features</a>
       <a class="nl" href="#solutions">Solutions</a>
       <a class="nl" href="#sectors">Sectors</a>
@@ -89,6 +101,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">Sign in</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Start for free</a>
+      <button class="b sm create-business" type="button" aria-haspopup="dialog" aria-controls="signup-dialog" data-ev="signup">Create my business</button>
     </nav>
   </div>
 </header>
@@ -372,7 +385,7 @@
     <span class="eyebrow">Trust</span>
     <h2>Your data, secured</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">Cloud infrastructure<small>Supabase, encryption in transit and at rest</small></div>
+      <div class="t">Cloud infrastructure<small>Encryption in transit and at rest</small></div>
       <div class="t">Per-organization isolation<small>Each company's data is compartmentalized</small></div>
       <div class="t">Audit history<small>Certified traceability of every action</small></div>
       <div class="t">Roles &amp; permissions<small>Access by module and profile</small></div>
@@ -405,7 +418,7 @@
       <details><summary>How does payment work?</summary><p>For paid plans, payment is made via Wave, Orange Money, Moov Money, bank card (Stripe) or manual transfer depending on enabled options. The plan is activated after payment confirmation.</p></details>
       <details><summary>How do I renew a subscription?</summary><p>Monthly subscriptions renew by payment; you receive reminders before expiry. Subscription management (renewal, plan change, history) is available in your workspace.</p></details>
       <details><summary>Can I change plans?</summary><p>Yes, you can move to a higher or lower plan from your subscription space; rights and quotas adjust accordingly.</p></details>
-      <details><summary>Is my data kept and secure?</summary><p>Your data is hosted on secure cloud infrastructure (Supabase), encrypted in transit and at rest, isolated per organization. A certified audit history tracks every action.</p></details>
+      <details><summary>Is my data kept and secure?</summary><p>Your data is hosted on secure cloud infrastructure, encrypted in transit and at rest, isolated per organization. A certified audit history tracks every action.</p></details>
       <details><summary>Can I access the app from my phone?</summary><p>Yes: DoumaFlow ERP is a responsive web application with an offline mode (PWA) included from the Solo plan.</p></details>
       <details><summary>How do I contact support?</summary><p>By email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> and via the site's contact form, as well as from the in-app help. Pro plans and above include dedicated support.</p></details>
       <details><summary>Can I export my data?</summary><p>Yes: all your data can be exported anytime to CSV, Excel and PDF (invoices, ledgers, statements, journals).</p></details>
@@ -491,25 +504,35 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="legal-notice" class="legal">
+<section id="legal-notice" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Legal notice</h2>
-    <p>Publisher: DoumaFlow ERP, operated by DOUMA GLOBAL, Bamako, Mali. Publication director: DOUMA GLOBAL. Site host: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Contact: globaldouma@gmail.com · +223 83 42 45 47. Trade register (RCCM) and tax ID (NIF): registration in progress.</p>
+    <p>Publisher: DoumaFlow ERP, operated by DOUMA GLOBAL, Bamako, Mali. Publication director: DOUMA GLOBAL. Contact: globaldouma@gmail.com · +223 83 42 45 47.</p>
   </div>
 </section>
-<section id="privacy" class="legal alt">
+<section id="privacy" class="legal alt" data-legal-content hidden>
   <div class="w">
     <h2>Privacy</h2>
-    <p>Data controller: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Contact form information is used solely to respond to your request; it is sent by email or WhatsApp to the sales team. You have the right to access, rectify, object to and delete your data (Malian law no. 2013-015 and, where applicable, GDPR). Contact: globaldouma@gmail.com. Retention period: maximum 24 months. This text is provided for information purposes and will be validated by a lawyer.</p>
+    <p>Data controller: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Contact form information is used solely to respond to your request; it is sent by email or WhatsApp to the sales team. You have the right to access, rectify, object to and delete your data. Contact: globaldouma@gmail.com.</p>
   </div>
 </section>
-<section id="terms" class="legal">
+<section id="terms" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Terms of use</h2>
     <p>Document being finalized by a lawyer: purpose, user account, subscriptions and pricing, payment methods (Wave, Orange Money, Moov Money, Stripe, bank transfer), termination, liability, data protection and applicable law. Until then, use of the service is subject to the conditions displayed at subscription.</p>
   </div>
 </section>
 </main>
+
+<dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+  <div class="signup-dialog-content">
+    <button class="signup-dialog-close" type="button" aria-label="Close">×</button>
+    <span class="eyebrow">DoumaFlow ERP</span>
+    <h2 id="signup-dialog-title">Create your DoumaFlow ERP workspace</h2>
+    <p>Create your account and set up your business workspace in minutes.</p>
+    <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Continue to create my account</a>
+  </div>
+</dialog>
 
 <footer>
   <div class="w">
@@ -534,9 +557,9 @@
       </div>
       <div>
         <h4>Legal</h4>
-        <a href="#legal-notice">Legal notice</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#terms">Terms</a>
+        <a href="#legal-notice" data-legal-link aria-controls="legal-notice" aria-expanded="false">Legal notice</a>
+        <a href="#privacy" data-legal-link aria-controls="privacy" aria-expanded="false">Privacy</a>
+        <a href="#terms" data-legal-link aria-controls="terms" aria-expanded="false">Terms</a>
       </div>
     </div>
     <div class="bottom">

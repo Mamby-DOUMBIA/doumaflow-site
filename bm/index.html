@@ -57,25 +57,37 @@
 ]
 </script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme-init.js"></script>
 </head>
 <body id="top">
 <a class="b skip-link" href="#functions">N'a fɛn min b'a gèlé</a>
 
 <header>
   <div class="w">
-    <a class="logo" href="#top" aria-label="DoumaFlow ERP — na">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
-      DoumaFlow ERP
-    </a>
-    <div class="lang" role="navigation" aria-label="Language">
-      <a href="../" hreflang="fr">FR</a>
-      <a href="../en/" hreflang="en">EN</a>
-      <a href="./" hreflang="bm" class="on" aria-current="true">BM</a>
-      <a href="../zh/" hreflang="zh">中文</a>
-      <a href="../ar/" hreflang="ar">عربي</a>
+    <div class="header-top">
+      <div class="brand">
+        <a class="logo" href="#top" aria-label="DoumaFlow ERP — na">
+          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b134"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#10322b">DF</text></svg>
+          DoumaFlow ERP
+        </a>
+        <span class="brand-tagline">Kènè bɛɛ kelen fa, platform kelen na.</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mode sombre la">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+        <div class="lang" role="navigation" aria-label="Language">
+          <a href="../" hreflang="fr">FR</a>
+          <a href="../en/" hreflang="en">EN</a>
+          <a href="./" hreflang="bm" class="on" aria-current="true">BM</a>
+          <a href="../zh/" hreflang="zh">中文</a>
+          <a href="../ar/" hreflang="ar">عربي</a>
+        </div>
+        <button id="m" aria-label="Menu sénfa" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
-    <button id="m" aria-label="Menu sénfa" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav">
+    <nav id="nav" class="primary-nav">
       <a class="nl" href="#functions">Functions</a>
       <a class="nl" href="#solutions">Solutions</a>
       <a class="nl" href="#sectors">Sectors</a>
@@ -86,6 +98,7 @@
       <a class="nl" href="https://wa.me/22383424547" data-wa="general" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nl" href="https://doumaflow-app.vercel.app/">Ka mar</a>
       <a class="b sm" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Ka bàara fó baara kelen na</a>
+      <button class="b sm create-business" type="button" aria-haspopup="dialog" aria-controls="signup-dialog" data-ev="signup">Kènè kelen da</button>
     </nav>
   </div>
 </header>
@@ -369,7 +382,7 @@
     <span class="eyebrow">Jamanatigiya</span>
     <h2>I don, ka jamana na</h2>
     <div class="trust" style="margin-top:30px">
-      <div class="t">Infrastructure cloud<small>Supabase, chiffrement transit ani repos la</small></div>
+      <div class="t">Infrastructure cloud<small>Chiffrement transit ani repos la</small></div>
       <div class="t">Isolation par organisation<small>Kɛnè sébɛnfili béɛ don béɛ gèlékelen na</small></div>
       <div class="t">Historique d'audit<small>Traçabilité certifiée action kelen kelen na</small></div>
       <div class="t">Rôles &amp; permissions<small>Accès par module ani profil</small></div>
@@ -402,7 +415,7 @@
       <details><summary>Paiement béɛ minà bàara ?</summary><p>Plans payants ye, paiement bàara Wave, Orange Money, Moov Money, carte bancaire (Stripe) hale virement manuel options activées fè. Plan bé ka na fógó kó paiement confirmation.</p></details>
       <details><summary>Abonnement béɛ minà faara ?</summary><p>Abonnements mensuels bàara paiement fè; relances béɛ kó échéance don. Abonnement gestion (renouvellement, plan changement, historique) espace la.</p></details>
       <details><summary>Plan ye hak·iladóyé ?</summary><p>Iye, plan supérieur hale inférieur fè kó abonnement espace, droits ani quotas ajustés.</p></details>
-      <details><summary>Don béɛ jamana na ani jamanatigiya ye ?</summary><p>Don béɛé kána kan infrastructure cloud sécurisée (Supabase), chiffrés transit ani repos, isolés par organisation. Historique d'audit certifié action kelen kelen na.</p></details>
+      <details><summary>Don béɛ jamana na ani jamanatigiya ye ?</summary><p>Don béɛé kána kan infrastructure cloud sécurisée, chiffrés transit ani repos, isolés par organisation. Historique d'audit certifié action kelen kelen na.</p></details>
       <details><summary>Application béɛ telephone fè àara ?</summary><p>Iye: DoumaFlow ERP application web responsive ani mode hors connexion (PWA) don kó plan Solo fè.</p></details>
       <details><summary>Assistance béɛ n à n àara ?</summary><p>Email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> ani formulaire de contact site la, aide intégrée application fè. Plans Pro hale kó accompagnement dédié.</p></details>
       <details><summary>Don béɛ export béɛ ?</summary><p>Iye: don béɛé· export hak·iladóyé CSV, Excel ani PDF fè (factures, balances, états, journaux).</p></details>
@@ -488,25 +501,35 @@
 </section>
 
 <!-- ============ LEGAL ============ -->
-<section id="mentions-legales" class="legal">
+<section id="mentions-legales" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Mentions légales</h2>
-    <p>Éditeur: DoumaFlow ERP, DOUMA GLOBAL dònso, Bamako, Mali. Directeur de publication: DOUMA GLOBAL. Site hébergeur: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Contact: globaldouma@gmail.com · +223 83 42 45 47. RCCM ani NIF: immatriculation kan na.</p>
+    <p>Éditeur: DoumaFlow ERP, DOUMA GLOBAL dònso, Bamako, Mali. Directeur de publication: DOUMA GLOBAL. Contact: globaldouma@gmail.com · +223 83 42 45 47.</p>
   </div>
 </section>
-<section id="confidentialite" class="legal alt">
+<section id="confidentialite" class="legal alt" data-legal-content hidden>
   <div class="w">
     <h2>Confidentialité</h2>
-    <p>Responsable du traitement: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Formulaire de contact don béɛé na fè i fè la dòn sógómà; email hale WhatsApp kó équipe commerciale báara. Don béɛ accès, rectification, opposition ani suppression hakari bèɛ (loi malienne n° 2013-015 ani, hale, RGPD). Contact: globaldouma@gmail.com. Durée de conservation: 24 mois maximum. Texte béɛ indicatif fè, juriste bàara ka validate.</p>
+    <p>Responsable du traitement: DOUMA GLOBAL (DoumaFlow ERP), Bamako, Mali. Formulaire de contact don béɛé na fè i fè la dòn sógómà; email hale WhatsApp kó équipe commerciale báara. Don béɛ accès, rectification, opposition ani suppression hakari bèɛ. Contact: globaldouma@gmail.com.</p>
   </div>
 </section>
-<section id="cgu" class="legal">
+<section id="cgu" class="legal" data-legal-content hidden>
   <div class="w">
     <h2>Conditions générales d'utilisation</h2>
     <p>Document juriste bàara kan na: objet, compte utilisateur, abonnements ani tarifs, paiement modalités (Wave, Orange Money, Moov Money, Stripe, virement), résiliation, responsabilité, données protection ani droit applicable. Hak·iladóyé, service utilisation bàara conditions souscription la.</p>
   </div>
 </section>
 </main>
+
+<dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+  <div class="signup-dialog-content">
+    <button class="signup-dialog-close" type="button" aria-label="Kàn">×</button>
+    <span class="eyebrow">DoumaFlow ERP</span>
+    <h2 id="signup-dialog-title">DoumaFlow ERP espace-w da</h2>
+    <p>Konti da ani kènè-w configure ka dòn ka dòn.</p>
+    <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="signup">Ka mar ka kònfirme</a>
+  </div>
+</dialog>
 
 <footer>
   <div class="w">
@@ -531,9 +554,9 @@
       </div>
       <div>
         <h4>Légal</h4>
-        <a href="#mentions-legales">Mentions légales</a>
-        <a href="#confidentialite">Confidentialité</a>
-        <a href="#cgu">CGU</a>
+        <a href="#mentions-legales" data-legal-link aria-controls="mentions-legales" aria-expanded="false">Mentions légales</a>
+        <a href="#confidentialite" data-legal-link aria-controls="confidentialite" aria-expanded="false">Confidentialité</a>
+        <a href="#cgu" data-legal-link aria-controls="cgu" aria-expanded="false">CGU</a>
       </div>
     </div>
     <div class="bottom">

@@ -16,6 +16,39 @@ const SITE = {
   turnstileSiteKey: ''
 };
 
+/* Thème clair/sombre : le choix explicite est conservé entre les visites. */
+const THEME_KEY = 'doumaflow-theme';
+const THEME_I18N = {
+  fr: ['Activer le mode sombre', 'Activer le mode clair'],
+  en: ['Switch to dark mode', 'Switch to light mode'],
+  bm: ['Mode sombre la', 'Mode clair la'],
+  zh: ['切换到深色模式', '切换到浅色模式'],
+  ar: ['التبديل إلى الوضع الداكن', 'التبديل إلى الوضع الفاتح']
+};
+const themeToggle = document.getElementById('theme-toggle');
+const themeRoot = document.documentElement;
+const storedTheme = localStorage.getItem(THEME_KEY);
+themeRoot.dataset.theme = storedTheme === 'dark' || storedTheme === 'light'
+  ? storedTheme
+  : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+function updateThemeToggle() {
+  const dark = themeRoot.dataset.theme === 'dark';
+  const labels = THEME_I18N[SITE_LANG] || THEME_I18N.fr;
+  themeToggle.setAttribute('aria-label', dark ? labels[1] : labels[0]);
+  themeToggle.querySelector('.theme-icon-sun').hidden = dark;
+  themeToggle.querySelector('.theme-icon-moon').hidden = !dark;
+}
+
+if (themeToggle) {
+  updateThemeToggle();
+  themeToggle.addEventListener('click', () => {
+    themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, themeRoot.dataset.theme);
+    updateThemeToggle();
+  });
+}
+
 /* Messages du formulaire par langue (window.SITE_LANG défini dans chaque page) */
 const M = {
   fr: {
@@ -392,6 +425,44 @@ if (mbtn && nav) {
   });
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('on'); mbtn.setAttribute('aria-expanded','false'); } });
 }
+
+/* Le CTA d'entreprise ouvre une modale avant le formulaire d'inscription. */
+const createBusiness = document.querySelector('.create-business');
+const signupDialog = document.getElementById('signup-dialog');
+if (createBusiness && signupDialog instanceof HTMLDialogElement) {
+  createBusiness.addEventListener('click', () => {
+    nav?.classList.remove('on');
+    mbtn?.setAttribute('aria-expanded', 'false');
+    signupDialog.showModal();
+  });
+  signupDialog.querySelector('.signup-dialog-close')?.addEventListener('click', () => signupDialog.close());
+  signupDialog.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      signupDialog.close();
+    }
+  });
+  signupDialog.addEventListener('click', e => {
+    if (e.target === signupDialog) signupDialog.close();
+  });
+}
+
+/* Les textes légaux ne sont révélés qu'à la demande depuis le pied de page. */
+const legalSections = [...document.querySelectorAll('section[data-legal-content]')];
+const legalLinks = [...document.querySelectorAll('[data-legal-link]')];
+function syncLegalSection() {
+  const selectedId = location.hash.slice(1);
+  legalSections.forEach(section => { section.hidden = section.id !== selectedId; });
+  legalLinks.forEach(link => link.setAttribute('aria-expanded', String(link.hash === location.hash)));
+}
+legalLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    legalSections.forEach(section => { section.hidden = section.id !== link.getAttribute('aria-controls'); });
+    legalLinks.forEach(item => item.setAttribute('aria-expanded', String(item === link)));
+  });
+});
+window.addEventListener('hashchange', syncLegalSection);
+syncLegalSection();
 
 /* Anti-spam optionnel : Cloudflare Turnstile (injecté uniquement si configuré) */
 if (SITE.turnstileSiteKey) {
