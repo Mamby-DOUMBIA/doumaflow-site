@@ -31,19 +31,26 @@ Configuration : copier `.env.example` → variables d'environnement Vercel. Sch�
 
 ## Configuration
 
-Tout se passe dans le bloc `const SITE = {...}` en bas de `index.html` :
+La configuration du site est centralisée dans le bloc `const SITE = {...}` en haut de `assets/site.js` :
 
 ```js
 const SITE = {
   appUrl: 'https://doumaflow-app.vercel.app',
   signupUrl: 'https://doumaflow-app.vercel.app/?mode=signup',
-  waNumber: '',                    // '22370000000' → active WhatsApp + bouton flottant
-  email: 'contact@doumaflow.com'
+  waNumber: '22383424547',      // WhatsApp au format international sans '+' ni espaces
+  whatsapp: { enabled: true, position: 'bottom-right' },
+  email: 'contact@doumaflow.com',
+  turnstileSiteKey: ''
 };
 ```
 
-- **`waNumber`** : numéro WhatsApp au format international sans `+` ni espaces. Une fois renseigné, le formulaire de démo envoie via WhatsApp et le bouton flottant apparaît.
+- **`waNumber`** : numéro WhatsApp professionnel. S'il est vide ou invalide, tout le dispositif WhatsApp (bouton flottant, panneau, liens contextuels) est désactivé proprement.
+- **`whatsapp.enabled` / `position`** : activation et position du bouton flottant.
 - **Analytics** : le script appelle `window.plausible('evenement')` si Plausible est chargé (ajouter le snippet dans `<head>` quand le compte existera).
+
+### WhatsApp
+
+Bouton flottant + panneau de contact avec 8 motifs contextualisés (liens officiels `wa.me`, messages préremplis traduits en 5 langues) + accès dans le hero, les tarifs, la FAQ, le formulaire et le footer. Documentation complète : `docs/integration-whatsapp/`.
 
 ## Déploiement
 

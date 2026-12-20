@@ -70,3 +70,11 @@ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists leads_touch on leads;
 create trigger leads_touch before update on leads
   for each row execute function touch_updated_at();
+
+-- Privilèges pour la clé secrète (service_role / sb_secret_) utilisée par l'API Vercel.
+-- Le bypass RLS ne dispense pas des GRANT au niveau table.
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
