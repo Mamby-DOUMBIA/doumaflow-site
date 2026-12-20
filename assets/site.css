@@ -37,7 +37,7 @@ section.alt{background:#eef4f2}
 header{position:sticky;top:0;background:rgba(16,50,43,.92);backdrop-filter:blur(10px);color:#fff;z-index:50;border-bottom:1px solid rgba(255,255,255,.08)}
 header .w{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:11px;row-gap:8px}
 header a{text-decoration:none}
-.logo{display:flex;align-items:center;gap:10px;font:800 1.28rem 'Bricolage Grotesque';margin-right:auto;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.28rem 'Bricolage Grotesque';margin-inline-end:auto;color:#fff}
 .logo svg{display:block}
 nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 nav a.nl{padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500;color:#dbe7e4;min-height:44px;display:inline-flex;align-items:center}
@@ -119,7 +119,7 @@ nav a.nl:hover{background:rgba(255,255,255,.1);color:#fff}
 .limits{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:.82rem;margin:0 0 16px;padding-top:10px;border-top:1px solid var(--line)}
 .limits:empty{display:none;margin:0;padding:0;border:0}
 .limits dt{color:var(--mut)}
-.limits dd{margin:0;font-weight:600;text-align:right}
+.limits dd{margin:0;font-weight:600;text-align:end}
 .plan .b{margin-top:auto;text-align:center;width:100%}
 .plan.enterprise{background:linear-gradient(160deg,var(--ink),#17453b);color:#fff;border:0}
 .plan.enterprise .for,.plan.enterprise .limits dt,.plan.enterprise .limits,.plan.enterprise h3,.plan.enterprise .price{color:#e6f0ed}
@@ -307,5 +307,5 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
 [dir="rtl"] td,[dir="rtl"] th{text-align:right}
 [dir="rtl"] details summary{flex-direction:row-reverse}
 [dir="rtl"] .skip-link{left:auto;right:8px}
-[dir="rtl"] .wa-panel{right:18px}
-@media(max-width:860px){[dir="rtl"] .wa-panel{right:12px;left:12px}}
+/* RTL : centrage de .popbadge (translateX est physique, pas logique) */
+[dir="rtl"] .plan .popbadge{transform:translateX(50%)}
