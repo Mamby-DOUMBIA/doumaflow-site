@@ -83,7 +83,7 @@ Reste à confirmer : réception effective dans la boîte `foussenytraoreprof@gma
 | `change_password` correct | ✅ 200, révoque les autres sessions |
 | Re-login nouveau mot de passe | ✅ 200 |
 | `delete` mode `anonymize` | ✅ 200 (PII effacées, ligne conservée) |
-| `delete` mode `purge` | ✅ 200 (cascade demandes+t entatives+commentaires) |
+| `delete` mode `purge` | ✅ 200 (cascade demandes + tentatives + commentaires) |
 | `logout` puis appel API | ✅ session révoquée → 401 |
 
 ## Non vérifiable sans comptes externes
