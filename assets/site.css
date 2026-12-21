@@ -210,7 +210,7 @@ dialog.signup-dialog::backdrop{background:rgba(3,14,11,.68);backdrop-filter:blur
 
 /* ===== Footer ===== */
 footer{background:var(--ink2);color:#c3d4cf;padding:clamp(42px,5vw,64px) 0 32px;font-size:.88rem}
-footer .cols{display:grid;gap:28px;grid-template-columns:repeat(2,1fr);margin-bottom:28px}
+footer .cols{display:grid;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:28px}
 footer h4{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
 footer a{color:#c3d4cf;text-decoration:none;display:block;padding:4px 0}
 footer a:hover{color:#fff}
@@ -219,7 +219,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
 /* ===== WhatsApp : bouton flottant + panneau =====
    Le panneau ne déborde jamais : largeur bornée par le viewport,
    pleine largeur moins marges sur mobile, hauteur bornée par dvh. */
-.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.4);z-index:60;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.4);z-index:60;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .wa:hover{transform:scale(1.08)}
 .wa:active{transform:scale(.94)}
 .wa.on{box-shadow:0 4px 14px rgba(37,211,102,.35)}
@@ -237,9 +237,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
 [dir="rtl"] .wa[data-tip]:hover::after,[dir="rtl"] .wa[data-tip]:focus-visible::after{right:auto;left:calc(100% + 12px)}
 
 /* Panneau de contact WhatsApp */
-.wa-panel{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(16,50,43,.28);z-index:65;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:.9rem}
+.wa-panel{position:fixed;right:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(16,50,43,.28);z-index:65;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:.9rem}
 .wa-panel[hidden]{display:none}
-.wa-panel.left{right:auto;left:18px}
+.wa-panel.left{right:auto;left:20px}
 .wa-panel-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:13px 14px}
 .wa-avatar{width:38px;height:38px;border-radius:50%;background:#25d366;color:#0b3d26;display:flex;align-items:center;justify-content:center;font:800 .95rem 'Bricolage Grotesque',sans-serif;flex:none}
 .wa-id{flex:1;min-width:0}
@@ -277,7 +277,6 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
   form{padding:26px}
   .hero{padding:64px 0 76px}
   .trust{grid-template-columns:repeat(3,1fr)}
-  footer .cols{grid-template-columns:repeat(3,1fr)}
 }
 
 /* ============================================================
@@ -290,6 +289,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
   .contactgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
   .cinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
   .cinfo .wa-block{grid-column:1/-1}
+  /* Footer : les 4 colonnes sur un même bandeau —
+     marque plus large, puis Produit / Entreprise / Légal. */
+  footer .cols{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
 }
 
 /* ============================================================
@@ -376,14 +378,14 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
   .cinfo .wa-block{grid-column:auto}
   .product-shot figcaption{align-items:flex-start;flex-direction:column;gap:3px}
   .product-shot figcaption span{text-align:start}
-  .wa{width:50px;height:50px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-  .wa.left{right:auto;left:14px}
-  .wa-panel{right:12px;left:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
-  .wa-panel.left{left:12px;right:12px}
-  [dir="rtl"] .wa{left:14px}
-  [dir="rtl"] .wa.left{left:auto;right:14px}
-  [dir="rtl"] .wa-panel{left:12px;right:12px}
-  [dir="rtl"] .wa-panel.left{left:12px;right:12px}
+  .wa{width:52px;height:52px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .wa.left{right:auto;left:16px}
+  .wa-panel{right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:14px;width:auto;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
+  .wa-panel.left{left:14px;right:14px}
+  [dir="rtl"] .wa{left:16px}
+  [dir="rtl"] .wa.left{left:auto;right:16px}
+  [dir="rtl"] .wa-panel{left:14px;right:14px}
+  [dir="rtl"] .wa-panel.left{left:14px;right:14px}
   footer .bottom{padding-inline-end:64px}
 }
 
