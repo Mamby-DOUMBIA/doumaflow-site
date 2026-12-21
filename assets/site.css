@@ -434,8 +434,19 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
    ≤380px — très petit écran : une seule colonne partout
    ============================================================ */
 @media(max-width:380px){
+  .header-controls{width:100%;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+  .header-controls .theme-toggle{width:36px;height:36px}
+  .header-controls .lang{gap:1px;padding:2px}
+  .header-controls .lang a{padding-inline:3px;font-size:.66rem}
+  #m{width:40px;height:40px;padding:8px;font-size:0;justify-content:center}
+  #m::before{content:"";width:18px;height:12px;border-block:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat}
   #secteurs .g3,#sectors .g3{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
+}
+@media(max-width:280px){
+  .g3 p{overflow-wrap:anywhere}
+  .trust{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
 }
 
 /* ============================================================
