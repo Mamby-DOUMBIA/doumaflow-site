@@ -393,9 +393,11 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displ
    ≤640px — grand mobile : compacité
    ============================================================ */
 @media(max-width:640px){
-  .brand{flex-wrap:wrap;gap:4px 10px;max-width:100%}
+  .header-top{flex-direction:column;align-items:stretch}
+  .brand{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}
   .brand .logo{max-width:100%;font-size:1.12rem}
-  .brand-tagline{font-size:.68rem;max-width:160px}
+  .brand-tagline{max-width:none;padding-inline-start:0;border-inline-start:0;font-size:.68rem}
+  .header-controls{align-self:flex-end}
   .signup-dialog-content{padding:26px 22px}
   .btnrow .b{flex:1 1 auto;text-align:center}
   .hero .btnrow{flex-wrap:wrap}
