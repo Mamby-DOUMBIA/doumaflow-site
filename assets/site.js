@@ -546,6 +546,10 @@ const MODULES_I18N = {
   fr: 'Voir les modules', en: 'View modules', bm: 'Modules lajɛ',
   zh: '查看模块', ar: 'عرض الوحدات',
 };
+const OPT_IN_I18N = {
+  fr: 'option', en: 'optional', bm: 'option',
+  zh: '可选', ar: 'اختياري',
+};
 (function hydratePlans() {
   const cards = document.querySelectorAll('article.plan[data-plan]');
   if (!cards.length) return;
@@ -614,6 +618,13 @@ const MODULES_I18N = {
             const name = li.querySelector('.pm-name');
             name.textContent = label;
             name.title = label;
+            // Module inclus mais désactivé par défaut (ex. ONG / approvals).
+            if (mod && mod.opt_in) {
+              const tag = document.createElement('span');
+              tag.className = 'pm-opt';
+              tag.textContent = OPT_IN_I18N[SITE_LANG] || OPT_IN_I18N.fr;
+              li.appendChild(tag);
+            }
             ul.appendChild(li);
           });
           panel.appendChild(ul);

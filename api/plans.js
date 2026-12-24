@@ -16,7 +16,7 @@ const dbOk = () => Boolean(SB_URL && SB_KEY);
 
 export const config = { maxDuration: 10 };
 
-const COLS = 'code,label,tagline,features,popular,rank,price_monthly_xof,limits,included_modules,metered,offline_mode_enabled';
+const COLS = 'code,label,tagline,features,popular,rank,price_monthly_xof,limits,included_modules,metered,offline_mode_enabled,default_disabled_modules';
 // Codes affichables sur la landing (ordre d'affichage = rank).
 const VISIBLE = ['gratuit', 'solo', 'starter', 'standard', 'pro', 'business', 'ong', 'cabinet', 'cabinet_plus', 'enterprise', 'custom'];
 const LANGS = new Set(['fr', 'en', 'ar', 'bm', 'zh']);
@@ -58,6 +58,9 @@ function buildBody(data, lang) {
       // included_modules NULL = tous les modules ; tableau = sous-ensemble.
       const inc = Array.isArray(p.included_modules) ? p.included_modules : null;
       const codes = inc ?? moduleOrder;
+      // default_disabled_modules : inclus mais désactivé par défaut
+      // (ex. ONG / approvals — activable par l'organisation).
+      const optIn = new Set(Array.isArray(p.default_disabled_modules) ? p.default_disabled_modules : []);
       const byCode = Object.fromEntries(allModules.map(m => [m.code, m]));
       return {
         code: p.code,
@@ -70,7 +73,10 @@ function buildBody(data, lang) {
         metered: p.metered && typeof p.metered === 'object' ? p.metered : {},
         offline: p.offline_mode_enabled === true,
         all_modules: inc === null,
-        modules: codes.map(c => byCode[c]).filter(Boolean),
+        modules: codes.map(c => {
+          const m = byCode[c];
+          return m ? { ...m, opt_in: optIn.has(c) } : null;
+        }).filter(Boolean),
         module_count: codes.length,
       };
     });
