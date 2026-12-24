@@ -542,6 +542,10 @@ document.querySelectorAll('[data-ev]').forEach(a =>
    unique). Le HTML statique reste le fallback si l'API est indisponible.
    Seuls les montants et valeurs numériques sont injectés — les libellés et
    features restent traduits dans chaque page. */
+const MODULES_I18N = {
+  fr: 'Voir les modules', en: 'View modules', bm: 'Modules lajɛ',
+  zh: '查看模块', ar: 'عرض الوحدات',
+};
 (function hydratePlans() {
   const cards = document.querySelectorAll('article.plan[data-plan]');
   if (!cards.length) return;
@@ -584,6 +588,23 @@ document.querySelectorAll('[data-ev]').forEach(a =>
           if (raw == null) { dd.textContent = '–'; return; }
           dd.textContent = LIMIT_FMT[key] ? LIMIT_FMT[key](raw) : String(raw);
         });
+        // « Voir les modules » : liste réelle des modules inclus dans le
+        // forfait (labels du catalogue erp_modules, NULL = tous modules).
+        if (Array.isArray(p.modules) && p.modules.length && !card.querySelector('.plan-modules')) {
+          const det = document.createElement('details');
+          det.className = 'plan-modules';
+          const sum = document.createElement('summary');
+          sum.textContent = (MODULES_I18N[SITE_LANG] || MODULES_I18N.fr) + ' (' + p.module_count + ')';
+          const ul = document.createElement('ul');
+          p.modules.forEach(m => {
+            const li = document.createElement('li');
+            li.textContent = m;
+            ul.appendChild(li);
+          });
+          det.append(sum, ul);
+          const cta = card.querySelector('a.b');
+          card.insertBefore(det, cta || null);
+        }
       });
     })
     .catch(() => { /* fallback : le HTML statique fait foi */ });

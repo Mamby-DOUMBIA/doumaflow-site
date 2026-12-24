@@ -14,7 +14,7 @@ const dbOk = () => Boolean(SB_URL && SB_KEY);
 
 export const config = { maxDuration: 10 };
 
-const COLS = 'code,label,tagline,features,popular,rank,price_monthly_xof,limits,metered,offline_mode_enabled';
+const COLS = 'code,label,tagline,features,popular,rank,price_monthly_xof,limits,included_modules,metered,offline_mode_enabled';
 // Codes affichables sur la landing (ordre d'affichage = rank).
 const VISIBLE = ['gratuit', 'solo', 'starter', 'standard', 'pro', 'business', 'ong', 'cabinet', 'cabinet_plus', 'enterprise', 'custom'];
 
@@ -33,19 +33,36 @@ export default async function handler(req, res) {
     );
     if (!r.ok) throw new Error(`subscription_plans → ${r.status}`);
     const rows = await r.json();
+
+    // Libellés des modules ERP (catalogue public erp_modules).
+    const mr = await fetch(`${SB_URL}/rest/v1/erp_modules?select=code,label&is_active=eq.true&order=sort_order.asc`,
+      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+    const moduleRows = mr.ok ? await mr.json() : [];
+    const moduleLabel = {};
+    (Array.isArray(moduleRows) ? moduleRows : []).forEach(m => { moduleLabel[m.code] = m.label; });
+    const allModuleLabels = Object.values(moduleLabel);
+
     const plans = (Array.isArray(rows) ? rows : [])
       .filter(p => VISIBLE.includes(p.code))
-      .map(p => ({
-        code: p.code,
-        label: p.label,
-        tagline: p.tagline || '',
-        features: Array.isArray(p.features) ? p.features : [],
-        popular: p.popular === true,
-        price_monthly_xof: p.price_monthly_xof == null ? null : Number(p.price_monthly_xof),
-        limits: p.limits && typeof p.limits === 'object' ? p.limits : {},
-        metered: p.metered && typeof p.metered === 'object' ? p.metered : {},
-        offline: p.offline_mode_enabled === true,
-      }));
+      .map(p => {
+        // included_modules NULL = tous les modules ; tableau = sous-ensemble.
+        const inc = Array.isArray(p.included_modules) ? p.included_modules : null;
+        const moduleCodes = inc ?? Object.keys(moduleLabel);
+        return {
+          code: p.code,
+          label: p.label,
+          tagline: p.tagline || '',
+          features: Array.isArray(p.features) ? p.features : [],
+          popular: p.popular === true,
+          price_monthly_xof: p.price_monthly_xof == null ? null : Number(p.price_monthly_xof),
+          limits: p.limits && typeof p.limits === 'object' ? p.limits : {},
+          metered: p.metered && typeof p.metered === 'object' ? p.metered : {},
+          offline: p.offline_mode_enabled === true,
+          all_modules: inc === null,
+          modules: moduleCodes.map(c => moduleLabel[c]).filter(Boolean),
+          module_count: inc === null ? allModuleLabels.length : moduleCodes.length,
+        };
+      });
     const body = { ok: true, plans, generated_at: new Date().toISOString() };
     cache = { at: Date.now(), body };
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');

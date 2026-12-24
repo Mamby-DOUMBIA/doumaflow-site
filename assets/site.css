@@ -476,3 +476,14 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
 [dir="rtl"] .skip-link{left:auto;right:8px}
 [dir="rtl"] .product-shot figcaption{align-items:flex-end}
 [dir="rtl"] .product-shot figcaption span{text-align:right}
+
+/* « Voir les modules » sous chaque forfait */
+.plan-modules{margin:0 0 12px;font-size:.8rem}
+.plan-modules summary{cursor:pointer;color:var(--ok);font-weight:600;list-style:none;padding:4px 0}
+.plan-modules summary::-webkit-details-marker{display:none}
+.plan-modules summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+.plan-modules[open] summary::before{transform:rotate(90deg)}
+.plan-modules ul{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:14px}
+.plan-modules li{padding:2px 0 2px 16px;position:relative;color:var(--mut);break-inside:avoid}
+.plan-modules li::before{content:"•";position:absolute;left:2px;color:var(--ok)}
+@media(max-width:560px){.plan-modules ul{columns:1}}
