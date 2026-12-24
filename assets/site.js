@@ -588,27 +588,51 @@ const MODULES_I18N = {
           if (raw == null) { dd.textContent = '–'; return; }
           dd.textContent = LIMIT_FMT[key] ? LIMIT_FMT[key](raw) : String(raw);
         });
-        // « Voir les modules » : liste réelle des modules inclus dans le
-        // forfait (labels du catalogue erp_modules, NULL = tous modules).
-        if (Array.isArray(p.modules) && p.modules.length && !card.querySelector('.plan-modules')) {
-          const det = document.createElement('details');
-          det.className = 'plan-modules';
-          const sum = document.createElement('summary');
-          sum.textContent = (MODULES_I18N[SITE_LANG] || MODULES_I18N.fr) + ' (' + p.module_count + ')';
+        // « Voir les modules » : bouton sous le CTA + panneau listant les
+        // modules réels du forfait. L'ouverture est synchronisée par rangée
+        // de cartes (comportement façon madata.africa).
+        if (Array.isArray(p.modules) && p.modules.length && !card.querySelector('.plan-modules-toggle')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'plan-modules-toggle';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.innerHTML = '<span>' + (MODULES_I18N[SITE_LANG] || MODULES_I18N.fr) +
+            ' (' + p.module_count + ')</span>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+          const panel = document.createElement('div');
+          panel.className = 'plan-modules-panel';
           const ul = document.createElement('ul');
+          ul.className = 'pm-list';
           p.modules.forEach(m => {
             const li = document.createElement('li');
-            li.textContent = m;
+            li.innerHTML = '<span class="pm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="pm-name"></span>';
+            li.querySelector('.pm-name').textContent = m;
             ul.appendChild(li);
           });
-          det.append(sum, ul);
-          const cta = card.querySelector('a.b');
-          card.insertBefore(det, cta || null);
+          panel.appendChild(ul);
+          card.append(btn, panel);
         }
       });
     })
     .catch(() => { /* fallback : le HTML statique fait foi */ });
 })();
+
+/* « Voir les modules » : ouverture synchronisée pour toutes les cartes de
+   la même rangée (cartes partageant le même offsetTop dans la grille). */
+document.addEventListener('click', e => {
+  const t = e.target.closest('.plan-modules-toggle');
+  if (!t) return;
+  const card = t.closest('.plan');
+  if (!card) return;
+  const top = card.offsetTop;
+  const open = !card.classList.contains('modules-open');
+  document.querySelectorAll('.plan').forEach(c => {
+    if (Math.abs(c.offsetTop - top) > 8) return;
+    c.classList.toggle('modules-open', open);
+    const b = c.querySelector('.plan-modules-toggle');
+    if (b) b.setAttribute('aria-expanded', String(open));
+  });
+});
 
 /* Année dynamique */
 const y = document.getElementById('y');

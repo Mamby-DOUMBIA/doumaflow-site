@@ -477,13 +477,20 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
 [dir="rtl"] .product-shot figcaption{align-items:flex-end}
 [dir="rtl"] .product-shot figcaption span{text-align:right}
 
-/* « Voir les modules » sous chaque forfait */
-.plan-modules{margin:0 0 12px;font-size:.8rem}
-.plan-modules summary{cursor:pointer;color:var(--ok);font-weight:600;list-style:none;padding:4px 0}
-.plan-modules summary::-webkit-details-marker{display:none}
-.plan-modules summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
-.plan-modules[open] summary::before{transform:rotate(90deg)}
-.plan-modules ul{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:14px}
-.plan-modules li{padding:2px 0 2px 16px;position:relative;color:var(--mut);break-inside:avoid}
-.plan-modules li::before{content:"•";position:absolute;left:2px;color:var(--ok)}
-@media(max-width:560px){.plan-modules ul{columns:1}}
+/* « Voir les modules » — bouton sous le CTA + panneau synchronisé par rangée */
+.plan-modules-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-alt);color:var(--ok);font:600 .8rem Inter;cursor:pointer;transition:border-color .15s,background .15s}
+.plan-modules-toggle:hover{border-color:var(--ok);background:rgba(11,118,89,.07)}
+.plan-modules-toggle svg{width:14px;height:14px;flex:none;transition:transform .2s}
+.plan-modules-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.plan-modules-panel{display:none;margin-top:10px}
+.plan.modules-open .plan-modules-panel{display:block;animation:pmIn .22s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pm-list{list-style:none;margin:0;padding:10px 12px;display:flex;flex-direction:column;gap:5px;max-height:230px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--sh-1)}
+.pm-list li{display:flex;align-items:center;gap:9px;font-size:.8rem;color:var(--tx);padding:3px 2px}
+.pm-ico{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(11,118,89,.1);color:var(--ok)}
+.pm-ico svg{width:14px;height:14px}
+.pm-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan.enterprise .plan-modules-toggle{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.plan.enterprise .pm-list{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.plan.enterprise .pm-ico{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:560px){.pm-list{max-height:200px}}
