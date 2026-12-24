@@ -568,7 +568,7 @@ const MODULES_I18N = {
     users: v => fmtNum(v), products: v => fmtNum(v), docs: v => fmtNum(v),
     dossiers: v => fmtNum(v),
   };
-  fetch('/api/plans', { headers: { Accept: 'application/json' } })
+  fetch('/api/plans?lang=' + encodeURIComponent(SITE_LANG), { headers: { Accept: 'application/json' } })
     .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(j => {
       const byCode = {};
@@ -603,10 +603,17 @@ const MODULES_I18N = {
           panel.className = 'plan-modules-panel';
           const ul = document.createElement('ul');
           ul.className = 'pm-list';
-          p.modules.forEach(m => {
+          p.modules.forEach(mod => {
+            // mod = { code, label (traduit), icon (svg inline) } ; title = nom
+            // complet au survol quand le libellé est tronqué.
+            const label = (mod && mod.label) || mod;
             const li = document.createElement('li');
-            li.innerHTML = '<span class="pm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="pm-name"></span>';
-            li.querySelector('.pm-name').textContent = m;
+            li.title = label;
+            li.innerHTML = '<span class="pm-ico" aria-hidden="true">' +
+              ((mod && mod.icon) || '') + '</span><span class="pm-name"></span>';
+            const name = li.querySelector('.pm-name');
+            name.textContent = label;
+            name.title = label;
             ul.appendChild(li);
           });
           panel.appendChild(ul);

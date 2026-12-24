@@ -1,9 +1,11 @@
 // GET /api/plans — catalogue des forfaits DoumaFlow (miroir public de
 // subscription_plans). Source unique : la base ERP. Le front (site.js)
-// l'utilise pour rafraîchir prix et quotas ; le HTML statique reste le
-// fallback si la base ou cette route est indisponible.
+// l'utilise pour rafraîchir prix, quotas et modules ; le HTML statique
+// reste le fallback si la base ou cette route est indisponible.
+// ?lang=fr|en|ar|bm|zh traduit les libellés des modules (icônes incluses).
 import { ok, bad, serverError } from './_lib/http.js';
 import { cfg } from './_lib/config.js';
+import { moduleIconSvg, moduleLabel } from '../lib/module-meta.js';
 
 // Le site a sa propre base Supabase (leads) : le catalogue vit dans le projet
 // ERP. On utilise donc des variables dédiées ; la clé anon est publique
@@ -17,57 +19,76 @@ export const config = { maxDuration: 10 };
 const COLS = 'code,label,tagline,features,popular,rank,price_monthly_xof,limits,included_modules,metered,offline_mode_enabled';
 // Codes affichables sur la landing (ordre d'affichage = rank).
 const VISIBLE = ['gratuit', 'solo', 'starter', 'standard', 'pro', 'business', 'ong', 'cabinet', 'cabinet_plus', 'enterprise', 'custom'];
+const LANGS = new Set(['fr', 'en', 'ar', 'bm', 'zh']);
 
-let cache = { at: 0, body: null };
+// Cache des données brutes (catalogue + modules) — la localisation est
+// appliquée par requête, elle ne coûte rien.
+let cache = { at: 0, data: null };
 const TTL = 5 * 60 * 1000;
+
+async function loadCatalog() {
+  const [pr, mr] = await Promise.all([
+    fetch(`${SB_URL}/rest/v1/subscription_plans?select=${COLS}&order=rank.asc`,
+      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } }),
+    fetch(`${SB_URL}/rest/v1/erp_modules?select=code,label&is_active=eq.true&order=sort_order.asc`,
+      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } }),
+  ]);
+  if (!pr.ok) throw new Error(`subscription_plans → ${pr.status}`);
+  const rows = await pr.json();
+  const moduleRows = mr.ok ? await mr.json() : [];
+  const moduleFr = {};
+  const moduleOrder = [];
+  (Array.isArray(moduleRows) ? moduleRows : []).forEach(m => {
+    moduleFr[m.code] = m.label;
+    moduleOrder.push(m.code);
+  });
+  return { rows: Array.isArray(rows) ? rows : [], moduleFr, moduleOrder };
+}
+
+function buildBody(data, lang) {
+  const { rows, moduleFr, moduleOrder } = data;
+  const allModules = moduleOrder.map(code => ({
+    code,
+    label: moduleLabel(code, moduleFr[code], lang),
+    icon: moduleIconSvg(code),
+  }));
+  const plans = rows
+    .filter(p => VISIBLE.includes(p.code))
+    .map(p => {
+      // included_modules NULL = tous les modules ; tableau = sous-ensemble.
+      const inc = Array.isArray(p.included_modules) ? p.included_modules : null;
+      const codes = inc ?? moduleOrder;
+      const byCode = Object.fromEntries(allModules.map(m => [m.code, m]));
+      return {
+        code: p.code,
+        label: p.label,
+        tagline: p.tagline || '',
+        features: Array.isArray(p.features) ? p.features : [],
+        popular: p.popular === true,
+        price_monthly_xof: p.price_monthly_xof == null ? null : Number(p.price_monthly_xof),
+        limits: p.limits && typeof p.limits === 'object' ? p.limits : {},
+        metered: p.metered && typeof p.metered === 'object' ? p.metered : {},
+        offline: p.offline_mode_enabled === true,
+        all_modules: inc === null,
+        modules: codes.map(c => byCode[c]).filter(Boolean),
+        module_count: codes.length,
+      };
+    });
+  return { ok: true, lang, plans, generated_at: new Date().toISOString() };
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return bad(res, 'Méthode non autorisée');
-  if (Date.now() - cache.at < TTL && cache.body) return ok(res, cache.body);
-  if (!dbOk()) return bad(res, 'Service indisponible', { code: 'db_not_configured' });
-
-  try {
-    const r = await fetch(
-      `${SB_URL}/rest/v1/subscription_plans?select=${COLS}&order=rank.asc`,
-      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } },
-    );
-    if (!r.ok) throw new Error(`subscription_plans → ${r.status}`);
-    const rows = await r.json();
-
-    // Libellés des modules ERP (catalogue public erp_modules).
-    const mr = await fetch(`${SB_URL}/rest/v1/erp_modules?select=code,label&is_active=eq.true&order=sort_order.asc`,
-      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
-    const moduleRows = mr.ok ? await mr.json() : [];
-    const moduleLabel = {};
-    (Array.isArray(moduleRows) ? moduleRows : []).forEach(m => { moduleLabel[m.code] = m.label; });
-    const allModuleLabels = Object.values(moduleLabel);
-
-    const plans = (Array.isArray(rows) ? rows : [])
-      .filter(p => VISIBLE.includes(p.code))
-      .map(p => {
-        // included_modules NULL = tous les modules ; tableau = sous-ensemble.
-        const inc = Array.isArray(p.included_modules) ? p.included_modules : null;
-        const moduleCodes = inc ?? Object.keys(moduleLabel);
-        return {
-          code: p.code,
-          label: p.label,
-          tagline: p.tagline || '',
-          features: Array.isArray(p.features) ? p.features : [],
-          popular: p.popular === true,
-          price_monthly_xof: p.price_monthly_xof == null ? null : Number(p.price_monthly_xof),
-          limits: p.limits && typeof p.limits === 'object' ? p.limits : {},
-          metered: p.metered && typeof p.metered === 'object' ? p.metered : {},
-          offline: p.offline_mode_enabled === true,
-          all_modules: inc === null,
-          modules: moduleCodes.map(c => moduleLabel[c]).filter(Boolean),
-          module_count: inc === null ? allModuleLabels.length : moduleCodes.length,
-        };
-      });
-    const body = { ok: true, plans, generated_at: new Date().toISOString() };
-    cache = { at: Date.now(), body };
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-    return ok(res, body);
-  } catch (e) {
-    return serverError(res, e);
+  const lang = LANGS.has(req.query?.lang) ? req.query.lang : 'fr';
+  if (Date.now() - cache.at >= TTL || !cache.data) {
+    if (!dbOk()) return bad(res, 'Service indisponible', { code: 'db_not_configured' });
+    try {
+      cache = { at: Date.now(), data: await loadCatalog() };
+    } catch (e) {
+      return serverError(res, e);
+    }
   }
+  const body = buildBody(cache.data, lang);
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  return ok(res, body);
 }
