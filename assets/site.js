@@ -558,7 +558,7 @@ const MODULES_I18N = {
   };
   const LIMIT_GET = {
     users: l => l.max_users,
-    warehouses: l => l.max_warehouses,
+    warehouses: l => (l.max_warehouses > 0 ? l.max_warehouses : null),
     products: l => l.max_products,
     docs: l => l.max_documents_month,
     storage: l => fmtMb(l.max_storage_mb),

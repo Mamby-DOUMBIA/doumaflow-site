@@ -356,7 +356,7 @@
         <ul><li>报价单、发票与收付款</li>
         <li>资金、支出与催款提醒</li>
         <li>离线模式</li></ul>
-        <dl class="limits"><dt>用户</dt><dd data-lim="users">2</dd><dt>产品</dt><dd data-lim="products">200</dd><dt>单据/月</dt><dd data-lim="docs">100</dd><dt>存储</dt><dd data-lim="storage">1 GB</dd></dl>
+        <dl class="limits"><dt>用户</dt><dd data-lim="users">2</dd><dt>仓库</dt><dd data-lim="warehouses">–</dd><dt>产品</dt><dd data-lim="products">200</dd><dt>单据/月</dt><dd data-lim="docs">100</dd><dt>存储</dt><dd data-lim="storage">1 GB</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Solo">选择此套餐</a>
       </article>
       <article class="plan" data-plan="starter">
@@ -407,8 +407,18 @@
         <ul><li>含 10 个客户档案</li>
         <li>每档案 SYSCOHADA 报表</li>
         <li>客户门户与优先支持</li></ul>
-        <dl class="limits"><dt>用户</dt><dd data-lim="users">50</dd><dt>档案</dt><dd data-lim="dossiers">10</dd><dt>仓库</dt><dd data-lim="warehouses">15</dd><dt>单据/月</dt><dd data-lim="docs">10,000</dd></dl>
+        <dl class="limits"><dt>用户</dt><dd data-lim="users">50</dd><dt>档案</dt><dd data-lim="dossiers">10</dd><dt>仓库</dt><dd data-lim="warehouses">15</dd><dt>产品</dt><dd data-lim="products">50 000</dd><dt>单据/月</dt><dd data-lim="docs">10,000</dd><dt>存储</dt><dd data-lim="storage">20 Go</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Cabinet">选择此套餐</a>
+      </article>
+      <article class="plan" data-plan="cabinet_plus">
+        <h3>Cabinet+</h3>
+        <p class="for">高档案量会计师事务所</p>
+        <p class="price">79,900 F <small>不含税 / 月</small></p>
+        <ul><li>含 25 个客户档案</li>
+        <li>用户不限</li>
+        <li>每个额外档案 +2,900 F/月</li></ul>
+        <dl class="limits"><dt>用户</dt><dd data-lim="users">500</dd><dt>档案</dt><dd data-lim="dossiers">25</dd><dt>仓库</dt><dd data-lim="warehouses">15</dd><dt>产品</dt><dd data-lim="products">50 000</dd><dt>单据/月</dt><dd data-lim="docs">10,000</dd><dt>存储</dt><dd data-lim="storage">20 Go</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_CabinetPlus">选择此套餐</a>
       </article>
       <article class="plan" data-plan="business">
         <h3>Business Groupe</h3>
@@ -419,16 +429,6 @@
         <li>合并报表与专属客户经理</li></ul>
         <dl class="limits"><dt>用户</dt><dd data-lim="users">200</dd><dt>仓库</dt><dd data-lim="warehouses">50</dd><dt>产品</dt><dd data-lim="products">200,000</dd><dt>单据/月</dt><dd data-lim="docs">50,000</dd><dt>存储</dt><dd data-lim="storage">500 GB</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_BusinessGroupe">选择此套餐</a>
-      </article>
-      <article class="plan" data-plan="cabinet_plus">
-        <h3>Cabinet+</h3>
-        <p class="for">高档案量会计师事务所</p>
-        <p class="price">79,900 F <small>不含税 / 月</small></p>
-        <ul><li>含 25 个客户档案</li>
-        <li>用户不限</li>
-        <li>每个额外档案 +2,900 F/月</li></ul>
-        <dl class="limits"><dt>用户</dt><dd data-lim="users">500</dd><dt>档案</dt><dd data-lim="dossiers">25</dd><dt>仓库</dt><dd data-lim="warehouses">15</dd><dt>单据/月</dt><dd data-lim="docs">10,000</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_CabinetPlus">选择此套餐</a>
       </article>
       <article class="plan enterprise">
         <h3>Enterprise &amp; 定制</h3>
@@ -656,6 +656,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.1.6 4.2 1.6 6L4 29l8.3-1.6c1.8.9 3.8 1.5 5.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.4c-1-1.6-1.4-3.4-1.4-5.3 0-5.3 4.4-9.7 9.9-9.7s9.9 4.4 9.9 9.7-4.3 9.7-9.9 9.7zm5.5-7c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.7-3.1-.3-.5.3-.4.8-1.5.1-.2 0-.3 0-.5l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 4.9 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg>
 </button>
 
-<script src="../assets/site.js?v=20261224-modicons" defer></script>
+<script src="../assets/site.js?v=20261224-limits" defer></script>
 </body>
 </html>
