@@ -42,11 +42,14 @@
     "url": "https://doumaflow.com/",
     "offers": [
       {"@type": "Offer", "name": "Gratuit", "price": "0", "priceCurrency": "XOF"},
-      {"@type": "Offer", "name": "Solo", "price": "2500", "priceCurrency": "XOF"},
-      {"@type": "Offer", "name": "Starter", "price": "6900", "priceCurrency": "XOF"},
-      {"@type": "Offer", "name": "Standard", "price": "12900", "priceCurrency": "XOF"},
-      {"@type": "Offer", "name": "Pro", "price": "24900", "priceCurrency": "XOF"},
-      {"@type": "Offer", "name": "Business", "price": "45000", "priceCurrency": "XOF"}
+      {"@type": "Offer", "name": "Solo", "price": "4900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Essentiel", "price": "9900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Croissance", "price": "19900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Business", "price": "39900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Business Groupe", "price": "79900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "ONG & Associations", "price": "9900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Cabinet", "price": "49900", "priceCurrency": "XOF"},
+      {"@type": "Offer", "name": "Cabinet+", "price": "79900", "priceCurrency": "XOF"}
     ]
   },
   {
@@ -224,11 +227,11 @@
     <h2>Une formule pour chaque taille d'entreprise</h2>
     <p class="lead">De l'indépendant au groupe international : le même outil, des droits qui grandissent avec vous.</p>
     <div class="g3" style="margin-top:34px">
-      <div><h3>Micro-entrepreneur &amp; auto-entrepreneur</h3><p><b>Solo — 2 500 F/mois.</b> Devis, factures, paiements et trésorerie simplifiée. 2 utilisateurs, mode hors connexion inclus.</p></div>
-      <div><h3>Commerçant &amp; TPE</h3><p><b>Starter — 6 900 F/mois.</b> Achats, stock, point de vente, comptabilité clients et fournisseurs. 5 utilisateurs, 2 dépôts.</p></div>
-      <div><h3>PME structurée</h3><p><b>Standard — 12 900 F/mois.</b> CRM, budgets, RH, fiscalité, inventaires et reporting avancé. 15 utilisateurs, 5 dépôts.</p></div>
-      <div><h3>ETI &amp; multi-activités</h3><p><b>Pro — 24 900 F/mois.</b> Paie, immobilisations, projets, facturation électronique, API et automatisations. 50 utilisateurs.</p></div>
-      <div><h3>Grande entreprise &amp; industriel</h3><p><b>Business — 45 000 F/mois.</b> Tous les modules : production, intercompany, consolidation. 200 utilisateurs, 50 dépôts.</p></div>
+      <div><h3>Micro-entrepreneur &amp; auto-entrepreneur</h3><p><b>Solo — 4 900 F/mois.</b> Devis, factures, paiements et trésorerie simplifiée. 2 utilisateurs, mode hors connexion inclus.</p></div>
+      <div><h3>Commerçant &amp; TPE</h3><p><b>Essentiel — 9 900 F/mois.</b> Achats, stock multi-dépôts, point de vente Mobile Money, comptabilité clients et fournisseurs. 5 utilisateurs, 2 dépôts.</p></div>
+      <div><h3>PME structurée</h3><p><b>Croissance — 19 900 F/mois.</b> Comptabilité SYSCOHADA complète, CRM, budgets, RH, fiscalité, projets. 15 utilisateurs, 5 dépôts.</p></div>
+      <div><h3>ETI, industrie &amp; multi-activités</h3><p><b>Business — 39 900 F/mois.</b> Tous les modules : paie, production MRP, facturation électronique, inter-sociétés, API. 50 utilisateurs.</p></div>
+      <div><h3>Grande entreprise, groupe &amp; ONG</h3><p><b>Business Groupe — 79 900 F/mois.</b> Multi-entités jusqu'à 25 sociétés, consolidation. <b>ONG — 9 900 F/mois.</b> Projets, bailleurs et budgets. <b>Cabinet — dès 49 900 F/mois.</b> 10 dossiers clients inclus.</p></div>
       <div><h3>Holding &amp; groupe</h3><p><b>Enterprise — sur devis.</b> Multi-sociétés, consolidation, architecture dédiée et SLA garanti.</p></div>
       <div><h3>Cabinet comptable</h3><p><b>Multi-dossiers.</b> Gérez les comptabilités de plusieurs entreprises clientes depuis un même espace, avec isolation totale des données.</p></div>
     </div>
@@ -288,74 +291,89 @@
   <div class="w">
     <span class="eyebrow">Tarifs</span>
     <h2>Des forfaits clairs, en francs CFA</h2>
-    <p class="lead">Prix hors taxes, facturation mensuelle. Changez de formule à tout moment selon l'évolution de votre entreprise.</p>
+    <p class="lead">Prix par organisation, hors taxes, facturation mensuelle. Essai gratuit de 14 jours. Changez de formule à tout moment selon l'évolution de votre entreprise.</p>
     <div class="plans" style="margin-top:36px">
-      <article class="plan">
+      <article class="plan" data-plan="gratuit">
         <h3>Gratuit</h3>
-        <p class="for">Pour démarrer simplement, sans engagement</p>
+        <p class="for">Pour découvrir DoumaFlow, sans engagement</p>
         <p class="price">0 F <small>HT / mois</small></p>
-        <ul><li>Devis, factures, paiements clients</li><li>6 modules</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>1</dd><dt>Produits</dt><dd>20</dd><dt>Docs/mois</dt><dd>20</dd><dt>Stockage</dt><dd>100 Mo</dd></dl>
+        <ul><li>Devis, factures et paiements clients</li><li>Trésorerie et dépenses</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">1</dd><dt>Dépôts</dt><dd data-lim="warehouses">–</dd><dt>Produits</dt><dd data-lim="products">20</dd><dt>Docs/mois</dt><dd data-lim="docs">20</dd><dt>Stockage</dt><dd data-lim="storage">100 Mo</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Gratuit">Commencer gratuitement</a>
       </article>
-      <article class="plan">
+      <article class="plan" data-plan="solo">
         <h3>Solo</h3>
         <p class="for">Pour indépendants et auto-entrepreneurs</p>
-        <p class="price">2 500 F <small>HT / mois</small></p>
-        <ul><li>Trésorerie et dépenses</li><li>Mode hors connexion</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>2</dd><dt>Produits</dt><dd>200</dd><dt>Docs/mois</dt><dd>100</dd><dt>Stockage</dt><dd>1 Go</dd></dl>
+        <p class="price">4 900 F <small>HT / mois</small></p>
+        <ul><li>Devis, factures et paiements clients</li><li>Trésorerie, dépenses et relances</li><li>Mode hors connexion</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">2</dd><dt>Produits</dt><dd data-lim="products">200</dd><dt>Docs/mois</dt><dd data-lim="docs">100</dd><dt>Stockage</dt><dd data-lim="storage">1 Go</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Solo">Choisir ce forfait</a>
       </article>
-      <article class="plan">
-        <h3>Starter</h3>
+      <article class="plan" data-plan="starter">
+        <h3>Essentiel</h3>
         <p class="for">Pour micro-entreprises et commerces de proximité</p>
-        <p class="price">6 900 F <small>HT / mois</small></p>
-        <ul><li>Achats, fournisseurs, stock</li><li>Point de vente, SAV</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>5</dd><dt>Dépôts</dt><dd>2</dd><dt>Produits</dt><dd>1 000</dd><dt>Docs/mois</dt><dd>500</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Starter">Choisir ce forfait</a>
+        <p class="price">9 900 F <small>HT / mois</small></p>
+        <ul><li>Ventes, achats et stock multi-dépôts</li><li>Point de vente avec Mobile Money</li><li>Fournisseurs et portails clients</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">5</dd><dt>Dépôts</dt><dd data-lim="warehouses">2</dd><dt>Produits</dt><dd data-lim="products">1 000</dd><dt>Docs/mois</dt><dd data-lim="docs">500</dd><dt>Stockage</dt><dd data-lim="storage">5 Go</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Essentiel">Choisir ce forfait</a>
       </article>
-      <article class="plan pop">
-        <span class="popbadge">Populaire</span>
-        <h3>Standard</h3>
+      <article class="plan pop" data-plan="standard">
+        <span class="popbadge">Recommandé</span>
+        <h3>Croissance</h3>
         <p class="for">Pour PME structurées et sociétés de taille moyenne</p>
-        <p class="price">12 900 F <small>HT / mois</small></p>
-        <ul><li>CRM, analytique, budgets, fiscalité</li><li>RH, recrutement, inventaires, livraisons</li><li>Reporting financier avancé</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>15</dd><dt>Dépôts</dt><dd>5</dd><dt>Produits</dt><dd>10 000</dd><dt>Docs/mois</dt><dd>2 000</dd></dl>
-        <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Standard">Choisir ce forfait</a>
+        <p class="price">19 900 F <small>HT / mois</small></p>
+        <ul><li>Comptabilité SYSCOHADA complète</li><li>CRM, SAV, livraisons et projets</li><li>RH, immobilisations et budgets</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">15</dd><dt>Dépôts</dt><dd data-lim="warehouses">5</dd><dt>Produits</dt><dd data-lim="products">10 000</dd><dt>Docs/mois</dt><dd data-lim="docs">2 000</dd><dt>Stockage</dt><dd data-lim="storage">20 Go</dd></dl>
+        <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Croissance">Choisir ce forfait</a>
       </article>
-      <article class="plan">
-        <h3>Pro</h3>
-        <p class="for">Pour ETI et structures multi-activités</p>
-        <p class="price">24 900 F <small>HT / mois</small></p>
-        <ul><li>Paie, immobilisations, projets, transport</li><li>Qualité, maintenance, facturation électronique</li><li>API et automatisations</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>50</dd><dt>Dépôts</dt><dd>15</dd><dt>Produits</dt><dd>50 000</dd><dt>Docs/mois</dt><dd>10 000</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Pro">Choisir ce forfait</a>
-      </article>
-      <article class="plan">
+      <article class="plan" data-plan="pro">
         <h3>Business</h3>
-        <p class="for">Pour grandes entreprises et sites industriels</p>
-        <p class="price">45 000 F <small>HT / mois</small></p>
-        <ul><li>Tous les modules</li><li>Production, intercompany, consolidation</li></ul>
-        <dl class="limits"><dt>Utilisateurs</dt><dd>200</dd><dt>Dépôts</dt><dd>50</dd><dt>Produits</dt><dd>200 000</dd><dt>Docs/mois</dt><dd>50 000</dd><dt>Stockage</dt><dd>100 Go</dd></dl>
+        <p class="for">Pour ETI, industries et structures multi-activités</p>
+        <p class="price">39 900 F <small>HT / mois</small></p>
+        <ul><li>Tous les modules, sans restriction</li><li>Paie, production MRP, facturation électronique</li><li>Inter-sociétés, API et automatisations</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">50</dd><dt>Dépôts</dt><dd data-lim="warehouses">15</dd><dt>Produits</dt><dd data-lim="products">50 000</dd><dt>Docs/mois</dt><dd data-lim="docs">10 000</dd><dt>Stockage</dt><dd data-lim="storage">100 Go</dd></dl>
         <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Business">Choisir ce forfait</a>
       </article>
+      <article class="plan" data-plan="business">
+        <h3>Business Groupe</h3>
+        <p class="for">Pour holdings, groupes et sites industriels</p>
+        <p class="price">79 900 F <small>HT / mois</small></p>
+        <ul><li>Tous les modules, sans restriction</li><li>Multi-entités jusqu'à 25 sociétés</li><li>Consolidation et account manager dédié</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">200</dd><dt>Dépôts</dt><dd data-lim="warehouses">50</dd><dt>Produits</dt><dd data-lim="products">200 000</dd><dt>Docs/mois</dt><dd data-lim="docs">50 000</dd><dt>Stockage</dt><dd data-lim="storage">500 Go</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_BusinessGroupe">Choisir ce forfait</a>
+      </article>
+      <article class="plan" data-plan="ong">
+        <h3>ONG &amp; Associations</h3>
+        <p class="for">Tarif solidaire pour associations et ONG</p>
+        <p class="price">9 900 F <small>HT / mois</small></p>
+        <ul><li>Gestion de projets et bailleurs</li><li>Budgets et rapports bailleurs</li><li>Comptabilité SYSCOHADA</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">10</dd><dt>Dépôts</dt><dd data-lim="warehouses">1</dd><dt>Produits</dt><dd data-lim="products">2 000</dd><dt>Docs/mois</dt><dd data-lim="docs">1 000</dd><dt>Stockage</dt><dd data-lim="storage">5 Go</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_ONG">Choisir ce forfait</a>
+      </article>
+      <article class="plan" data-plan="cabinet">
+        <h3>Cabinet</h3>
+        <p class="for">Pour cabinets d'expertise comptable</p>
+        <p class="price">49 900 F <small>HT / mois</small></p>
+        <ul><li>10 dossiers clients inclus</li><li>États SYSCOHADA par dossier</li><li>Portail client et support prioritaire</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">50</dd><dt>Dossiers</dt><dd data-lim="dossiers">10</dd><dt>Dépôts</dt><dd data-lim="warehouses">15</dd><dt>Docs/mois</dt><dd data-lim="docs">10 000</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_Cabinet">Choisir ce forfait</a>
+      </article>
+      <article class="plan" data-plan="cabinet_plus">
+        <h3>Cabinet+</h3>
+        <p class="for">Pour cabinets à fort volume de dossiers</p>
+        <p class="price">79 900 F <small>HT / mois</small></p>
+        <ul><li>25 dossiers clients inclus</li><li>Utilisateurs illimités</li><li>+ 2 900 F/mois par dossier supplémentaire</li></ul>
+        <dl class="limits"><dt>Utilisateurs</dt><dd data-lim="users">500</dd><dt>Dossiers</dt><dd data-lim="dossiers">25</dd><dt>Dépôts</dt><dd data-lim="warehouses">15</dd><dt>Docs/mois</dt><dd data-lim="docs">10 000</dd></dl>
+        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup" data-ev="plan_CabinetPlus">Choisir ce forfait</a>
+      </article>
       <article class="plan enterprise">
-        <h3>Enterprise</h3>
-        <p class="for">Pour holdings et groupes multi-sociétés</p>
+        <h3>Enterprise &amp; sur mesure</h3>
+        <p class="for">Pour grands groupes et besoins spécifiques</p>
         <p class="price">Sur devis</p>
-        <ul><li>Multi-sociétés et consolidation</li><li>Architecture dédiée, SLA, intégrations</li></ul>
+        <ul><li>Multi-sociétés et consolidation</li><li>Architecture dédiée, SLA, intégrations</li><li>Offre construite avec vous</li></ul>
         <dl class="limits"><dt>Utilisateurs</dt><dd>Illimité</dd></dl>
         <a class="b" href="#contact" data-ev="demo">Demander une démo</a>
         <a href="https://wa.me/22383424547" data-wa="quote" data-wa-ctx="Forfait Enterprise" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:.8rem;color:var(--ok);font-weight:600;margin-top:10px">Devis via WhatsApp</a>
-      </article>
-      <article class="plan enterprise">
-        <h3>Sur mesure</h3>
-        <p class="for">Offre construite avec vous</p>
-        <p class="price">Sur devis</p>
-        <ul><li>Périmètre sur mesure</li><li>Tarification négociée, accompagnement dédié</li></ul>
-        <dl class="limits"></dl>
-        <a class="b" href="#contact" data-ev="demo">Nous contacter</a>
-        <a href="https://wa.me/22383424547" data-wa="quote" data-wa-ctx="Offre sur mesure" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:.8rem;color:var(--ok);font-weight:600;margin-top:10px">Devis via WhatsApp</a>
       </article>
     </div>
 
@@ -366,12 +384,13 @@
         <tbody>
           <tr><th>Gratuit</th><td>1</td><td>–</td><td>20</td><td>20</td><td>100 Mo</td><td class="no">Non</td></tr>
           <tr><th>Solo</th><td>2</td><td>–</td><td>200</td><td>100</td><td>1 Go</td><td class="yes">Oui</td></tr>
-          <tr><th>Starter</th><td>5</td><td>2</td><td>1 000</td><td>500</td><td>–</td><td class="yes">Oui</td></tr>
-          <tr><th>Standard</th><td>15</td><td>5</td><td>10 000</td><td>2 000</td><td>–</td><td class="yes">Oui</td></tr>
-          <tr><th>Pro</th><td>50</td><td>15</td><td>50 000</td><td>10 000</td><td>–</td><td class="yes">Oui</td></tr>
-          <tr><th>Business</th><td>200</td><td>50</td><td>200 000</td><td>50 000</td><td>100 Go</td><td class="yes">Oui</td></tr>
-          <tr><th>Enterprise</th><td>Illimité</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Sur devis</td></tr>
-          <tr><th>Sur mesure</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Sur devis</td></tr>
+          <tr><th>Essentiel</th><td>5</td><td>2</td><td>1 000</td><td>500</td><td>5 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>Croissance</th><td>15</td><td>5</td><td>10 000</td><td>2 000</td><td>20 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>Business</th><td>50</td><td>15</td><td>50 000</td><td>10 000</td><td>100 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>Business Groupe</th><td>200</td><td>50</td><td>200 000</td><td>50 000</td><td>500 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>ONG &amp; Associations</th><td>10</td><td>1</td><td>2 000</td><td>1 000</td><td>5 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>Cabinet / Cabinet+</th><td>50 / 500</td><td>15</td><td>50 000</td><td>10 000</td><td>20 Go</td><td class="yes">Oui</td></tr>
+          <tr><th>Enterprise &amp; sur mesure</th><td>Illimité</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Sur devis</td></tr>
         </tbody>
       </table>
     </div>
@@ -407,20 +426,20 @@
     <span class="eyebrow">FAQ</span>
     <h2>Questions fréquentes</h2>
     <div class="faq-list">
-      <details><summary>À qui s'adresse DoumaFlow ERP ?</summary><p>À toute entreprise : microentreprises, TPE, PME, ETI, grandes entreprises, holdings et cabinets comptables. Notre gamme de 8 forfaits s'adapte à votre taille, de l'auto-entrepreneur au groupe multi-sociétés.</p></details>
+      <details><summary>À qui s'adresse DoumaFlow ERP ?</summary><p>À toute entreprise : microentreprises, TPE, PME, ETI, grandes entreprises, holdings et cabinets comptables. Notre gamme de 9 offres s'adapte à votre taille, de l'auto-entrepreneur au groupe multi-sociétés, en passant par les ONG et les cabinets comptables.</p></details>
       <details><summary>DoumaFlow ERP est-il adapté aux PME africaines ?</summary><p>Oui, il est conçu pour les réalités du marché : francs CFA (XOF), fiscalité OHADA/DGID, paiement par Wave, Orange Money et Moov Money, mode hors connexion pour les zones à connectivité limitée, et interface en français.</p></details>
       <details><summary>L'ERP prend-il en charge le SYSCOHADA révisé ?</summary><p>Oui. DoumaFlow ERP intègre le plan comptable SYSCOHADA révisé avec configuration par juridiction, la balance générale et auxiliaire, le bilan, le compte de résultat et les états SMT.</p></details>
       <details><summary>Peut-on gérer plusieurs devises ?</summary><p>Oui, DoumaFlow ERP gère le multi-devises : vos opérations peuvent être libellées dans plusieurs devises avec la devise par défaut de votre organisation.</p></details>
       <details><summary>Peut-on gérer plusieurs entreprises ?</summary><p>Oui. Le multi-organisations permet de gérer plusieurs entités avec profils de travail séparés. Les forfaits Business et supérieurs incluent l'intercompany et la consolidation pour les groupes.</p></details>
       <details><summary>Un cabinet comptable peut-il gérer plusieurs dossiers clients ?</summary><p>Oui : chaque entreprise cliente dispose de son propre espace isolé au sein de votre compte. Vous changez de dossier en un clic, sans mélange des données ni des droits d'accès.</p></details>
       <details><summary>Comment créer un compte ?</summary><p>Cliquez sur « Commencer gratuitement » : créez votre compte avec votre email et mot de passe, puis configurez votre entreprise. Le forfait Gratuit est immédiatement disponible, sans carte bancaire.</p></details>
-      <details><summary>Comment choisir une formule ?</summary><p>Comparez les 8 forfaits sur la section Tarifs : ils se différencient par le nombre d'utilisateurs, de dépôts, de produits, les modules inclus et les quotas de documents mensuels. Vous pouvez changer de formule à tout moment.</p></details>
+      <details><summary>Comment choisir une formule ?</summary><p>Comparez les 9 offres sur la section Tarifs : ils se différencient par le nombre d'utilisateurs, de dépôts, de produits, les modules inclus et les quotas de documents mensuels. Vous pouvez changer de formule à tout moment.</p></details>
       <details><summary>Comment fonctionne le paiement ?</summary><p>Pour les forfaits payants, le paiement s'effectue via Wave, Orange Money, Moov Money, carte bancaire (Stripe) ou virement manuel selon les options activées. Le forfait est activé après confirmation du paiement.</p></details>
       <details><summary>Comment renouveler un abonnement ?</summary><p>Les abonnements mensuels se renouvellent par paiement ; vous recevez des relances avant échéance. La gestion de votre abonnement (renouvellement, changement de formule, historique) est accessible depuis votre espace.</p></details>
       <details><summary>Peut-on changer de formule ?</summary><p>Oui, vous pouvez passer à un forfait supérieur ou inférieur depuis votre espace d'abonnement ; les droits et quotas sont ajustés en conséquence.</p></details>
       <details><summary>Les données sont-elles conservées et sécurisées ?</summary><p>Vos données sont hébergées sur une infrastructure cloud sécurisée, chiffrées en transit et au repos, isolées par organisation. Un historique d'audit certifié trace chaque action.</p></details>
       <details><summary>Puis-je accéder à l'application depuis un téléphone ?</summary><p>Oui : DoumaFlow ERP est une application web responsive et dispose d'un mode hors connexion (PWA) inclus dès le forfait Solo.</p></details>
-      <details><summary>Comment contacter l'assistance ?</summary><p>Par email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> et via le formulaire de contact du site, ainsi que depuis l'aide intégrée à l'application. Les forfaits Pro et supérieurs bénéficient d'un accompagnement dédié.</p></details>
+      <details><summary>Comment contacter l'assistance ?</summary><p>Par email, <a href="https://wa.me/22383424547" data-wa="support" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">WhatsApp</a> et via le formulaire de contact du site, ainsi que depuis l'aide intégrée à l'application. Les forfaits Business et supérieurs bénéficient d'un accompagnement dédié, et chaque offre payante inclut un essai gratuit de 14 jours.</p></details>
       <details><summary>Puis-je exporter mes données ?</summary><p>Oui : toutes vos données sont exportables à tout moment en CSV, Excel et PDF (factures, balances, états, journaux).</p></details>
       <details><summary>Proposez-vous une migration depuis Excel ?</summary><p>Oui, une migration assistie est proposée : import de vos clients, fournisseurs, articles et soldes d'ouverture.</p></details>
     </div>

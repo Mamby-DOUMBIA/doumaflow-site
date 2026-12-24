@@ -538,6 +538,57 @@ if (SITE.turnstileSiteKey && fbtn) {
 document.querySelectorAll('[data-ev]').forEach(a =>
   a.addEventListener('click', () => window.plausible && plausible(a.dataset.ev)));
 
+/* Prix et quotas dynamiques : /api/plans reflète subscription_plans (source
+   unique). Le HTML statique reste le fallback si l'API est indisponible.
+   Seuls les montants et valeurs numériques sont injectés — les libellés et
+   features restent traduits dans chaque page. */
+(function hydratePlans() {
+  const cards = document.querySelectorAll('article.plan[data-plan]');
+  if (!cards.length) return;
+  const fmtNum = n => new Intl.NumberFormat('fr-FR').format(n);
+  const fmtMb = mb => {
+    if (mb == null) return null;
+    const n = Number(mb);
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return n >= 1024 ? Math.round(n / 1024) + ' Go' : n + ' Mo';
+  };
+  const LIMIT_GET = {
+    users: l => l.max_users,
+    warehouses: l => l.max_warehouses,
+    products: l => l.max_products,
+    docs: l => l.max_documents_month,
+    storage: l => fmtMb(l.max_storage_mb),
+    dossiers: l => l.max_dossiers,
+  };
+  const LIMIT_FMT = {
+    users: v => fmtNum(v), products: v => fmtNum(v), docs: v => fmtNum(v),
+    dossiers: v => fmtNum(v),
+  };
+  fetch('/api/plans', { headers: { Accept: 'application/json' } })
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(j => {
+      const byCode = {};
+      (j.plans || []).forEach(p => { byCode[p.code] = p; });
+      cards.forEach(card => {
+        const p = byCode[card.dataset.plan];
+        if (!p) return;
+        const priceEl = card.querySelector('.price');
+        if (priceEl && p.price_monthly_xof != null) {
+          const small = priceEl.querySelector('small');
+          priceEl.textContent = fmtNum(p.price_monthly_xof) + ' F ';
+          if (small) priceEl.appendChild(small);
+        }
+        card.querySelectorAll('dd[data-lim]').forEach(dd => {
+          const key = dd.dataset.lim;
+          const raw = LIMIT_GET[key] ? LIMIT_GET[key](p.limits || {}) : undefined;
+          if (raw == null) { dd.textContent = '–'; return; }
+          dd.textContent = LIMIT_FMT[key] ? LIMIT_FMT[key](raw) : String(raw);
+        });
+      });
+    })
+    .catch(() => { /* fallback : le HTML statique fait foi */ });
+})();
+
 /* Année dynamique */
 const y = document.getElementById('y');
 if (y) y.textContent = new Date().getFullYear();
