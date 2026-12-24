@@ -562,7 +562,7 @@ const MODULES_I18N = {
     products: l => l.max_products,
     docs: l => l.max_documents_month,
     storage: l => fmtMb(l.max_storage_mb),
-    dossiers: l => l.max_dossiers,
+    dossiers: (l, m) => (m && m.dossier && m.dossier.included) ?? l.max_dossiers,
   };
   const LIMIT_FMT = {
     users: v => fmtNum(v), products: v => fmtNum(v), docs: v => fmtNum(v),
@@ -584,7 +584,7 @@ const MODULES_I18N = {
         }
         card.querySelectorAll('dd[data-lim]').forEach(dd => {
           const key = dd.dataset.lim;
-          const raw = LIMIT_GET[key] ? LIMIT_GET[key](p.limits || {}) : undefined;
+          const raw = LIMIT_GET[key] ? LIMIT_GET[key](p.limits || {}, p.metered || {}) : undefined;
           if (raw == null) { dd.textContent = '–'; return; }
           dd.textContent = LIMIT_FMT[key] ? LIMIT_FMT[key](raw) : String(raw);
         });
