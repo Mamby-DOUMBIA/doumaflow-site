@@ -496,3 +496,11 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
 .plan.enterprise .pm-list{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
 .plan.enterprise .pm-ico{background:rgba(255,255,255,.14);color:#fff}
 @media(max-width:560px){.pm-list{max-height:200px}}
+
+/* Chaîne documentaire commerciale (section « Tout est connecté ») */
+.flowchain{margin-top:22px}
+.flowchain .fc-label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.flowchain .fc-steps{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.flowchain .fc-step{font-size:.8rem;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px;white-space:nowrap;box-shadow:var(--sh-1)}
+.flowchain .fc-step:last-child{background:var(--ok);border-color:var(--ok);color:#fff}
+.flowchain .fc-arrow{color:var(--mut);font-size:.85rem;flex:none}
