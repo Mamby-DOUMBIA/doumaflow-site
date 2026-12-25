@@ -62,7 +62,7 @@
   }
 ]
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=20261225-flowchain">
+<link rel="stylesheet" href="../assets/site.css?v=20261226-cycles5">
 <script src="../assets/theme-init.js?v=20261220"></script>
 </head>
 <body id="top">
@@ -168,15 +168,29 @@
         <div><h3 style="font-size:1rem">库存</h3><p>仓库数量自动扣减。</p></div>
         <div><h3 style="font-size:1rem">资金</h3><p>回款预期或已入账。</p></div>
       </div>
+      <div class="flowchains">
       <div class="flowchain">
         <span class="fc-label">采购周期</span>
         <div class="fc-steps"><span class="fc-step" title="供应商询价（RFQ）">询价</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="采购申请">采购申请</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="供应商采购订单">采购订单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="收货单">收货单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="供应商发票">供应商发票</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="供应商贷记单">贷记单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="供应商付款">付款</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="应付账款总账">应付账款</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="入库">库存</span></div>
       </div>
       <div class="flowchain">
         <span class="fc-label">销售周期</span>
-        <div class="fc-steps"><span class="fc-step" title="报价单">报价单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="销售订单">订单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="拣货与出库">拣货</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="送货单">送货单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="发票">发票</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="收款">收款</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="总账（会计）">总账</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="出库">库存</span></div>
+        <div class="fc-steps"><span class="fc-step" title="报价单">报价单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="销售订单">订单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="拣货与出库">拣货</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="送货单">送货单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="发票">发票</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="客户贷记单">贷记单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="收款">收款</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="总账（会计）">总账</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="出库">库存</span></div>
       </div>
-    </div>
+      <div class="flowchain">
+        <span class="fc-label">生产周期</span>
+        <div class="fc-steps"><span class="fc-step" title="物料清单与工艺路线">物料清单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="净需求模拟">MRP</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="生产订单">生产订单</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="产出质量检验">质量</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="成品入库">成品库存</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="成本与分录">总账</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="销售周期">销售</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="客户收款">收款</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">费用周期</span>
+        <div class="fc-steps"><span class="fc-step" title="费用申请">申请</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="多级审批">审批</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="预算占用">占用</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="资金拨付">拨付</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="费用凭证">凭证</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="会计分录">总账</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">POS 周期</span>
+        <div class="fc-steps"><span class="fc-step" title="收银小票">小票</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="现金 / 移动支付 / 银行卡 / 拆分">收款</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="收据与会员积分">收据</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="即时出库">库存</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="会计分录">总账</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="班次结算">交班</span></div>
+      </div>
+      </div>
+          </div>
     <figure class="product-shot">
       <img src="../assets/app-documents.webp" alt="DoumaFlow ERP 商业单据登记页面截图，展示发票、客户、金额和状态。" width="1920" height="1120" loading="lazy">
       <figcaption><strong>商业单据登记</strong><span>发票和报价集中管理</span></figcaption>

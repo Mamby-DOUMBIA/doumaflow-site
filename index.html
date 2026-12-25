@@ -62,7 +62,7 @@
   }
 ]
 </script>
-<link rel="stylesheet" href="assets/site.css?v=20261225-flowchain">
+<link rel="stylesheet" href="assets/site.css?v=20261226-cycles5">
 <script src="assets/theme-init.js?v=20261220"></script>
 </head>
 <body id="top">
@@ -168,15 +168,29 @@
         <div><h3 style="font-size:1rem">Stock</h3><p>Quantités sorties du dépôt.</p></div>
         <div><h3 style="font-size:1rem">Trésorerie</h3><p>Encaissement attendu ou constaté.</p></div>
       </div>
+      <div class="flowchains">
       <div class="flowchain">
         <span class="fc-label">Cycle d’approvisionnement</span>
         <div class="fc-steps"><span class="fc-step" title="Appel d’offres fournisseurs">RFQ</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Demande d’achat">DA</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Bon de commande fournisseur">BC</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Bon de réception">BR</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Facture fournisseur">Facture f.</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Avoir fournisseur">Avoir</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Règlement fournisseur">Règlement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Grand livre fournisseurs">GL AP</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Entrée en stock">Stock</span></div>
       </div>
       <div class="flowchain">
         <span class="fc-label">Cycle commercial</span>
-        <div class="fc-steps"><span class="fc-step" title="Devis">Devis</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Commande client">Commande</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Préparation & déstockage">Préparation</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Bon de livraison">BL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Facture">Facture</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Encaissement">Paiement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Grand livre (comptabilité)">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sortie de stock">Stock</span></div>
+        <div class="fc-steps"><span class="fc-step" title="Devis">Devis</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Commande client">Commande</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Préparation & déstockage">Préparation</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Bon de livraison">BL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Facture">Facture</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Avoir client">Avoir</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Encaissement">Paiement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Grand livre (comptabilité)">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sortie de stock">Stock</span></div>
       </div>
-    </div>
+      <div class="flowchain">
+        <span class="fc-label">Cycle industriel</span>
+        <div class="fc-steps"><span class="fc-step" title="Nomenclature & gamme">Nomenclature</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Simulation des besoins nets">MRP</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Ordre de fabrication">OF</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Contrôle qualité des sorties">Qualité</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Entrée produit fini">Stock PF</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Coûts & écritures">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Cycle commercial">Vente</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Encaissement client">Paiement</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Cycle dépenses</span>
+        <div class="fc-steps"><span class="fc-step" title="Demande de dépense">Demande</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Approbation multi-niveaux">Approbation</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Imputation budgétaire">Engagement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sortie de trésorerie">Décaissement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Pièce justificative">Justificatif</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Écriture comptable">GL</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Cycle POS</span>
+        <div class="fc-steps"><span class="fc-step" title="Ticket de caisse">Ticket</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Espèces / MoMo / carte / fractionné">Encaissement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Reçu & fidélité">Reçu</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sortie de stock immédiate">Stock</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Écritures comptables">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Clôture de session">Clôture</span></div>
+      </div>
+      </div>
+          </div>
     <figure class="product-shot">
       <img src="assets/app-documents.webp" alt="Capture réelle du registre des documents commerciaux DoumaFlow ERP avec factures, clients, montants et statuts." width="1920" height="1120" loading="lazy">
       <figcaption><strong>Registre commercial</strong><span>Factures et devis suivis dans la même interface</span></figcaption>
