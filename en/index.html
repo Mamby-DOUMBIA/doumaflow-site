@@ -62,7 +62,7 @@
   }
 ]
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=20261226-cycles5">
+<link rel="stylesheet" href="../assets/site.css?v=20261227-oneline">
 <script src="../assets/theme-init.js?v=20261220"></script>
 </head>
 <body id="top">
@@ -137,6 +137,30 @@
       <figcaption><strong>Executive dashboard</strong><span>Demo preview · fictional figures</span></figcaption>
     </figure>
   </div>
+  <div class="w" style="margin-top:36px">
+    <div class="flowchains">
+      <div class="flowchain">
+        <span class="fc-label">Procurement cycle</span>
+        <div class="fc-steps"><span class="fc-step" title="Request for quotation (optional)">RFQ</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Purchase request">PR</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Approval workflow">Approval</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Purchase order">PO</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Goods receipt (quality check)">GR</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Stock entry">Stock in</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier invoice">Supplier inv.</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier credit note">Credit note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier payment">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounts payable ledger">AP GL</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Full sales cycle</span>
+        <div class="fc-steps"><span class="fc-step" title="Prospect (CRM pipeline)">Prospect</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Customer">Customer</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Quote">Quote</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sales order">Order</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Picking & stock issue">Picking</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Delivery note">Delivery note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Invoice">Invoice</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Credit note">Credit note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Receipt">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Receipt voucher">Receipt</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="General ledger">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Reports & financial statements">Reports</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Period close</span>
+        <div class="fc-steps"><span class="fc-step" title="Journal entry check">Check</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Balance check">Balances</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Bank & ledger reconciliations">Reconciliations</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Physical inventories">Inventories</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Authorized adjustments">Adjustments</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Period closing">Closing</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Financial statements">Statements</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Treasury expense</span>
+        <div class="fc-steps"><span class="fc-step" title="ENG request">Request</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Multi-level approval">Approval</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Budget commitment">Commitment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Treasury payout">Disbursement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supporting document">Receipt</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounting entry">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Updated treasury balance">Balance</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Expense report">Report</span></div>
+      </div>
+      <div class="flowchain">
+        <span class="fc-label">Counter sale (POS)</span>
+        <div class="fc-steps"><span class="fc-step" title="Cash register opening">Session open</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sales ticket">Ticket</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Split-tender payment">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Receipt & loyalty">Receipt</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Stock issue">Stock</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Treasury movement">Treasury</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounting entry">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Cash closing">Closing</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PROBLEMS ============ -->
@@ -168,29 +192,7 @@
         <div><h3 style="font-size:1rem">Inventory</h3><p>Quantities deducted from the warehouse.</p></div>
         <div><h3 style="font-size:1rem">Treasury</h3><p>Payment expected or recorded.</p></div>
       </div>
-      <div class="flowchains">
-      <div class="flowchain">
-        <span class="fc-label">Procurement cycle</span>
-        <div class="fc-steps"><span class="fc-step" title="Request for quotation">RFQ</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Purchase request">PR</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Purchase order">PO</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Goods receipt">GR</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier invoice">Supplier invoice</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier credit note">Credit note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supplier payment">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounts payable ledger">AP GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Stock in">Stock</span></div>
-      </div>
-      <div class="flowchain">
-        <span class="fc-label">Sales cycle</span>
-        <div class="fc-steps"><span class="fc-step" title="Quote">Quote</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sales order">Order</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Picking & stock issue">Picking</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Delivery note">Delivery note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Invoice">Invoice</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Credit note">Credit note</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Receipt">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="General ledger">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Stock out">Stock</span></div>
-      </div>
-      <div class="flowchain">
-        <span class="fc-label">Industrial cycle</span>
-        <div class="fc-steps"><span class="fc-step" title="Bill of materials & routing">BOM</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Net requirements planning">MRP</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Manufacturing order">Work order</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Output quality inspection">Quality</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Finished goods stock-in">FG stock</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Costs & entries">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Sales cycle">Sale</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Customer receipt">Payment</span></div>
-      </div>
-      <div class="flowchain">
-        <span class="fc-label">Expense cycle</span>
-        <div class="fc-steps"><span class="fc-step" title="Expense request">Request</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Multi-level approval">Approval</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Budget commitment">Commitment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Treasury payout">Disbursement</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Supporting document">Receipt</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounting entry">GL</span></div>
-      </div>
-      <div class="flowchain">
-        <span class="fc-label">POS cycle</span>
-        <div class="fc-steps"><span class="fc-step" title="POS ticket">Ticket</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Cash / MoMo / card / split">Payment</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Receipt & loyalty">Receipt</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Immediate stock issue">Stock</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Accounting entries">GL</span><span class="fc-arrow" aria-hidden="true">→</span><span class="fc-step" title="Session closing">Closing</span></div>
-      </div>
-      </div>
-          </div>
+                </div>
     <figure class="product-shot">
       <img src="../assets/app-documents.webp" alt="Real DoumaFlow ERP commercial documents register showing invoices, customers, amounts and statuses." width="1920" height="1120" loading="lazy">
       <figcaption><strong>Commercial register</strong><span>Invoices and quotes tracked in one workspace</span></figcaption>
