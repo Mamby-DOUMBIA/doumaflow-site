@@ -463,6 +463,14 @@ html[data-theme="dark"] tbody tr:hover{background:#1b3029}
 html[data-theme="dark"] footer{background:#081310}
 html[data-theme="dark"] .wa-motif:hover{background:rgba(37,211,102,.12)}
 html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[data-tip]:focus-visible::after{background:#e8f0ee;color:#10322b}
+/* Thème sombre : --ink reste le vert foncé de marque (fonds sombres) — les
+   textes qui l'utilisaient passent en --tx ; --ok est trop foncé sur carte
+   sombre, on éclaircit les usages textuels (les fonds/bordures décoratifs
+   restent sur --ok). */
+html[data-theme="dark"] .price,html[data-theme="dark"] .wa-hi,html[data-theme="dark"] .li-k{color:var(--tx)}
+html[data-theme="dark"] :is(.eyebrow,.tag,.card .tag,.testi-note a,.plan-modules-toggle,.pm-ico,.pm-opt,.yes,details summary::after){color:#63d6a0}
+html[data-theme="dark"] .eyebrow{background:rgba(99,214,160,.1)}
+html[data-theme="dark"] .no{color:#e08a70}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,.plan,.g3>div,.card,.wa,.wa-motif,.product-shot img{transition:none}}
 
 /* ============================================================
@@ -556,4 +564,4 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
 main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* Libellés en exergue dans les listes de modules : « Label : » souligné */
-.li-k{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--am);text-decoration-thickness:2px;text-underline-offset:3px}
+.li-k{font-weight:700;color:var(--tx);text-decoration:underline;text-decoration-color:var(--am);text-decoration-thickness:2px;text-underline-offset:3px}
