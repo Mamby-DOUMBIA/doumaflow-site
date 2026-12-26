@@ -679,3 +679,21 @@ if (stickyCta) {
   window.addEventListener('resize', update);
   update();
 }
+
+/* Exit-intent (desktop) : propose la démo/inscription quand le curseur quitte
+   la page par le haut. Une seule fois par session, après 5 s de visite. */
+const exitDialog = document.getElementById('exit-dialog');
+if (exitDialog && matchMedia('(pointer:fine)').matches) {
+  let armed = false;
+  setTimeout(() => { armed = true; }, 5000);
+  document.addEventListener('mouseout', ev => {
+    if (!armed || ev.relatedTarget || ev.clientY > 8) return;
+    if (sessionStorage.getItem('df_exit')) return;
+    if (document.querySelector('dialog[open]')) return;
+    sessionStorage.setItem('df_exit', '1');
+    armed = false;
+    exitDialog.showModal();
+    if (window.plausible) plausible('exit_intent');
+  });
+  exitDialog.querySelector('[data-exit-close]').addEventListener('click', () => exitDialog.close());
+}

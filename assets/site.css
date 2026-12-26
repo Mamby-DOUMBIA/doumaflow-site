@@ -520,3 +520,21 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
   .sticky-cta .sticky-cta-wa{flex:none;width:44px;padding:0}
   .sticky-cta .sticky-cta-wa svg{display:block;margin:auto}
 }
+
+/* Témoignages clients */
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.testi{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.testi blockquote{margin:0;font-size:.92rem;line-height:1.55;color:var(--tx)}
+.testi blockquote::before{content:"\201C";color:var(--am);font-weight:800}
+.testi blockquote::after{content:"\201D";color:var(--am);font-weight:800}
+.testi figcaption{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.testi figcaption strong{font-size:.85rem}
+.testi figcaption span{font-size:.76rem;color:var(--mut)}
+.stats{font-size:.88rem;color:var(--mut)}
+.stats b{color:var(--ok);font-size:1.05rem}
+.testi-note{margin-top:12px;font-size:.82rem;color:var(--mut)}
+.testi-note a{color:var(--ok);font-weight:600}
+@media(max-width:900px){.testis{grid-template-columns:1fr}}
+
+/* Popup exit-intent : réutilise le style signup-dialog */
+.exit-dialog .btnrow{flex-wrap:wrap}
