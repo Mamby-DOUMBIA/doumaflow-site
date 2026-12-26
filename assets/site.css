@@ -549,3 +549,8 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
 .phare span{font-weight:400;font-size:.76rem;color:rgba(234,244,240,.6)}
 @media(max-width:900px){.phare-row{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.phare-row{grid-template-columns:1fr;gap:12px}}
+
+/* Rendu différé des sections hors-champ : scroll et paint plus fluides
+   sur une page longue (~16 000 px). contain-intrinsic-size évite les sauts
+   de scrollbar ; 'auto' mémorise la taille réelle après premier rendu. */
+main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}
