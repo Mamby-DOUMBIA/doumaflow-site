@@ -20,8 +20,9 @@ Configuration : copier `.env.example` → variables d'environnement Vercel. Sch�
 | `index.html` | Page unique complète (hero, fonctionnalités, solutions, secteurs, tarifs, FAQ, contact, légal) |
 | `en/`, `bm/`, `zh/`, `ar/` | Versions anglaise, bambara, chinoise et arabe |
 | `assets/app-*.webp` | Captures de démonstration avec sidebar réduit en rail d'icônes; devis et facture A4 complets, reçu thermique 80 mm. Coordonnées et identifiants masqués, données fictives |
-| `assets/site.css` | Styles responsives et présentation des captures produit |
-| `assets/site.js` | Navigation, soumission du formulaire vers `/api/leads`, WhatsApp flottant |
+| `assets/site.css` | Styles responsives, thèmes clair/sombre et polices localisées arabe/chinois |
+| `assets/theme-init.js` | Applique le thème choisi avant le premier rendu, avec repli sur la préférence système |
+| `assets/site.js` | Navigation, thèmes, tarifs, formulaire vers `/api/leads`, WhatsApp et CTA |
 | `api/` | Fonctions serverless : `leads`, `admin/*`, `cron/retry` |
 | `admin/` | Centre de contacts et demandes (back-office protégé) |
 | `supabase/schema.sql` | Schéma de la base de demandes |
@@ -47,6 +48,7 @@ const SITE = {
 - **`waNumber`** : numéro WhatsApp professionnel. S'il est vide ou invalide, tout le dispositif WhatsApp (bouton flottant, panneau, liens contextuels) est désactivé proprement.
 - **`whatsapp.enabled` / `position`** : activation et position du bouton flottant.
 - **Analytics** : le script appelle `window.plausible('evenement')` si Plausible est chargé (ajouter le snippet dans `<head>` quand le compte existera).
+- Après une modification des assets CSS/JS, incrémenter leurs paramètres `?v=` dans les cinq pages HTML (`/`, `/en/`, `/bm/`, `/zh/`, `/ar/`) pour invalider le cache.
 
 ### WhatsApp
 

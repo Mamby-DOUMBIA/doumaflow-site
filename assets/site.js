@@ -27,10 +27,10 @@ const THEME_I18N = {
 };
 const themeToggle = document.getElementById('theme-toggle');
 const themeRoot = document.documentElement;
-const storedTheme = localStorage.getItem(THEME_KEY);
+const storedTheme = themeRoot.dataset.theme;
 themeRoot.dataset.theme = storedTheme === 'dark' || storedTheme === 'light'
   ? storedTheme
-  : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  : (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 function updateThemeToggle() {
   const dark = themeRoot.dataset.theme === 'dark';
@@ -44,7 +44,11 @@ if (themeToggle) {
   updateThemeToggle();
   themeToggle.addEventListener('click', () => {
     themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem(THEME_KEY, themeRoot.dataset.theme);
+    try {
+      localStorage.setItem(THEME_KEY, themeRoot.dataset.theme);
+    } catch (error) {
+      console.warn('Impossible d’enregistrer la préférence de thème du navigateur.', error);
+    }
     updateThemeToggle();
   });
 }
@@ -565,15 +569,24 @@ const OPT_IN_I18N = {
   fr: 'option', en: 'optional', bm: 'option',
   zh: '可选', ar: 'اختياري',
 };
+const NUMBER_LOCALE = { fr: 'fr-FR', en: 'en-GB', bm: 'fr-FR', zh: 'zh-CN', ar: 'ar' };
+const STORAGE_UNITS = {
+  fr: ['Go', 'Mo'],
+  en: ['GB', 'MB'],
+  bm: ['Go', 'Mo'],
+  zh: ['GB', 'MB'],
+  ar: ['GB', 'MB']
+};
 (function hydratePlans() {
   const cards = document.querySelectorAll('article.plan[data-plan]');
   if (!cards.length) return;
-  const fmtNum = n => new Intl.NumberFormat('fr-FR').format(n);
+  const fmtNum = n => new Intl.NumberFormat(NUMBER_LOCALE[SITE_LANG] || 'fr-FR').format(n);
   const fmtMb = mb => {
     if (mb == null) return null;
     const n = Number(mb);
     if (!Number.isFinite(n) || n <= 0) return null;
-    return n >= 1024 ? Math.round(n / 1024) + ' Go' : n + ' Mo';
+    const units = STORAGE_UNITS[SITE_LANG] || STORAGE_UNITS.fr;
+    return n >= 1024 ? Math.round(n / 1024) + ' ' + units[0] : n + ' ' + units[1];
   };
   const LIMIT_GET = {
     users: l => l.max_users,
@@ -647,7 +660,9 @@ const OPT_IN_I18N = {
         }
       });
     })
-    .catch(() => { /* fallback : le HTML statique fait foi */ });
+    .catch(error => {
+      console.warn('Impossible de charger les tarifs dynamiques ; les valeurs statiques restent affichées.', error);
+    });
 })();
 
 /* « Voir les modules » : ouverture synchronisée pour toutes les cartes de
