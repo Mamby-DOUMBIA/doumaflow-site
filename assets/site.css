@@ -554,3 +554,6 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
    sur une page longue (~16 000 px). contain-intrinsic-size évite les sauts
    de scrollbar ; 'auto' mémorise la taille réelle après premier rendu. */
 main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* Libellés en exergue dans les listes de modules : « Label : » souligné */
+.li-k{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--am);text-decoration-thickness:2px;text-underline-offset:3px}
