@@ -62,7 +62,7 @@
   }
 ]
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=20261227-conv2">
+<link rel="stylesheet" href="../assets/site.css?v=20261227-band">
 <script src="../assets/theme-init.js?v=20261220"></script>
 </head>
 <body id="top">
@@ -244,7 +244,7 @@
       <div class="card">
         <span class="tag">الكل</span>
         <h3>المستندات والمشاركة والتصدير</h3>
-        <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:.87rem;color:var(--tx)"><li>مشاركة أصلية: إرسال الفواتير وعروض الأسعار والمستندات كمرفقات عبر WhatsApp والبريد وDrive — قائمة مشاركة الجهاز</li><li>تصدير أصلي: PDF وExcel (.xlsx) وCSV وJSON وWord (.docx) في كل شاشة وكل مستند</li><li>استيراد CSV/Excel: المنتجات والعملاء والموردون في بضع نقرات</li></ul>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:.87rem;color:var(--tx)"><li>مشاركة أصلية: إرسال الفواتير وعروض الأسعار والمستندات كمرفقات عبر WhatsApp والبريد وDrive — قائمة مشاركة الجهاز</li><li>تصدير أصلي: PDF وExcel (.xlsx) وCSV وJSON وWord (.docx) في كل شاشة وكل مستند</li><li>استيراد CSV/Excel: المنتجات والعملاء والموردون في بضع نقرات</li><li>طباعة أصلية: مستندات A4 بهويتكم وتذاكر حرارية 58/80 مم (نقطة البيع) — قوالب قابلة للتخصيص ومعاينة قبل الطباعة</li></ul>
       </div>
       <div class="card">
         <span class="tag">Solo</span>
@@ -390,7 +390,7 @@
         <li>خزينة ومصاريف وتذكيرات</li>
         <li>وضع عدم الاتصال</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">2</dd><dt>المستودعات</dt><dd data-lim="warehouses">–</dd><dt>المنتجات</dt><dd data-lim="products">200</dd><dt>مستندات/شهر</dt><dd data-lim="docs">100</dd><dt>التخزين</dt><dd data-lim="storage">1 GB</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=solo" data-ev="plan_Solo">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="solo" data-ev="plan_Solo">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="starter">
         <h3>Essentiel</h3>
@@ -400,7 +400,7 @@
         <li>نقطة بيع مع Mobile Money</li>
         <li>موردون وبوابات العملاء</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">5</dd><dt>المستودعات</dt><dd data-lim="warehouses">2</dd><dt>المنتجات</dt><dd data-lim="products">1,000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">500</dd><dt>التخزين</dt><dd data-lim="storage">5 GB</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=starter" data-ev="plan_Essentiel">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="starter" data-ev="plan_Essentiel">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="ong">
         <h3>ONG &amp; Associations</h3>
@@ -410,7 +410,7 @@
         <li>موازنات وتقارير المانحين</li>
         <li>محاسبة SYSCOHADA</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">10</dd><dt>المستودعات</dt><dd data-lim="warehouses">1</dd><dt>المنتجات</dt><dd data-lim="products">2,000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">1,000</dd><dt>التخزين</dt><dd data-lim="storage">5 GB</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=ong" data-ev="plan_ONG">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="ong" data-ev="plan_ONG">اختر هذه الخطة</a>
       </article>
       <article class="plan pop" data-plan="standard">
         <span class="popbadge">موصى به</span>
@@ -421,7 +421,7 @@
         <li>CRM وما بعد البيع ومشاريع وموارد بشرية</li>
         <li>ذمم مدينة ودائنة وموازنات</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">15</dd><dt>المستودعات</dt><dd data-lim="warehouses">5</dd><dt>المنتجات</dt><dd data-lim="products">10,000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">2,000</dd><dt>التخزين</dt><dd data-lim="storage">20 GB</dd></dl>
-        <a class="b" href="https://doumaflow-app.vercel.app/?mode=signup&plan=standard" data-ev="plan_Croissance">اختر هذه الخطة</a>
+        <a class="b" href="#signup-dialog" data-plan-link="standard" data-ev="plan_Croissance">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="pro">
         <h3>Business</h3>
@@ -431,7 +431,7 @@
         <li>أجور وإنتاج MRP وفوترة إلكترونية</li>
         <li>معاملات بين الشركات وAPI وأتمتة</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">50</dd><dt>المستودعات</dt><dd data-lim="warehouses">15</dd><dt>المنتجات</dt><dd data-lim="products">50,000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">10,000</dd><dt>التخزين</dt><dd data-lim="storage">100 GB</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=pro" data-ev="plan_Business">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="pro" data-ev="plan_Business">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="cabinet">
         <h3>Cabinet</h3>
@@ -441,7 +441,7 @@
         <li>قوائم SYSCOHADA لكل ملف</li>
         <li>بوابة عميل ودعم ذو أولوية</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">50</dd><dt>الملفات</dt><dd data-lim="dossiers">10</dd><dt>المستودعات</dt><dd data-lim="warehouses">15</dd><dt>المنتجات</dt><dd data-lim="products">50 000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">10,000</dd><dt>التخزين</dt><dd data-lim="storage">20 Go</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=cabinet" data-ev="plan_Cabinet">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="cabinet" data-ev="plan_Cabinet">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="cabinet_plus">
         <h3>Cabinet+</h3>
@@ -451,7 +451,7 @@
         <li>مستخدمون غير محدودين</li>
         <li>+2,900 F/شهر لكل ملف إضافي</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">500</dd><dt>الملفات</dt><dd data-lim="dossiers">25</dd><dt>المستودعات</dt><dd data-lim="warehouses">15</dd><dt>المنتجات</dt><dd data-lim="products">50 000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">10,000</dd><dt>التخزين</dt><dd data-lim="storage">20 Go</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=cabinet_plus" data-ev="plan_CabinetPlus">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="cabinet_plus" data-ev="plan_CabinetPlus">اختر هذه الخطة</a>
       </article>
       <article class="plan" data-plan="business">
         <h3>Business Groupe</h3>
@@ -461,7 +461,7 @@
         <li>متعدد الكيانات حتى 25 شركة</li>
         <li>توحيد ومدير حساب مخصص</li></ul>
         <dl class="limits"><dt>المستخدمون</dt><dd data-lim="users">200</dd><dt>المستودعات</dt><dd data-lim="warehouses">50</dd><dt>المنتجات</dt><dd data-lim="products">200,000</dd><dt>مستندات/شهر</dt><dd data-lim="docs">50,000</dd><dt>التخزين</dt><dd data-lim="storage">500 GB</dd></dl>
-        <a class="b o" href="https://doumaflow-app.vercel.app/?mode=signup&plan=business" data-ev="plan_BusinessGroupe">اختر هذه الخطة</a>
+        <a class="b o" href="#signup-dialog" data-plan-link="business" data-ev="plan_BusinessGroupe">اختر هذه الخطة</a>
       </article>
       <article class="plan enterprise">
         <h3>Enterprise &amp; مخصص</h3>
@@ -506,7 +506,9 @@
       <div class="t">أدوار وصلاحيات<small>وصول حسب الوحدة والملف</small></div>
       <div class="t">حق النقل<small>تصدير CSV وExcel وPDF في أي وقت</small></div>
     </div>
-        <div class="testis" style="margin-top:34px">
+        <span class="eyebrow">Témoignages</span>
+    <h3 style="margin:14px 0 26px;font-size:1.35rem">ماذا يقول عملاؤنا</h3>
+    <div class="testis">
       <figure class="testi">
         <blockquote>قبل دومافلو، كنت أسجل المبيعات في دفتر والفواتير عبر واتساب. اليوم، كل عملية بيع تحدّث المخزون والخزينة تلقائيًا.</blockquote>
         <figcaption>
@@ -529,7 +531,6 @@
         </figcaption>
       </figure>
     </div>
-    <div class="stats" style="margin-top:18px"><b>+980</b> مؤسسة · <b>9</b> عروض · <b>5</b> لغات · <b>14 يومًا</b> تجربة مجانية</div>
     <p class="testi-note">تستخدم دومافلو؟ <a href="#contact">شاركنا تجربتك</a></p>
       </div>
 </section>
@@ -740,6 +741,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.1.6 4.2 1.6 6L4 29l8.3-1.6c1.8.9 3.8 1.5 5.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.4c-1-1.6-1.4-3.4-1.4-5.3 0-5.3 4.4-9.7 9.9-9.7s9.9 4.4 9.9 9.7-4.3 9.7-9.9 9.7zm5.5-7c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.7-3.1-.3-.5.3-.4.8-1.5.1-.2 0-.3 0-.5l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 4.9 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg>
 </button>
 
-<script src="../assets/site.js?v=20261227-conv2" defer></script>
+<script src="../assets/site.js?v=20261227-paidcta" defer></script>
 </body>
 </html>

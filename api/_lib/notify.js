@@ -193,3 +193,68 @@ export async function resendChannel(lead, channel) {
   }
   return record(lead.id, channel, res);
 }
+
+/* Relance automatique au prospect : e-mail de suivi localisé, envoyé par le
+   cron /api/cron/followup ~24 h après la demande. Journalisé sous le canal
+   'followup_email' dans notification_attempts. */
+const FOLLOWUP_COPY = {
+  fr: {
+    subject: 'Votre demande DoumaFlow est toujours d\u2019actualit\u00e9 ?',
+    title: 'Un petit rappel de notre part',
+    body: 'Bonjour {name},<br><br>Vous nous aviez contact\u00e9s au sujet de <b>DoumaFlow ERP</b> (r\u00e9f. {ref}). Pour ne rien rater, voici deux fa\u00e7ons de nous rejoindre :',
+    ctaDemo: 'Voir une d\u00e9monstration',
+    ctaWa: 'Discuter sur WhatsApp',
+    ps: 'Cr\u00e9ez votre espace gratuit en 2 minutes, sans carte bancaire \u2014 ou r\u00e9pondez simplement \u00e0 cet e-mail.',
+  },
+  en: {
+    subject: 'Is your DoumaFlow request still on your mind?',
+    title: 'A quick follow-up',
+    body: 'Hello {name},<br><br>You reached out about <b>DoumaFlow ERP</b> (ref. {ref}). Here are two ways to get started:',
+    ctaDemo: 'See a demo',
+    ctaWa: 'Chat on WhatsApp',
+    ps: 'Create your free workspace in 2 minutes — no card required — or simply reply to this email.',
+  },
+  ar: {
+    subject: 'هل ما زال طلبكم بشأن دومافلو قائماً؟',
+    title: 'تذكير سريع',
+    body: 'مرحباً {name}،<br><br>تواصلتم معنا بخصوص <b>دومافلو ERP</b> (مرجع {ref}). إليكم طريقتين للبدء:',
+    ctaDemo: 'شاهد عرضاً توضيحياً',
+    ctaWa: 'تحدث عبر واتساب',
+    ps: 'أنشئ مساحة عملك المجانية في دقيقتين دون بطاقة بنكية — أو ردوا على هذا البريد مباشرة.',
+  },
+  zh: {
+    subject: '您的 DoumaFlow 咨询仍在进行中',
+    title: '温馨提醒',
+    body: '您好 {name}，<br><br>您之前咨询了 <b>DoumaFlow ERP</b>（编号 {ref}）。以下两种方式助您快速开始：',
+    ctaDemo: '观看演示',
+    ctaWa: 'WhatsApp 咨询',
+    ps: '2 分钟内创建免费工作区——无需银行卡——或直接回复此邮件。',
+  },
+};
+
+export async function sendFollowupEmail(lead) {
+  const copy = FOLLOWUP_COPY[lead.locale] || FOLLOWUP_COPY.fr;
+  if (!emailConfigured() || !lead?.email) {
+    return record(lead?.id || '', 'followup_email', { ok: false, skipped: true, detail: 'email non configuré ou absent' });
+  }
+  const name = esc(lead.name || '');
+  const ref = esc(lead.reference || '');
+  const waText = encodeURIComponent(`Bonjour, je relance ma demande ${lead.reference || ''} — ${lead.name || ''}`);
+  const waUrl = `https://wa.me/22383424547?text=${waText}`;
+  const signupUrl = 'https://doumaflow-app.vercel.app/?mode=signup';
+  const siteUrl = 'https://doumaflow.vercel.app/';
+  const fill = s => s.replace('{name}', name).replace('{ref}', ref);
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif">
+  <div style="max-width:600px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8e4">
+    <div style="background:#10322b;color:#fff;padding:20px 28px"><h1 style="margin:0;font-size:18px">${esc(copy.title)}</h1></div>
+    <div style="padding:24px 28px;font-size:14px;line-height:1.6;color:#222">${fill(copy.body)}</div>
+    <div style="padding:0 28px 24px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="${signupUrl}" style="background:#f2b134;color:#1d1600;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px">${esc(copy.ctaDemo)}</a>
+      <a href="${waUrl}" style="background:#0b7659;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px">${esc(copy.ctaWa)}</a>
+    </div>
+    <div style="padding:0 28px 24px;color:#888;font-size:12px">${esc(copy.ps)}<br><br>— L'équipe DoumaFlow · <a href="${siteUrl}" style="color:#0b7659">doumaflow.vercel.app</a> · ${ref}</div>
+  </div></body></html>`;
+  const res = await sendResend({ to: [lead.email], subject: `${copy.subject} — ${lead.reference || ''}`, html })
+    .catch(e => ({ ok: false, status: 0, detail: String(e?.message || e) }));
+  return record(lead.id, 'followup_email', res);
+}

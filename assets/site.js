@@ -433,6 +433,8 @@ if (createBusiness && signupDialog instanceof HTMLDialogElement) {
   createBusiness.addEventListener('click', () => {
     nav?.classList.remove('on');
     mbtn?.setAttribute('aria-expanded', 'false');
+    const go = signupDialog.querySelector('.signup-dialog-content > a.b');
+    if (go) go.href = 'https://doumaflow-app.vercel.app/?mode=signup&wizard=workspace';
     signupDialog.showModal();
   });
   signupDialog.querySelector('.signup-dialog-close')?.addEventListener('click', () => signupDialog.close());
@@ -446,6 +448,19 @@ if (createBusiness && signupDialog instanceof HTMLDialogElement) {
     if (e.target === signupDialog) signupDialog.close();
   });
 }
+
+/* CTA d'un forfait payant : ouvre la modale « Créez votre espace » et
+   propage le forfait choisi jusqu'au wizard de création (3 phases). */
+document.querySelectorAll('a[data-plan-link]').forEach(a => {
+  a.addEventListener('click', ev => {
+    ev.preventDefault();
+    if (!(signupDialog instanceof HTMLDialogElement)) return;
+    const go = signupDialog.querySelector('.signup-dialog-content > a.b');
+    if (go) go.href = 'https://doumaflow-app.vercel.app/?mode=signup&wizard=workspace&plan=' + encodeURIComponent(a.dataset.planLink || '');
+    signupDialog.showModal();
+    if (window.plausible) plausible('plan_dialog_' + (a.dataset.planLink || ''));
+  });
+});
 
 /* Les textes légaux ne sont révélés qu'à la demande depuis le pied de page. */
 const legalSections = [...document.querySelectorAll('section[data-legal-content]')];

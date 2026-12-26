@@ -226,3 +226,21 @@ export async function retryCandidates(maxAttempts = 5, olderThanMin = 5) {
   }
   return out.slice(0, 50);
 }
+
+// Candidats à la relance automatique : demandes récentes non traitées
+// (new/unread), hors newsletter, sans e-mail de relance déjà envoyé.
+export async function followupCandidates({ minAgeHours = 24, maxAgeDays = 10, limit = 100 } = {}) {
+  const now = Date.now();
+  const window_ = `and=(created_at.gte.${new Date(now - maxAgeDays * 864e5).toISOString()},created_at.lte.${new Date(now - minAgeHours * 36e5).toISOString()})`;
+  const p = new URLSearchParams({
+    select: '*', order: 'created_at.asc', limit: String(int(limit, 100, 1, 500)),
+    status: 'in.(new,unread)', form_type: 'neq.newsletter', and: window_.slice(4),
+  });
+  const leads = (await req('GET', `leads?${p}`)) || [];
+  if (!leads.length) return [];
+  const ids = leads.map(l => l.id).join(',');
+  const done = (await req('GET',
+    `notification_attempts?select=lead_id&channel=eq.followup_email&status=eq.sent&lead_id=in.(${ids})&limit=1000`)) || [];
+  const sent = new Set(done.map(a => a.lead_id));
+  return leads.filter(l => !sent.has(l.id));
+}

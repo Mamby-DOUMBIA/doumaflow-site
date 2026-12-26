@@ -6,7 +6,8 @@
     "api/**/*.js": { "maxDuration": 30 }
   },
   "crons": [
-    { "path": "/api/cron/retry", "schedule": "0 8 * * *" }
+    { "path": "/api/cron/retry", "schedule": "0 8 * * *" },
+    { "path": "/api/cron/followup", "schedule": "30 8 * * *" }
   ],
   "headers": [
     {
