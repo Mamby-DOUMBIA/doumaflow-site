@@ -21,6 +21,7 @@ const SITE = {
 function trackEvent(name, props) {
   try { if (window.plausible) plausible(name, props ? { props } : undefined); } catch (e) {}
   try { if (window.va) va('event', { name }); } catch (e) {}
+  try { if (window.umami) umami.track(name, props); } catch (e) {}
 }
 
 /* Thème clair/sombre : le choix explicite est conservé entre les visites. */
