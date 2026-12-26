@@ -16,6 +16,13 @@ const SITE = {
   turnstileSiteKey: ''
 };
 
+/* Analytics unifié : Plausible (si chargé) + Vercel Web Analytics.
+   trackEvent est le point d'entrée unique pour les événements funnel. */
+function trackEvent(name, props) {
+  try { if (window.plausible) plausible(name, props ? { props } : undefined); } catch (e) {}
+  try { if (window.va) va('event', { name }); } catch (e) {}
+}
+
 /* Thème clair/sombre : le choix explicite est conservé entre les visites. */
 const THEME_KEY = 'doumaflow-theme';
 const THEME_I18N = {
@@ -462,7 +469,7 @@ document.querySelectorAll('a[data-plan-link]').forEach(a => {
     const go = signupDialog.querySelector('.signup-dialog-content > a.b');
     if (go) go.href = 'https://doumaflow-app.vercel.app/?mode=signup&wizard=workspace&plan=' + encodeURIComponent(a.dataset.planLink || '');
     signupDialog.showModal();
-    if (window.plausible) plausible('plan_dialog_' + (a.dataset.planLink || ''));
+    trackEvent('plan_dialog_' + (a.dataset.planLink || ''));
   });
 });
 
@@ -530,7 +537,7 @@ if (f) f.addEventListener('submit', async ev => {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.ok === false) throw new Error(j.error || 'HTTP ' + r.status);
-    if (window.plausible) plausible('demo_envoi');
+    trackEvent('demo_envoi', { ref: j.reference || '' });
     s.textContent = j.reference ? T.sentRef + j.reference : T.sent;
     s.style.color = 'var(--ok)';
     fbtn.textContent = T.sent;
@@ -553,9 +560,9 @@ if (SITE.turnstileSiteKey && fbtn) {
   // Le script api.js transforme automatiquement les divs .cf-turnstile au chargement.
 }
 
-/* Événements analytics (Plausible, si présent) */
+/* Événements analytics (Plausible + Vercel, si présents) */
 document.querySelectorAll('[data-ev]').forEach(a =>
-  a.addEventListener('click', () => window.plausible && plausible(a.dataset.ev)));
+  a.addEventListener('click', () => trackEvent(a.dataset.ev)));
 
 /* Prix et quotas dynamiques : /api/plans reflète subscription_plans (source
    unique). Le HTML statique reste le fallback si l'API est indisponible.
@@ -723,7 +730,7 @@ if (exitDialog && matchMedia('(pointer:fine)').matches) {
     sessionStorage.setItem('df_exit', '1');
     armed = false;
     exitDialog.showModal();
-    if (window.plausible) plausible('exit_intent');
+    trackEvent('exit_intent');
   });
   exitDialog.querySelector('[data-exit-close]').addEventListener('click', () => exitDialog.close());
 }
