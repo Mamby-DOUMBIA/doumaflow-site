@@ -510,3 +510,13 @@ html[data-theme="dark"] .wa[data-tip]:hover::after,html[data-theme="dark"] .wa[d
   .flowchain{flex-direction:column;align-items:stretch;gap:6px}
   .flowchain .fc-label{width:auto}
 }
+
+/* Barre CTA sticky mobile : apparaît après scroll, masquée près du formulaire */
+.sticky-cta{display:none}
+@media(max-width:720px){
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,36,30,.96);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -8px 24px rgba(4,24,18,.18);transform:translateY(110%);transition:transform .28s ease}
+  .sticky-cta.show{transform:none}
+  .sticky-cta .sticky-cta-main{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta .sticky-cta-wa{flex:none;width:44px;padding:0}
+  .sticky-cta .sticky-cta-wa svg{display:block;margin:auto}
+}

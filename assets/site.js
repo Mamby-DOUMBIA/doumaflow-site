@@ -655,3 +655,27 @@ document.addEventListener('click', e => {
 /* Année dynamique */
 const y = document.getElementById('y');
 if (y) y.textContent = new Date().getFullYear();
+
+/* Barre CTA sticky mobile : visible après ~600px de scroll,
+   masquée quand le visiteur approche le formulaire de contact ou le bas de page. */
+const stickyCta = document.getElementById('stickyCta');
+if (stickyCta) {
+  const contact = document.getElementById('contact');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const scrolled = window.scrollY > 600;
+    let nearCta = false;
+    if (contact) {
+      const r = contact.getBoundingClientRect();
+      nearCta = r.top < window.innerHeight * 0.9;
+    }
+    const show = scrolled && !nearCta;
+    stickyCta.classList.toggle('show', show);
+    stickyCta.setAttribute('aria-hidden', String(!show));
+    document.body.style.paddingBottom = show ? '68px' : '';
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
