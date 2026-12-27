@@ -194,7 +194,7 @@ Adaptable avec : dossiers multi-organisations.
 4. Importez vos données ou commencez à vide.
 5. Travaillez du devis à l’écriture comptable, puis pilotez.
 
-## Tarifs en francs CFA (XOF), facturation mensuelle
+## Tarifs en francs CFA (XOF), facturation mensuelle, trimestrielle, semestrielle ou annuelle
 
 ### Gratuit
 
@@ -435,7 +435,7 @@ Oui. Le multi-organisations permet de gérer plusieurs entités avec profils de 
 
 Comment créer un compte ?
 
-Cliquez sur « Commencer gratuitement » : créez votre compte avec votre email et mot de passe, puis configurez votre entreprise. Le forfait Gratuit est immédiatement disponible, sans carte bancaire.
+Cliquez sur le bouton « Créer mon Entreprise », puis sur « Continuer vers la création de mon compte », ensuite créez et configurez votre espace entreprise. Une fois dans votre ERP, un assistant d’onboarding vous guidera pas à pas pour finaliser la configuration initiale de votre entreprise.
 
 Comment choisir une formule ?
 
