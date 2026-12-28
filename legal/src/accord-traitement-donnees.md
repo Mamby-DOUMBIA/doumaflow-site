@@ -183,7 +183,6 @@ Prestataires utilisés par DOUMA GLOBAL pour traiter les données du Client, ave
 | **Stripe, Inc.** | Paiement par carte bancaire | Coordonnées de paiement (tokenisées) | États-Unis / UE | Clauses contractuelles types de Stripe |
 | **Agrégateurs Mobile Money** (selon options : CinetPay, PayDunya, etc.) | Encaissement Wave, Orange Money, Moov Money | Références de transaction | Selon le prestataire (zone UEMOA) | Mécanismes contractuels du prestataire |
 | **Umami Cloud / Plausible / Vercel Analytics** | Mesure d'audience anonyme | Statistiques de trafic agrégées, sans identifiant personnel | Selon l'hébergeur de l'outil | Mécanismes reconnus de l'outil |
-| **Anthropic / OpenAI / Google / Mistral / Perplexity** | Assistant IA, si le Client l'utilise via les connecteurs | Contenu soumis à l'assistant : questions, documents | Selon l'éditeur (États-Unis / UE) | Clauses contractuelles types de l'éditeur |
 
 Les services que le Client connecte avec son propre compte ou sa propre clé (banque ou agrégateur bancaire, plateforme de paiement ou d'e-invoicing, service de signature, calendrier ou email) ne figurent pas sur cette liste : ce sont les propres prestataires du Client (article 4).
 

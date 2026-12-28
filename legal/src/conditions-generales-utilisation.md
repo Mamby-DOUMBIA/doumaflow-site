@@ -1,6 +1,6 @@
 # DoumaFlow — Conditions Générales d'Utilisation (CGU)
 
-**Version 1.0 — Dernière mise à jour : 28 décembre 2026 — Entrée en vigueur : 28 décembre 2026**
+**Version 1.0 — Dernière mise à jour : 28 décembre 2026**
 
 Documents complémentaires :
 - CGV : https://doumaflow-app.vercel.app/cgv (ou section Tarifs)

@@ -1,6 +1,6 @@
 # DoumaFlow — Conditions Générales de Vente (CGV)
 
-**Version 1.0 — Dernière mise à jour : 28 décembre 2026 — Entrée en vigueur : 28 décembre 2026**
+**Version 1.0 — Dernière mise à jour : 28 décembre 2026**
 
 Applicable à tous les abonnements DoumaFlow ERP.
 
