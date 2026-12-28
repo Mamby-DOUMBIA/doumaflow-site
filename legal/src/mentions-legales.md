@@ -10,13 +10,17 @@ Publié sur https://doumaflow-app.vercel.app/legal — Dernière mise à jour : 
 
 Règles d'utilisation de la plateforme DoumaFlow ERP et droits des utilisateurs.
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](cgu) · [PDF](CGU_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="cgu">Consulter</a><a class="b" href="CGU_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ### Conditions Générales de Vente (CGV) — v1.0
 
 Tarifs, modalités d'abonnement et conditions de résiliation.
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](cgv) · [PDF](CGV_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="cgv">Consulter</a><a class="b" href="CGV_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ## Confidentialité
 
@@ -24,19 +28,25 @@ Dernière mise à jour : 28 décembre 2026 — [Consulter](cgv) · [PDF](CGV_Dou
 
 Comment nous collectons, utilisons et protégeons vos données personnelles.
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](confidentialite) · [PDF](Politique_Confidentialite_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="confidentialite">Consulter</a><a class="b" href="Politique_Confidentialite_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ### Politique des Cookies — v1.0
 
 Utilisation des cookies et traceurs sur notre plateforme.
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](cookies) · [PDF](Politique_Cookies_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="cookies">Consulter</a><a class="b" href="Politique_Cookies_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ### Contrat de Sous-Traitance (DPA) — v1.0
 
 Accord de traitement des données personnelles (article 28 du RGPD, applicable comme bonne pratique et en cohérence avec la loi malienne n° 2013-036).
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](dpa) · [PDF](DPA_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="dpa">Consulter</a><a class="b" href="DPA_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ## Vos droits sur vos données
 
@@ -50,7 +60,9 @@ Conformément à la loi malienne n° 2013-036 du 14 juin 2013 relative à la pro
 - Droit à la portabilité
 - Droit d'opposition et de limitation
 
-Dernière mise à jour : 28 décembre 2026 — [Consulter](droits) · [PDF](Droits_Donnees_DoumaFlow.pdf)
+Dernière mise à jour : 28 décembre 2026
+
+<p class="doc-actions"><a class="b ghost" href="droits">Consulter</a><a class="b" href="Droits_Donnees_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 
 ## Contact protection des données
 

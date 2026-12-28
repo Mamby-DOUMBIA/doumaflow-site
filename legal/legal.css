@@ -23,6 +23,10 @@ a:hover{color:var(--ink)}
 .pdf-btn{margin:18px 0 8px}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--am);color:var(--am-ink);border:2px solid var(--am);border-radius:12px;padding:10px 18px;font-weight:700;font-size:.9rem;text-decoration:none}
 .b:hover{filter:brightness(.96)}
+.b.ghost{background:transparent;color:var(--ok);border-color:var(--ok)}
+.b.ghost:hover{background:rgba(11,118,89,.08);filter:none}
+.doc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.doc-actions .b{min-height:40px;padding:8px 16px;font-size:.85rem}
 
 article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:clamp(22px,4vw,44px);margin-top:14px}
 article h1{display:none}
