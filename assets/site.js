@@ -474,23 +474,6 @@ document.querySelectorAll('a[data-plan-link]').forEach(a => {
   });
 });
 
-/* Les textes légaux ne sont révélés qu'à la demande depuis le pied de page. */
-const legalSections = [...document.querySelectorAll('section[data-legal-content]')];
-const legalLinks = [...document.querySelectorAll('[data-legal-link]')];
-function syncLegalSection() {
-  const selectedId = location.hash.slice(1);
-  legalSections.forEach(section => { section.hidden = section.id !== selectedId; });
-  legalLinks.forEach(link => link.setAttribute('aria-expanded', String(link.hash === location.hash)));
-}
-legalLinks.forEach(link => {
-  link.addEventListener('click', () => {
-    legalSections.forEach(section => { section.hidden = section.id !== link.getAttribute('aria-controls'); });
-    legalLinks.forEach(item => item.setAttribute('aria-expanded', String(item === link)));
-  });
-});
-window.addEventListener('hashchange', syncLegalSection);
-syncLegalSection();
-
 /* Anti-spam optionnel : Cloudflare Turnstile (injecté uniquement si configuré) */
 if (SITE.turnstileSiteKey) {
   const s = document.createElement('script');

@@ -1,0 +1,77 @@
+# DoumaFlow — Documents juridiques (index)
+
+À publier sur https://doumaflow-app.vercel.app/legal
+
+---
+
+# Documents Légaux
+
+Transparence totale : consultez tous nos documents juridiques. Fonctionnalités conçues pour accompagner les obligations de protection des données (loi malienne n° 2013-036 et principes du RGPD).
+
+## Juridique
+
+### Conditions Générales d'Utilisation (CGU) — v1.0
+
+Règles d'utilisation de la plateforme DoumaFlow ERP et droits des utilisateurs.
+
+Dernière mise à jour : 28 décembre 2026
+Consulter · PDF
+
+### Politique de Confidentialité — v1.0
+
+Comment nous collectons, utilisons et protégeons vos données personnelles.
+
+Dernière mise à jour : 28 décembre 2026
+Consulter · PDF
+
+## Commercial
+
+### Conditions Générales de Vente (CGV) — v1.0
+
+Tarifs, modalités d'abonnement et conditions de résiliation.
+
+Dernière mise à jour : 28 décembre 2026
+Consulter · PDF
+
+## Confidentialité
+
+### Politique des Cookies — v1.0
+
+Utilisation des cookies et traceurs sur notre plateforme.
+
+Dernière mise à jour : 28 décembre 2026
+Consulter · PDF
+
+### Contrat de Sous-Traitance (DPA) — v1.0
+
+Accord de traitement des données personnelles (modèle inspiré de l'article 28 du RGPD, applicable comme bonne pratique et en cohérence avec la loi malienne n° 2013-036).
+
+Dernière mise à jour : 28 décembre 2026
+Consulter · PDF
+
+## Vos droits sur vos données
+
+Conformément à la loi malienne n° 2013-036 du 14 juin 2013 relative à la protection des données à caractère personnel et aux principes du RGPD, vous disposez de droits sur vos données personnelles :
+
+- Droit d'accès à vos données
+- Droit de rectification
+- Droit à l'effacement
+- Droit à la portabilité
+- Droit d'opposition et de limitation
+
+Gérer mes données personnelles →
+
+## Contact protection des données
+
+**Éditeur :** DOUMA GLOBAL — Bamako, Mali
+**RCCM :** MA.BKO.2012.M.2822 · **NIF :** 086100086W
+
+- Email : globaldouma@gmail.com
+- Téléphone : +223 83 42 45 47
+- Adresse : Bamako, Mali
+
+**Délais de réponse :** 72 h (accusé de réception) · 30 jours maximum (réponse complète)
+
+---
+
+Ces documents sont régulièrement mis à jour. La dernière version fait toujours foi.
