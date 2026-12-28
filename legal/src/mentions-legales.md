@@ -2,67 +2,52 @@
 
 Transparence totale : consultez tous nos documents juridiques. Fonctionnalités conçues pour accompagner les obligations de protection des données (loi malienne n° 2013-036 et principes du RGPD).
 
-Publié sur https://doumaflow-app.vercel.app/legal — Dernière mise à jour : 28 décembre 2026
+Publié sur https://doumaflow.vercel.app/legal — Dernière mise à jour : 28 décembre 2026
 
-## Juridique
-
-### Conditions Générales d'Utilisation (CGU) — v1.0
-
-Règles d'utilisation de la plateforme DoumaFlow ERP et droits des utilisateurs.
-
-Dernière mise à jour : 28 décembre 2026
-
+<div class="legal-card-grid">
+<section class="legal-card">
+<h2>Mentions légales — v1.0</h2>
+<p>Identité de l’éditeur, immatriculation, hébergement et coordonnées de contact.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
+<p class="doc-actions"><a class="b ghost" href="./">Consulter</a><a class="b" href="Mentions_Legales_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
+</section>
+<section class="legal-card">
+<h2>Conditions Générales d'Utilisation (CGU) — v1.0</h2>
+<p>Règles d'utilisation de la plateforme DoumaFlow ERP et droits des utilisateurs.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="cgu">Consulter</a><a class="b" href="CGU_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
-
-### Conditions Générales de Vente (CGV) — v1.0
-
-Tarifs, modalités d'abonnement et conditions de résiliation.
-
-Dernière mise à jour : 28 décembre 2026
-
+</section>
+<section class="legal-card">
+<h2>Conditions Générales de Vente (CGV) — v1.0</h2>
+<p>Tarifs, modalités d'abonnement et conditions de résiliation.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="cgv">Consulter</a><a class="b" href="CGV_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
-
-## Confidentialité
-
-### Politique de Confidentialité — v1.0
-
-Comment nous collectons, utilisons et protégeons vos données personnelles.
-
-Dernière mise à jour : 28 décembre 2026
-
+</section>
+<section class="legal-card">
+<h2>Politique de Confidentialité — v1.0</h2>
+<p>Collecte, utilisation, conservation et protection des données personnelles.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="confidentialite">Consulter</a><a class="b" href="Politique_Confidentialite_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
-
-### Politique des Cookies — v1.0
-
-Utilisation des cookies et traceurs sur notre plateforme.
-
-Dernière mise à jour : 28 décembre 2026
-
+</section>
+<section class="legal-card">
+<h2>Politique des Cookies — v1.0</h2>
+<p>Utilisation des cookies, traceurs et moyens de paramétrage.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="cookies">Consulter</a><a class="b" href="Politique_Cookies_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
-
-### Contrat de Sous-Traitance (DPA) — v1.0
-
-Accord de traitement des données personnelles (article 28 du RGPD, applicable comme bonne pratique et en cohérence avec la loi malienne n° 2013-036).
-
-Dernière mise à jour : 28 décembre 2026
-
+</section>
+<section class="legal-card">
+<h2>Contrat de Sous-Traitance (DPA) — v1.0</h2>
+<p>Cadre de traitement des données personnelles pour les clients professionnels.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="dpa">Consulter</a><a class="b" href="DPA_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
-
-## Vos droits sur vos données
-
-### Vos droits (accès, rectification, effacement, portabilité…) — v1.0
-
-Conformément à la loi malienne n° 2013-036 du 14 juin 2013 relative à la protection des données à caractère personnel et aux principes du RGPD :
-
-- Droit d'accès à vos données
-- Droit de rectification
-- Droit à l'effacement
-- Droit à la portabilité
-- Droit d'opposition et de limitation
-
-Dernière mise à jour : 28 décembre 2026
-
+</section>
+<section class="legal-card">
+<h2>Vos droits sur vos données — v1.0</h2>
+<p>Accès, rectification, effacement, portabilité, opposition et limitation.</p>
+<p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
 <p class="doc-actions"><a class="b ghost" href="droits">Consulter</a><a class="b" href="Droits_Donnees_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
+</section>
+</div>
 
 ## Contact protection des données
 

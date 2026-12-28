@@ -11,7 +11,7 @@ const srcDir = join(root, 'legal', 'src');
 const outDir = join(root, 'legal');
 
 const pages = [
-  { src: 'mentions-legales.md',            out: 'index.html',              title: 'Documents juridiques',        pdf: null },
+  { src: 'mentions-legales.md',            out: 'index.html',              title: 'Documents juridiques',        pdf: 'Mentions_Legales_DoumaFlow.pdf' },
   { src: 'conditions-generales-utilisation.md', out: 'cgu.html',           title: 'Conditions Générales d\u2019Utilisation', pdf: 'CGU_DoumaFlow.pdf' },
   { src: 'conditions-generales-vente.md',       out: 'cgv.html',           title: 'Conditions Générales de Vente', pdf: 'CGV_DoumaFlow.pdf' },
   { src: 'politique-confidentialite.md',        out: 'confidentialite.html', title: 'Politique de Confidentialité', pdf: 'Politique_Confidentialite_DoumaFlow.pdf' },
@@ -49,7 +49,7 @@ function linkify(html) {
 const nav = `<nav class="legal-nav" aria-label="Navigation juridique">
   <a class="brand" href="../">← DoumaFlow ERP</a>
   <span class="legal-nav-links">
-    <a href="./">Index</a>
+    <a href="./">Mentions légales</a>
     <a href="cgu">CGU</a>
     <a href="cgv">CGV</a>
     <a href="confidentialite">Confidentialité</a>
@@ -78,7 +78,7 @@ for (const p of pages) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)} — DoumaFlow ERP</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="/legal/legal.css">
 </head>
 <body>
 <header class="site-head">${nav}</header>

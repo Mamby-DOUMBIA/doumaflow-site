@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const legalDir = join(root, 'legal');
 
 const docs = [
+  ['index.html', 'Mentions_Legales_DoumaFlow.pdf'],
   ['cgu.html', 'CGU_DoumaFlow.pdf'],
   ['cgv.html', 'CGV_DoumaFlow.pdf'],
   ['confidentialite.html', 'Politique_Confidentialite_DoumaFlow.pdf'],

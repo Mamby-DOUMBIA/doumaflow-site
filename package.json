@@ -5,6 +5,10 @@
   "engines": {
     "node": ">=18"
   },
+  "scripts": {
+    "legal:generate": "node scripts/gen-legal.mjs",
+    "legal:pdf": "node scripts/legal-pdf.mjs"
+  },
   "dependencies": {
     "nodemailer": "^6.9.16"
   },
