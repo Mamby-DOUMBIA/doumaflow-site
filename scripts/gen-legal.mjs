@@ -29,33 +29,33 @@ function esc(s) {
 // Liens internes du markdown vers les pages générées
 function linkify(html) {
   const map = {
-    './politique-cookies.md': 'cookies.html',
-    'politique-cookies.md': 'cookies.html',
+    './politique-cookies.md': 'cookies',
+    'politique-cookies.md': 'cookies',
   };
   for (const [from, to] of Object.entries(map)) {
     html = html.split(`href="${from}"`).join(`href="${to}"`);
   }
   // Ancres internes vers d'autres documents → pages dédiées
   const anchors = {
-    'confidentialite': 'confidentialite.html', 'privacy': 'confidentialite.html',
-    'cgu': 'cgu.html', 'terms': 'cgu.html',
-    'cookies': 'cookies.html', 'dpa': 'dpa.html', 'droits': 'droits.html',
-    'cgv': 'cgv.html',
+    'confidentialite': 'confidentialite', 'privacy': 'confidentialite',
+    'cgu': 'cgu', 'terms': 'cgu',
+    'cookies': 'cookies', 'dpa': 'dpa', 'droits': 'droits',
+    'cgv': 'cgv',
   };
   html = html.replace(/href="#([a-z-]+)"/g, (m, id) => (anchors[id] ? `href="${anchors[id]}"` : m));
   return html;
 }
 
 const nav = `<nav class="legal-nav" aria-label="Navigation juridique">
-  <a class="brand" href="../index.html">← DoumaFlow ERP</a>
+  <a class="brand" href="../">← DoumaFlow ERP</a>
   <span class="legal-nav-links">
-    <a href="index.html">Index</a>
-    <a href="cgu.html">CGU</a>
-    <a href="cgv.html">CGV</a>
-    <a href="confidentialite.html">Confidentialité</a>
-    <a href="cookies.html">Cookies</a>
-    <a href="dpa.html">DPA</a>
-    <a href="droits.html">Vos droits</a>
+    <a href="./">Index</a>
+    <a href="cgu">CGU</a>
+    <a href="cgv">CGV</a>
+    <a href="confidentialite">Confidentialité</a>
+    <a href="cookies">Cookies</a>
+    <a href="dpa">DPA</a>
+    <a href="droits">Vos droits</a>
   </span>
 </nav>`;
 
