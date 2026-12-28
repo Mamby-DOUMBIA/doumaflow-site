@@ -42,20 +42,22 @@ function linkify(html) {
     'cookies': 'cookies', 'dpa': 'dpa', 'droits': 'droits',
     'cgv': 'cgv',
   };
-  html = html.replace(/href="#([a-z-]+)"/g, (m, id) => (anchors[id] ? `href="${anchors[id]}"` : m));
+  html = html.replace(/href="#([a-z-]+)"/g, (m, id) => (anchors[id] ? `href="/legal/${anchors[id]}"` : m));
+  // Tout lien relatif → URL absolue /legal/… (les pages sont servies en cleanUrls)
+  html = html.replace(/href="(?!https?:|mailto:|#|\/|\.\.\/)([^"]+)"/g, 'href="/legal/$1"');
   return html;
 }
 
 const nav = `<nav class="legal-nav" aria-label="Navigation juridique">
-  <a class="brand" href="../">← DoumaFlow ERP</a>
+  <a class="brand" href="/">← DoumaFlow ERP</a>
   <span class="legal-nav-links">
-    <a href="./">Mentions légales</a>
-    <a href="cgu">CGU</a>
-    <a href="cgv">CGV</a>
-    <a href="confidentialite">Confidentialité</a>
-    <a href="cookies">Cookies</a>
-    <a href="dpa">DPA</a>
-    <a href="droits">Vos droits</a>
+    <a href="/legal/">Mentions légales</a>
+    <a href="/legal/cgu">CGU</a>
+    <a href="/legal/cgv">CGV</a>
+    <a href="/legal/confidentialite">Confidentialité</a>
+    <a href="/legal/cookies">Cookies</a>
+    <a href="/legal/dpa">DPA</a>
+    <a href="/legal/droits">Vos droits</a>
   </span>
 </nav>`;
 
@@ -68,7 +70,7 @@ for (const p of pages) {
   body = body.replace(/^<p>Source\s*:.*?<\/p>\s*/s, '');
 
   const pdfBtn = p.pdf
-    ? `<p class="pdf-btn"><a class="b" href="${p.pdf}" download>Télécharger le PDF</a></p>`
+    ? `<p class="pdf-btn"><a class="b" href="/legal/${p.pdf}" download>Télécharger le PDF</a></p>`
     : '';
 
   const html = `<!DOCTYPE html>

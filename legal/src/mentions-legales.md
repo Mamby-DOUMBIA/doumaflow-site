@@ -9,7 +9,7 @@ Publié sur https://doumaflow.vercel.app/legal — Dernière mise à jour : 28 d
 <h2>Mentions légales — v1.0</h2>
 <p>Identité de l’éditeur, immatriculation, hébergement et coordonnées de contact.</p>
 <p class="legal-card-meta">Dernière mise à jour : 28 décembre 2026</p>
-<p class="doc-actions"><a class="b ghost" href="./">Consulter</a><a class="b" href="Mentions_Legales_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
+<p class="doc-actions"><a class="b ghost" href="/legal/">Consulter</a><a class="b" href="Mentions_Legales_DoumaFlow.pdf" download>Télécharger le PDF</a></p>
 </section>
 <section class="legal-card">
 <h2>Conditions Générales d'Utilisation (CGU) — v1.0</h2>
