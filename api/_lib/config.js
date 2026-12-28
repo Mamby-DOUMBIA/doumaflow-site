@@ -6,6 +6,14 @@ export const cfg = {
   supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
   resendKey: process.env.RESEND_API_KEY || '',
   emailFrom: process.env.EMAIL_FROM || 'DoumaFlow <contact@doumaflow.com>',
+  // SMTP générique (ex. Gmail avec mot de passe d'application) : prioritaire
+  // sur Resend quand SMTP_HOST/SMTP_USER/SMTP_PASS sont renseignés.
+  smtpHost: process.env.SMTP_HOST || '',
+  smtpPort: Number(process.env.SMTP_PORT || '587'),
+  smtpSecure: (process.env.SMTP_SECURE || 'false') === 'true',
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  smtpFromName: process.env.SMTP_FROM_NAME || '',
   emailTo: (process.env.EMAIL_TO || 'globaldouma@gmail.com').split(',').map(s => s.trim()).filter(Boolean),
   // Destinataires par type de formulaire : EMAIL_TO_BY_FORM='{"demo_request":["a@b.c"]}'
   emailToByForm: safeJson(process.env.EMAIL_TO_BY_FORM, {}),
@@ -30,7 +38,10 @@ function safeJson(s, fallback) {
 }
 
 export function dbConfigured() { return Boolean(cfg.supabaseUrl && cfg.supabaseKey); }
-export function emailConfigured() { return Boolean(cfg.resendKey); }
+export function smtpConfigured() {
+  return Boolean(cfg.smtpHost && cfg.smtpUser && cfg.smtpPass);
+}
+export function emailConfigured() { return smtpConfigured() || Boolean(cfg.resendKey); }
 export function whatsappConfigured() {
   return cfg.whatsappEnabled && Boolean(cfg.whatsappToken && cfg.whatsappPhoneId && cfg.whatsappTo);
 }

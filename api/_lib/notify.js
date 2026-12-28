@@ -1,7 +1,8 @@
 // Envoi des notifications : e-mail (Resend) et WhatsApp (Meta Cloud API).
 // Chaque tentative est journalisée dans notification_attempts.
-import { cfg, emailConfigured, whatsappConfigured } from './config.js';
+import { cfg, emailConfigured, smtpConfigured, whatsappConfigured } from './config.js';
 import { insertAttempt } from './db.js';
+import nodemailer from 'nodemailer';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -49,6 +50,26 @@ function emailHtml(lead, title) {
   </div></body></html>`;
 }
 
+async function sendSmtp({ to, subject, html, replyTo }) {
+  const transport = nodemailer.createTransport({
+    host: cfg.smtpHost,
+    port: cfg.smtpPort,
+    secure: cfg.smtpSecure,
+    auth: { user: cfg.smtpUser, pass: cfg.smtpPass },
+  });
+  const fromAddr = cfg.smtpFromName
+    ? `${cfg.smtpFromName} <${cfg.smtpUser}>`
+    : cfg.smtpUser;
+  const info = await transport.sendMail({
+    from: fromAddr,
+    to: Array.isArray(to) ? to.join(', ') : to,
+    subject,
+    html,
+    ...(replyTo ? { replyTo } : {}),
+  });
+  return { ok: true, status: 200, detail: info.messageId || 'smtp' };
+}
+
 async function sendResend({ to, subject, html, replyTo }) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -60,6 +81,12 @@ async function sendResend({ to, subject, html, replyTo }) {
   });
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, detail: j.id || j.message || JSON.stringify(j).slice(0, 200) };
+}
+
+// Point d'entrée unique : SMTP prioritaire, Resend en repli.
+async function sendEmail(mail) {
+  if (smtpConfigured()) return sendSmtp(mail);
+  return sendResend(mail);
 }
 
 async function sendWhatsApp(text, lead) {
@@ -135,7 +162,7 @@ export async function dispatchNotifications(lead) {
     out.email_admin = await record(lead.id, 'email_admin', { ok: false, skipped: true, detail: 'RESEND_API_KEY non configurée' });
   } else {
     const subject = `[${label}] ${lead.name} — ${lead.company} (${lead.reference})`;
-    const res = await sendResend({ to: recipients, subject, html: emailHtml(lead, `${label} — ${lead.reference}`) })
+    const res = await sendEmail({ to: recipients, subject, html: emailHtml(lead, `${label} — ${lead.reference}`) })
       .catch(e => ({ ok: false, status: 0, detail: String(e.message || e) }));
     out.email_admin = await record(lead.id, 'email_admin', res);
   }
@@ -144,7 +171,7 @@ export async function dispatchNotifications(lead) {
   if (!cfg.ackEnabled || !emailConfigured() || !lead.email) {
     out.email_ack = await record(lead.id, 'email_ack', { ok: false, skipped: true, detail: 'accusé désactivé ou email visiteur absent' });
   } else {
-    const res = await sendResend({
+    const res = await sendEmail({
       to: [lead.email],
       subject: `Nous avons bien reçu votre demande — ${lead.reference}`,
       html: emailHtml(lead, 'Votre demande a bien été reçue'),
@@ -180,9 +207,9 @@ export async function resendChannel(lead, channel) {
   let res;
   try {
     if (channel === 'email_admin' && emailConfigured()) {
-      res = await sendResend({ to: recipients, subject: `[Relance] [${label}] ${lead.name} — ${lead.company} (${lead.reference})`, html: emailHtml(lead, `${label} — ${lead.reference}`) });
+      res = await sendEmail({ to: recipients, subject: `[Relance] [${label}] ${lead.name} — ${lead.company} (${lead.reference})`, html: emailHtml(lead, `${label} — ${lead.reference}`) });
     } else if (channel === 'email_ack' && cfg.ackEnabled && emailConfigured() && lead.email) {
-      res = await sendResend({ to: [lead.email], subject: `Nous avons bien reçu votre demande — ${lead.reference}`, html: emailHtml(lead, 'Votre demande a bien été reçue') });
+      res = await sendEmail({ to: [lead.email], subject: `Nous avons bien reçu votre demande — ${lead.reference}`, html: emailHtml(lead, 'Votre demande a bien été reçue') });
     } else if (channel === 'whatsapp_admin' && whatsappConfigured()) {
       res = await sendWhatsApp(whatsappText(lead), lead);
     } else {
@@ -254,7 +281,7 @@ export async function sendFollowupEmail(lead) {
     </div>
     <div style="padding:0 28px 24px;color:#888;font-size:12px">${esc(copy.ps)}<br><br>— L'équipe DoumaFlow · <a href="${siteUrl}" style="color:#0b7659">doumaflow.vercel.app</a> · ${ref}</div>
   </div></body></html>`;
-  const res = await sendResend({ to: [lead.email], subject: `${copy.subject} — ${lead.reference || ''}`, html })
+  const res = await sendEmail({ to: [lead.email], subject: `${copy.subject} — ${lead.reference || ''}`, html })
     .catch(e => ({ ok: false, status: 0, detail: String(e?.message || e) }));
   return record(lead.id, 'followup_email', res);
 }
